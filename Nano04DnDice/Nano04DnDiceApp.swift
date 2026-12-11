@@ -9,6 +9,7 @@ struct Nano04DnDiceApp: App {
     @StateObject private var subscriptionManager = SubscriptionManager.shared
     
     @State private var showLoadError: Bool
+    @Environment(\.scenePhase) private var scenePhase
     
     init() {
         let store = DiceStore.make()
@@ -21,6 +22,10 @@ struct Nano04DnDiceApp: App {
             DiceRollerView()
                 .modelContainer(container)
                 .environmentObject(subscriptionManager)
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    guard phase == .active else { return }
+                    DiceRollHistoryManager.shared.importPending(AppGroup.takePending())
+                }
                 .alert("Your data couldn't be opened", isPresented: $showLoadError) {
                     Button("OK", role: .cancel) {}
                 } message: {

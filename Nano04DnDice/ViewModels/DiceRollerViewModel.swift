@@ -2,16 +2,6 @@
 import SwiftUI
 import Combine
 
-private enum ViewModelConstants {
-    static let appGroup = "group.com.DalPra.DiceAndDragons"
-    
-    enum UserDefaultsKeys {
-        static let lastDiceResult = "lastDiceResult"
-        static let lastDiceType = "lastDiceType"
-        static let lastRollDate = "lastRollDate"
-    }
-}
-
 @MainActor
 class DiceRollerViewModel: ObservableObject {
     // MARK: - Dice State
@@ -52,8 +42,11 @@ class DiceRollerViewModel: ObservableObject {
     var rollTimeout: Duration = .seconds(3)
     private var rollFallback: Task<Void, Never>?
     
-    init(history: DiceRollHistoryManager = .shared) {
+    private let sharedDefaults: UserDefaults?
+    
+    init(history: DiceRollHistoryManager = .shared, shared: UserDefaults? = AppGroup.defaults) {
         historyManager = history
+        sharedDefaults = shared
     }
     
     var hasResult: Bool {
@@ -207,11 +200,7 @@ class DiceRollerViewModel: ObservableObject {
         )
         historyManager.addRoll(entry)
         
-        if let sharedDefaults = UserDefaults(suiteName: ViewModelConstants.appGroup) {
-            sharedDefaults.set(finalResult + proficiencyBonus, forKey: ViewModelConstants.UserDefaultsKeys.lastDiceResult)
-            sharedDefaults.set(selectedDiceType.name, forKey: ViewModelConstants.UserDefaultsKeys.lastDiceType)
-            sharedDefaults.set(Date(), forKey: ViewModelConstants.UserDefaultsKeys.lastRollDate)
-        }
+        AppGroup.recordRoll(total: totalResult, natural: finalResult, sides: selectedDiceType.sides, defaults: sharedDefaults)
         
         withAnimation(.easeInOut(duration: 0.5)) {
             glowIntensity = 0.3
@@ -264,6 +253,7 @@ class DiceRollerViewModel: ObservableObject {
         
         multipleDiceResult = roll
         rolling = false
+        results.forEach { historyManager.addRoll(DiceRollEntry(diceType: multipleDiceType, result: $0)) }
         
         audioManager.playDiceRoll()
         

@@ -9,7 +9,7 @@ final class DiceRollerViewModelTests: XCTestCase {
     
     override func setUpWithError() throws {
         history = DiceRollHistoryManager(defaults: makeDefaults())
-        viewModel = DiceRollerViewModel(history: history)
+        viewModel = DiceRollerViewModel(history: history, shared: makeDefaults())
     }
     
     override func tearDownWithError() throws {

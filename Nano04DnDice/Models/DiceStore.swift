@@ -21,7 +21,7 @@ enum DiceStore {
             ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
         } else {
             ModelConfiguration("DnDice", schema: schema,
-                               groupContainer: .identifier("group.com.DalPra.DiceAndDragons"),
+                               groupContainer: .identifier(AppGroup.id),
                                cloudKitDatabase: .none)
         }
         do {

@@ -17,14 +17,14 @@ struct DiceRollEntry: Identifiable, Codable {
         case diceTypeName, diceTypeSides
     }
     
-    init(diceType: DiceType, result: Int, secondResult: Int? = nil, rollMode: RollMode = .normal, proficiencyBonus: Int = 0) {
+    init(diceType: DiceType, result: Int, secondResult: Int? = nil, rollMode: RollMode = .normal, proficiencyBonus: Int = 0, timestamp: Date = Date()) {
         self.id = UUID()
         self.diceType = diceType
         self.result = result
         self.secondResult = secondResult
         self.rollMode = rollMode
         self.proficiencyBonus = proficiencyBonus
-        self.timestamp = Date()
+        self.timestamp = timestamp
     }
     
     init(from decoder: Decoder) throws {
@@ -111,6 +111,14 @@ class DiceRollHistoryManager: ObservableObject {
             history = Array(history.prefix(maxHistoryCount))
         }
         
+        saveHistory()
+    }
+    
+    /// Adds rolls made by Siri or the widget while the app wasn't running
+    func importPending(_ rolls: [PendingRoll]) {
+        guard !rolls.isEmpty else { return }
+        let imported = rolls.map { DiceRollEntry(diceType: DiceType(sides: $0.sides), result: $0.natural, timestamp: $0.date) }
+        history = Array((history + imported).sorted { $0.timestamp > $1.timestamp }.prefix(maxHistoryCount))
         saveHistory()
     }
     

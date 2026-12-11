@@ -574,8 +574,7 @@
 				INFOPLIST_FILE = Nano04DnDice/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Dice & Dragons";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Precisamos da câmera para usar Realidade Aumentada e jogar o dado D20 no mundo real!";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O app não usa o microfone, mas a permissão de câmera pode solicitar isto.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera places the AR die on a real surface.";
 				INFOPLIST_KEY_NSSiriUsageDescription = "Use Siri to quickly roll dice like \"Roll a D20\" or \"Roll a D10\"";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -621,8 +620,7 @@
 				INFOPLIST_FILE = Nano04DnDice/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Dice & Dragons";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSCameraUsageDescription = "Precisamos da câmera para usar Realidade Aumentada e jogar o dado D20 no mundo real!";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "O app não usa o microfone, mas a permissão de câmera pode solicitar isto.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "The camera places the AR die on a real surface.";
 				INFOPLIST_KEY_NSSiriUsageDescription = "Use Siri to quickly roll dice like \"Roll a D20\" or \"Roll a D10\"";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

@@ -43,8 +43,8 @@ class DiceRollerViewModel: ObservableObject {
     
     private let sharedDefaults: UserDefaults?
     
-    init(history: DiceRollHistoryManager = .shared, shared: UserDefaults? = AppGroup.defaults) {
-        historyManager = history
+    init(history: DiceRollHistoryManager? = nil, shared: UserDefaults? = AppGroup.defaults) {
+        historyManager = history ?? .shared
         sharedDefaults = shared
     }
     

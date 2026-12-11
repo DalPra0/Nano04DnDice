@@ -72,7 +72,7 @@ struct InventoryItemRowView: View {
     
     private var categoryIcon: String {
         switch item.category {
-        case .weapon: return "sword.fill"
+        case .weapon: return "figure.fencing"
         case .armor: return "shield.fill"
         case .potion: return "flask.fill"
         case .scroll: return "scroll.fill"

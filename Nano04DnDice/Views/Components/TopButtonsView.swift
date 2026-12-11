@@ -45,7 +45,7 @@ struct TopButtonsView: View {
             }
             
             VStack {
-                HStack(spacing: 16) {
+                HStack(alignment: .top, spacing: 16) {
                     // Quick Action: Themes
                     Button(action: onShowThemes) {
                         Image(systemName: "paintpalette.fill")
@@ -90,13 +90,18 @@ struct TopButtonsView: View {
                         }
                         
                         if isMenuOpen {
-                            VStack(alignment: .trailing, spacing: 10) {
+                            // Scrolls only where the six items don't fit (landscape phones)
+                            let items = VStack(alignment: .trailing, spacing: 10) {
                                 MenuButton(icon: "person.text.rectangle.fill", title: "menu_character", accentColor: accentColor) { performAction(onShowCharacterSheet) }
                                 MenuButton(icon: "book.fill", title: "menu_campaign", accentColor: accentColor) { performAction(onShowCampaignManager) }
                                 MenuButton(icon: "chart.bar.fill", title: "menu_stats", accentColor: accentColor) { performAction(onShowDetailedStats) }
                                 MenuButton(icon: "clock.arrow.circlepath", title: "menu_history", accentColor: accentColor) { performAction(onShowHistory) }
                                 MenuButton(icon: "speaker.wave.3.fill", title: "menu_audio", accentColor: accentColor) { performAction(onShowAudioSettings) }
                                 MenuButton(icon: "pencil.and.outline", title: "menu_customize", accentColor: accentColor) { performAction(onShowCustomizer) }
+                            }
+                            ViewThatFits(in: .vertical) {
+                                items
+                                ScrollView { items }.scrollIndicators(.hidden)
                             }
                             .padding(.top, 10)
                             .transition(.move(edge: .top).combined(with: .opacity))
@@ -132,6 +137,7 @@ struct MenuButton: View {
                     .font(.system(size: 20))
                 Text(LocalizedStringKey(title))
                     .font(.custom("PlayfairDisplay-Bold", size: 16))
+                    .fixedSize() // "Campaign Manager" stays on one line
             }
             .foregroundColor(.black)
             .padding(.horizontal, 20)

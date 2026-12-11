@@ -58,7 +58,7 @@ struct CharacterSpellsTabView: View {
                                                 character.toggleSpellSlot(level: level, index: index)
                                             } label: {
                                                 Circle()
-                                                    .fill(index < slot.used ? Color.accentColor : Color.gray.opacity(0.3))
+                                                    .fill(index < slot.used ? AnyShapeStyle(.tint) : AnyShapeStyle(Color.gray.opacity(0.3)))
                                                     .frame(width: 20, height: 20)
                                                     .frame(width: 32, height: 44)
                                             }

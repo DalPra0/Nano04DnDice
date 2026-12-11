@@ -24,7 +24,7 @@ struct CampaignManagerView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -43,7 +43,7 @@ struct CampaignManagerView: View {
                         HStack(spacing: 0) {
                             TabButton(title: "NPCS", icon: "person.3.fill", isSelected: selectedTab == 0, accentColor: accentColor) { selectedTab = 0 }
                             TabButton(title: "ITEMS", icon: "bag.fill", isSelected: selectedTab == 1, accentColor: accentColor) { selectedTab = 1 }
-                            TabButton(title: "LORE", icon: "book.fill", isSelected: selectedTab == 2, accentColor: accentColor) { selectedTab = 2 }
+                            TabButton(title: "CAMPAIGNS", icon: "book.fill", isSelected: selectedTab == 2, accentColor: accentColor) { selectedTab = 2 }
                             TabButton(title: "COMBAT", icon: "shield.fill", isSelected: selectedTab == 3, accentColor: accentColor) { selectedTab = 3 }
                         }
                         .padding(.vertical, 12)

@@ -27,7 +27,7 @@ struct RollModeSelectorView: View {
                 HStack {
                     Text("ROLL MODE")
                         .font(.custom("PlayfairDisplay-Bold", size: 14))
-                        .foregroundColor(backgroundColor.contrastText)
+                        .foregroundColor(.white) // the card is dark on every theme
                     
                     Spacer()
                     

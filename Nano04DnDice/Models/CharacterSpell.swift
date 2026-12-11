@@ -1,6 +1,6 @@
 import Foundation
 
-struct CharacterSpell: Codable, Identifiable {
+nonisolated struct CharacterSpell: Codable, Identifiable {
     var id: UUID = UUID()
     var name: String
     var level: Int // 0 for Cantrip

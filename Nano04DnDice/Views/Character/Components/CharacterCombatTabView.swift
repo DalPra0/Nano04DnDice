@@ -154,7 +154,7 @@ struct CharacterCombatTabView: View {
             .lineLimit(1)
             .padding(.horizontal, 10)
             .frame(minHeight: 44)
-            .background(Color.accentColor.opacity(0.2))
+            .background(.tint.opacity(0.2))
             .foregroundColor(.accentColor)
             .cornerRadius(8)
     }

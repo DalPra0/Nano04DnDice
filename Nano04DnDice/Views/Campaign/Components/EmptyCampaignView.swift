@@ -25,7 +25,7 @@ struct EmptyCampaignView: View {
                     .font(.headline)
                     .padding()
                     .frame(maxWidth: 300)
-                    .background(Color.accentColor)
+                    .background(.tint)
                     .foregroundColor(.white)
                     .cornerRadius(12)
             }

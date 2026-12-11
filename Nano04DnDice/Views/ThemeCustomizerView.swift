@@ -28,7 +28,7 @@ struct ThemeCustomizerView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -404,7 +404,7 @@ struct ColorPickerSheet: View {
     
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             VStack(spacing: 32) {
                 Text(title.uppercased())
                     .font(.custom("PlayfairDisplay-Black", size: 24))

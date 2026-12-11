@@ -14,7 +14,7 @@ struct DiceRollHistoryView: View {
     var body: some View {
         ZStack {
             // Background - Deep dark with a slight radial gradient for depth
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],

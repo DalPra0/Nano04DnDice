@@ -11,7 +11,7 @@ struct CampaignRowView: View {
                 .font(.title3)
                 .foregroundColor(campaign.isActive ? .yellow : .accentColor)
                 .frame(width: 40, height: 40)
-                .background(campaign.isActive ? Color.yellow.opacity(0.2) : Color.accentColor.opacity(0.2))
+                .background(campaign.isActive ? AnyShapeStyle(Color.yellow.opacity(0.2)) : AnyShapeStyle(.tint.opacity(0.2)))
                 .cornerRadius(8)
             
             VStack(alignment: .leading, spacing: 4) {

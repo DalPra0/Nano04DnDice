@@ -23,10 +23,10 @@ struct DetailedStatisticsView: View {
             let today = Calendar.current.startOfDay(for: Date())
             rolls = rolls.filter { $0.timestamp >= today }
         case .week:
-            let weekAgo = Calendar.current.date(byAdding: .day, value: -7, to: Date())!
+            let weekAgo = Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? .distantPast
             rolls = rolls.filter { $0.timestamp >= weekAgo }
         case .month:
-            let monthAgo = Calendar.current.date(byAdding: .month, value: -1, to: Date())!
+            let monthAgo = Calendar.current.date(byAdding: .month, value: -1, to: Date()) ?? .distantPast
             rolls = rolls.filter { $0.timestamp >= monthAgo }
         case .all:
             break
@@ -47,7 +47,7 @@ struct DetailedStatisticsView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -213,46 +213,29 @@ struct DetailedStatisticsView: View {
         VStack(alignment: .leading, spacing: 20) {
             sectionHeader("ROLL DISTRIBUTION")
             
-            if #available(iOS 16.0, *) {
-                Chart(detailedStats.distribution) { item in
-                    BarMark(
-                        x: .value("Result", item.result),
-                        y: .value("Count", item.count)
+            Chart(detailedStats.distribution) { item in
+                BarMark(
+                    x: .value("Result", item.result),
+                    y: .value("Count", item.count)
+                )
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [accentColor, accentColor.opacity(0.4)],
+                        startPoint: .top,
+                        endPoint: .bottom
                     )
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [accentColor, accentColor.opacity(0.4)],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
+                )
+            }
+            .frame(height: 180)
+            .chartXAxis {
+                AxisMarks { _ in
+                    AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
                 }
-                .frame(height: 180)
-                .chartXAxis {
-                    AxisMarks { _ in
-                        AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
-                    }
+            }
+            .chartYAxis {
+                AxisMarks { _ in
+                    AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
                 }
-                .chartYAxis {
-                    AxisMarks { _ in
-                        AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
-                    }
-                }
-            } else {
-                HStack(alignment: .bottom, spacing: 4) {
-                    ForEach(detailedStats.distribution) { item in
-                        VStack {
-                            Rectangle()
-                                .fill(accentColor)
-                                .frame(width: 14, height: max(4, CGFloat(item.count) * 10))
-                                .cornerRadius(2)
-                            Text("\(item.result)")
-                                .font(.system(size: 8))
-                                .foregroundColor(.white.opacity(0.4))
-                        }
-                    }
-                }
-                .frame(height: 180)
             }
         }
         .padding(24)

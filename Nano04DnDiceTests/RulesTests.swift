@@ -22,4 +22,9 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(DiceRollerViewModel.resolve(17, 3, mode: .cursed) == (3, 17))
         XCTAssertTrue(DiceRollerViewModel.resolve(9, 9, mode: .blessed) == (9, 9))
     }
+    
+    func testColorSchemeFollowsThemeBackground() {
+        XCTAssertEqual(PresetThemes.classic.colorScheme, .dark)
+        XCTAssertEqual(PresetThemes.light.colorScheme, .light)
+    }
 }

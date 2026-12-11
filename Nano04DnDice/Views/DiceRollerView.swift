@@ -20,10 +20,13 @@ struct DiceRollerView: View {
         // The layout follows the window, not the device: a phone lying flat must not flip it
         GeometryReader { screen in
             if screen.size.width > screen.size.height {
-                DiceRollerLandscapeView(
-                    viewModel: viewModel,
-                    themeManager: themeManager
-                )
+                ZStack {
+                    DiceRollerLandscapeView(
+                        viewModel: viewModel,
+                        themeManager: themeManager
+                    )
+                    topButtons
+                }
             } else {
                 portraitView
             }
@@ -95,6 +98,20 @@ struct DiceRollerView: View {
         }
     }
     
+    private var topButtons: some View {
+        TopButtonsView(
+            accentColor: currentTheme.accentColor.color,
+            onShowThemes: { viewModel.navigation.showThemesList = true },
+            onShowCustomizer: { viewModel.navigation.showCustomizer = true },
+            onShowAR: { viewModel.navigation.showARDice = true },
+            onShowHistory: { viewModel.navigation.showHistory = true },
+            onShowDetailedStats: { viewModel.navigation.showDetailedStats = true },
+            onShowAudioSettings: { viewModel.navigation.showAudioSettings = true },
+            onShowCampaignManager: { viewModel.navigation.showCampaignManager = true },
+            onShowCharacterSheet: { viewModel.navigation.showCharacterSheet = true }
+        )
+    }
+    
     private var portraitView: some View {
         NavigationView {
             GeometryReader { geometry in
@@ -104,18 +121,8 @@ struct DiceRollerView: View {
                     
                     mainContentPortrait(geometry: geometry)
                     
-                    TopButtonsView(
-                        accentColor: currentTheme.accentColor.color,
-                        onShowThemes: { viewModel.navigation.showThemesList = true },
-                        onShowCustomizer: { viewModel.navigation.showCustomizer = true },
-                        onShowAR: { viewModel.navigation.showARDice = true },
-                        onShowHistory: { viewModel.navigation.showHistory = true },
-                        onShowDetailedStats: { viewModel.navigation.showDetailedStats = true },
-                        onShowAudioSettings: { viewModel.navigation.showAudioSettings = true },
-                        onShowCampaignManager: { viewModel.navigation.showCampaignManager = true },
-                        onShowCharacterSheet: { viewModel.navigation.showCharacterSheet = true }
-                    )
-                    .zIndex(1000)
+                    topButtons
+                        .zIndex(1000)
                 }
             }
             .navigationBarHidden(true)
@@ -146,8 +153,11 @@ struct DiceRollerView: View {
             topSection(screenWidth: screenWidth, screenHeight: screenHeight)
                 .frame(height: screenHeight * topRatio)
             
-            bottomSection(screenWidth: screenWidth, screenHeight: screenHeight)
-                .frame(height: screenHeight * bottomRatio)
+            ScrollView {
+                bottomSection(screenWidth: screenWidth, screenHeight: screenHeight)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(height: screenHeight * bottomRatio)
         }
     }
     
@@ -190,21 +200,24 @@ struct DiceRollerView: View {
     
     private func bottomSection(screenWidth: CGFloat, screenHeight: CGFloat) -> some View {
         VStack(spacing: DesignSystem.Spacing.sm) {  // 12pt
-            DiceSelectorView(
-                selectedDiceType: viewModel.selectedDiceType,
-                accentColor: currentTheme.accentColor.color,
-                onSelectDice: viewModel.selectDiceType,
-                onShowCustomDice: { viewModel.navigation.showCustomDice = true },
-                onShowMultipleDice: { viewModel.navigation.showMultipleDice = true }
-            )
-            .padding(.top, 8)
-            
-            RollModeSelectorView(
-                selectedMode: viewModel.rollMode,
-                accentColor: currentTheme.accentColor.color,
-                backgroundColor: currentTheme.backgroundColor.color,
-                onSelectMode: viewModel.selectRollMode
-            )
+            // A result takes the selectors' place, so CONTINUE fits without scrolling
+            if viewModel.result == nil && viewModel.multipleDiceResult == nil {
+                DiceSelectorView(
+                    selectedDiceType: viewModel.selectedDiceType,
+                    accentColor: currentTheme.accentColor.color,
+                    onSelectDice: viewModel.selectDiceType,
+                    onShowCustomDice: { viewModel.navigation.showCustomDice = true },
+                    onShowMultipleDice: { viewModel.navigation.showMultipleDice = true }
+                )
+                .padding(.top, 8)
+                
+                RollModeSelectorView(
+                    selectedMode: viewModel.rollMode,
+                    accentColor: currentTheme.accentColor.color,
+                    backgroundColor: currentTheme.backgroundColor.color,
+                    onSelectMode: viewModel.selectRollMode
+                )
+            }
             
             if let multipleDiceResult = viewModel.multipleDiceResult {
                 MultipleDiceResultView(

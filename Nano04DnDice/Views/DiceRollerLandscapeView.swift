@@ -30,7 +30,7 @@ struct DiceRollerLandscapeView: View {
                                     VStack(spacing: 4) {
                                         Text("RESULT")
                                             .font(.custom("PlayfairDisplay-Bold", size: 12))
-                                            .foregroundColor(DesignSystem.Colors.textDisabled)
+                                            .foregroundColor(currentTheme.backgroundColor.color.contrastTextTertiary)
                                             .tracking(3)
                                         
                                         Text("\(result)")
@@ -40,7 +40,7 @@ struct DiceRollerLandscapeView: View {
                                 } else {
                                     Text("TAP TO ROLL")
                                         .font(.custom("PlayfairDisplay-Regular", size: 11))
-                                        .foregroundColor(.white.opacity(0.25))
+                                        .foregroundColor(currentTheme.backgroundColor.color.contrastTextTertiary)
                                         .tracking(2)
                                 }
                                 

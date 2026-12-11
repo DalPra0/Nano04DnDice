@@ -38,7 +38,7 @@ struct DiceSelectorView: View {
                 .frame(height: 48)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(selectedDiceType == dice ? accentColor : Color.black.opacity(0.5))
+                        .fill(selectedDiceType == dice ? accentColor : DesignSystem.Colors.backgroundSecondary)
                         .overlay(
                             RoundedRectangle(cornerRadius: 10)
                                 .stroke(accentColor.opacity(0.5), lineWidth: 1.5)

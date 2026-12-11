@@ -34,7 +34,7 @@ struct CharacterHeaderView: View {
                 VStack(spacing: 4) {
                     ZStack {
                         Circle()
-                            .fill(Color.accentColor.opacity(0.2))  // Mantém relativo à cor de acento
+                            .fill(.tint.opacity(0.2))  // Mantém relativo à cor de acento
                             .frame(width: 60, height: 60)
                         
                         Text("\(character.level)")
@@ -104,7 +104,7 @@ struct EmptyCharacterView: View {
                     .font(.headline)
                     .foregroundColor(.white)
                     .padding()
-                    .background(Color.accentColor)
+                    .background(.tint)
                     .cornerRadius(12)
             }
         }

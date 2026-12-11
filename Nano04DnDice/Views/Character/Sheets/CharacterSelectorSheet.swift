@@ -101,7 +101,7 @@ struct PDFShareSheet: View {
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color.accentColor)
+                            .background(.tint)
                             .cornerRadius(12)
                     }
                     .padding(.horizontal)

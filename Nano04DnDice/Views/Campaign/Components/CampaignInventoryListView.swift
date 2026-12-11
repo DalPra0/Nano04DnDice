@@ -87,7 +87,7 @@ struct CategoryFilterButton: View {
                 .fontWeight(isSelected ? .semibold : .regular)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(isSelected ? Color.accentColor : Color(.systemGray5))
+                .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.systemGray5)))
                 .foregroundColor(isSelected ? .white : .primary)
                 .cornerRadius(8)
         }

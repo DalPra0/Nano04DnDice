@@ -23,7 +23,7 @@ struct AddCharacterView: View {
     private let races = ["Dragonborn", "Dwarf", "Elf", "Gnome", "Half-Elf", "Half-Orc", "Halfling", "Human", "Tiefling"]
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section("Basic Info") {
                     TextField("Character Name", text: $name)

@@ -29,7 +29,7 @@ struct CharacterInfoTabView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(trait.name).font(.headline)
-                            Text(trait.source).font(.caption).foregroundColor(.secondary)
+                            Text(trait.source).font(.caption).foregroundStyle(.secondary)
                             if !trait.descriptionText.isEmpty {
                                 Text(trait.descriptionText).font(.body)
                             }
@@ -84,7 +84,7 @@ struct CurrencyView: View {
         VStack {
             Text(label)
                 .font(.caption)
-                .foregroundColor(color)
+                .foregroundStyle(color)
             TextField("0", value: $value, format: .number)
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.center)
@@ -100,7 +100,7 @@ struct InfoRow: View {
     var body: some View {
         HStack {
             Text(title)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
             Spacer()
             Text(value)
         }

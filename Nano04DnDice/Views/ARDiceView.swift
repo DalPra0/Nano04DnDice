@@ -34,7 +34,7 @@ struct ARDiceView: View {
                         }) {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.system(size: 32))
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                                 .shadow(color: .black.opacity(0.3), radius: 4, x: 0, y: 2)
                         }
                         .accessibilityLabel("Fechar visualização AR")
@@ -47,7 +47,7 @@ struct ARDiceView: View {
                     if !arCoordinator.surfaceDetected {
                         Text("Aponte a câmera para uma superfície plana")
                             .font(.custom("PlayfairDisplay-Regular", size: 16))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .padding()
                             .background(
                                 RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusMedium)
@@ -64,12 +64,12 @@ struct ARDiceView: View {
                         VStack(spacing: 8) {
                             Text("RESULTADO")
                                 .font(.custom("PlayfairDisplay-Bold", size: 16))
-                                .foregroundColor(DesignSystem.Colors.textSecondary)
+                                .foregroundStyle(DesignSystem.Colors.textSecondary)
                                 .tracking(3)
                             
                             Text("\(result)")
                                 .font(.custom("PlayfairDisplay-Black", size: 72))
-                                .foregroundColor(currentTheme.accentColor.color)
+                                .foregroundStyle(currentTheme.accentColor.color)
                                 .shadow(color: currentTheme.accentColor.color.opacity(0.5), radius: 20, x: 0, y: 0)
                         }
                         .padding()
@@ -94,7 +94,7 @@ struct ARDiceView: View {
             } else {
                 // Loading state while checking permission
                 ProgressView("Verificando permissões...")
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
             }
         }
         .onAppear {
@@ -149,7 +149,7 @@ struct ARDiceView: View {
             if arCoordinator.surfaceDetected && !arCoordinator.isDiceThrown {
                 Text("SEGURE E ARRASTE PARA ARREMESSAR")
                     .font(.custom("PlayfairDisplay-Bold", size: 14))
-                    .foregroundColor(currentTheme.accentColor.color)
+                    .foregroundStyle(currentTheme.accentColor.color)
                     .tracking(2)
                     .opacity(isDragging ? 0.3 : 1.0)
                     .accessibilityLabel("Arraste o dado para arremessar")
@@ -175,7 +175,7 @@ struct ARDiceView: View {
                         
                         Image(systemName: "dice.fill")
                             .font(.system(size: 70))
-                            .foregroundColor(currentTheme.accentColor.color)
+                            .foregroundStyle(currentTheme.accentColor.color)
                             .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
                         
                         Circle()
@@ -215,10 +215,10 @@ struct ARDiceView: View {
                     VStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.system(size: 50))
-                            .foregroundColor(.green)
+                            .foregroundStyle(.green)
                         Text("Dado arremessado!")
                             .font(.custom("PlayfairDisplay-Regular", size: 14))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .transition(.scale.combined(with: .opacity))
                     .accessibilityElement(children: .combine)
@@ -323,15 +323,15 @@ struct ARDiceView: View {
         VStack(spacing: 24) {
             Image(systemName: "camera.fill")
                 .font(.system(size: 72))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
             
             Text("Permissão de Câmera Necessária")
                 .font(.custom("PlayfairDisplay-Bold", size: 24))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             
             Text("Para usar a visualização AR, você precisa permitir acesso à câmera nas Configurações do iOS.")
                 .font(.custom("PlayfairDisplay-Regular", size: 16))
-                .foregroundColor(DesignSystem.Colors.textSecondary)
+                .foregroundStyle(DesignSystem.Colors.textSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
             
@@ -342,7 +342,7 @@ struct ARDiceView: View {
             }) {
                 Text("Abrir Configurações")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .padding()
                     .frame(maxWidth: 280)
                     .background(
@@ -356,7 +356,7 @@ struct ARDiceView: View {
             }) {
                 Text("Voltar")
                     .font(.custom("PlayfairDisplay-Regular", size: 16))
-                    .foregroundColor(DesignSystem.Colors.textSecondary)
+                    .foregroundStyle(DesignSystem.Colors.textSecondary)
             }
             .padding(.top, 8)
         }

@@ -6,7 +6,7 @@ struct EditInventoryItemView: View {
     @Bindable var item: InventoryItem
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Item Info")) {
                     TextField("Item Name", text: $item.name)

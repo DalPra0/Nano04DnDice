@@ -43,13 +43,13 @@ struct CampaignsListView: View {
                 VStack(spacing: 16) {
                     Image(systemName: "book.closed")
                         .font(.system(size: 50))
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("No Campaigns Yet")
                         .font(.title3)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("Create a campaign using the + button")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }

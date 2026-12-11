@@ -13,7 +13,7 @@ struct MultipleDiceResultView: View {
                     ForEach(Array(result.results.enumerated()), id: \.offset) { index, value in
                         Text("\(value)")
                             .font(.custom("PlayfairDisplay-Black", size: 56))
-                            .foregroundColor(diceColor(for: value))
+                            .foregroundStyle(diceColor(for: value))
                             .frame(width: 90, height: 110)
                             .background(
                                 RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusLarge)
@@ -32,12 +32,12 @@ struct MultipleDiceResultView: View {
             VStack(spacing: 8) {
                 Text("TOTAL")
                     .font(.custom("PlayfairDisplay-Bold", size: 16))
-                    .foregroundColor(backgroundColor.contrastTextSecondary)
+                    .foregroundStyle(backgroundColor.contrastTextSecondary)
                     .tracking(3)
                 
                 Text("\(result.total)")
                     .font(.custom("PlayfairDisplay-Black", size: 72))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
             }
             .padding(.vertical, 8)
             .padding(.vertical, 8)
@@ -49,14 +49,14 @@ struct MultipleDiceResultView: View {
                     statItem(label: "MIN", value: "\(result.results.min() ?? 0)")
                 }
                 .font(.custom("PlayfairDisplay-Regular", size: 14))
-                .foregroundColor(backgroundColor.contrastTextSecondary)
+                .foregroundStyle(backgroundColor.contrastTextSecondary)
                 .padding(.top, 4)
             }
             
             Button(action: onContinue) {
                 Text("CONTINUE")
                     .font(.custom("PlayfairDisplay-Bold", size: 20))
-                    .foregroundColor(.black)
+                    .foregroundStyle(.black)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 18)
                     .background(
@@ -104,7 +104,7 @@ struct MultipleDiceResultView: View {
                 quantity: 3,
                 results: [4, 6, 2]
             ),
-            accentColor: Color(hex: "#FFD700")!,
+            accentColor: DesignSystem.Colors.brandGold,
             backgroundColor: .black,
             onContinue: {}
         )

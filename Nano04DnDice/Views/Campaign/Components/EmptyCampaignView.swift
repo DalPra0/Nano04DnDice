@@ -8,7 +8,7 @@ struct EmptyCampaignView: View {
         VStack(spacing: 20) {
             Image(systemName: "book.closed")
                 .font(.system(size: 60))
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
             
             Text("No Active Campaign")
                 .font(.title2)
@@ -16,7 +16,7 @@ struct EmptyCampaignView: View {
             
             Text("Create a campaign to start managing NPCs and inventory")
                 .font(.subheadline)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
             
@@ -26,7 +26,7 @@ struct EmptyCampaignView: View {
                     .padding()
                     .frame(maxWidth: 300)
                     .background(.tint)
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .cornerRadius(12)
             }
         }

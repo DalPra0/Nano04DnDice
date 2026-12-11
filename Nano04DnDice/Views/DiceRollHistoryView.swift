@@ -39,7 +39,7 @@ struct DiceRollHistoryView: View {
                             VStack(alignment: .leading, spacing: 16) {
                                 Text("CHRONICLES")
                                     .font(.custom("PlayfairDisplay-Bold", size: 14))
-                                    .foregroundColor(accentColor.opacity(0.7))
+                                    .foregroundStyle(accentColor.opacity(0.7))
                                     .tracking(4)
                                     .padding(.horizontal, 4)
                                 
@@ -66,7 +66,7 @@ struct DiceRollHistoryView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
@@ -75,7 +75,7 @@ struct DiceRollHistoryView: View {
                 
                 Text("ROLL HISTORY")
                     .font(.custom("PlayfairDisplay-Black", size: 20))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .tracking(2)
                 
                 Spacer()
@@ -84,7 +84,7 @@ struct DiceRollHistoryView: View {
                     Button(action: { confirmingClear = true }) {
                         Image(systemName: "trash")
                             .font(.system(size: 18))
-                            .foregroundColor(.red.opacity(0.8))
+                            .foregroundStyle(.red.opacity(0.8))
                             .frame(width: 44, height: 44)
                             .background(Circle().fill(Color.red.opacity(0.1)))
                     }
@@ -121,17 +121,17 @@ struct DiceRollHistoryView: View {
                 
                 Image(systemName: "scroll.fill")
                     .font(.system(size: 50))
-                    .foregroundColor(accentColor.opacity(0.5))
+                    .foregroundStyle(accentColor.opacity(0.5))
             }
             
             VStack(spacing: 8) {
                 Text("The Archives are Empty")
                     .font(.custom("PlayfairDisplay-Bold", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 
                 Text("Your legendary deeds have not yet been recorded.")
                     .font(.custom("PlayfairDisplay-Regular", size: 16))
-                    .foregroundColor(DesignSystem.Colors.textTertiary)
+                    .foregroundStyle(DesignSystem.Colors.textTertiary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 40)
             }
@@ -145,12 +145,12 @@ struct DiceRollHistoryView: View {
             HStack {
                 Text("INSIGHTS")
                     .font(.custom("PlayfairDisplay-Bold", size: 14))
-                    .foregroundColor(accentColor.opacity(0.7))
+                    .foregroundStyle(accentColor.opacity(0.7))
                     .tracking(4)
                 Spacer()
                 Text("Most Used: \(stats.mostUsedDice)")
                     .font(.custom("PlayfairDisplay-Regular", size: 12))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .background(accentColor.opacity(0.1))
@@ -184,15 +184,15 @@ struct StatCard: View {
         VStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.system(size: 14))
-                .foregroundColor(accentColor.opacity(0.7))
+                .foregroundStyle(accentColor.opacity(0.7))
             
             Text(value)
                 .font(.custom("PlayfairDisplay-Black", size: 22))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             
             Text(label.uppercased())
                 .font(.custom("PlayfairDisplay-Bold", size: 10))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
                 .tracking(1)
         }
         .frame(maxWidth: .infinity)
@@ -217,11 +217,11 @@ struct StatCardMini: View {
         HStack {
             Text(label)
                 .font(.custom("PlayfairDisplay-Regular", size: 14))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
             Spacer()
             Text(value)
                 .font(.custom("PlayfairDisplay-Black", size: 18))
-                .foregroundColor(color)
+                .foregroundStyle(color)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -256,14 +256,14 @@ struct HistoryEntryCard: View {
                 
                 Text(entry.diceType.name.replacingOccurrences(of: "d", with: ""))
                     .font(.custom("PlayfairDisplay-Black", size: 14))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
             }
             
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 8) {
                     Text(entry.diceType.name)
                         .font(.custom("PlayfairDisplay-Bold", size: 16))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                     
                     if entry.rollMode != .normal {
                         Text(entry.rollMode.displayName.uppercased())
@@ -271,14 +271,14 @@ struct HistoryEntryCard: View {
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)
                             .background(entry.rollMode == .blessed ? Color.green.opacity(0.2) : Color.red.opacity(0.2))
-                            .foregroundColor(entry.rollMode == .blessed ? .green : .red)
+                            .foregroundStyle(entry.rollMode == .blessed ? .green : .red)
                             .cornerRadius(4)
                     }
                 }
                 
                 Text(timeAgo)
                     .font(.custom("PlayfairDisplay-Regular", size: 12))
-                    .foregroundColor(DesignSystem.Colors.textTertiary)
+                    .foregroundStyle(DesignSystem.Colors.textTertiary)
             }
             
             Spacer()
@@ -288,13 +288,13 @@ struct HistoryEntryCard: View {
                 if let second = entry.secondResult {
                     Text("\(second)")
                         .font(.custom("PlayfairDisplay-Bold", size: 14))
-                        .foregroundColor(DesignSystem.Colors.textDisabled)
+                        .foregroundStyle(DesignSystem.Colors.textDisabled)
                         .strikethrough()
                 }
                 
                 Text("\(entry.result)")
                     .font(.custom("PlayfairDisplay-Black", size: 28))
-                    .foregroundColor(entry.isCritical ? .green : entry.isFumble ? .red : accentColor)
+                    .foregroundStyle(entry.isCritical ? .green : entry.isFumble ? .red : accentColor)
                     .shadow(color: (entry.isCritical ? Color.green : entry.isFumble ? Color.red : Color.clear).opacity(0.5), radius: 8)
             }
         }

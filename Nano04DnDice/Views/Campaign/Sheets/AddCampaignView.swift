@@ -9,7 +9,7 @@ struct AddCampaignView: View {
     @State private var description = ""
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Campaign Details")) {
                     TextField("Campaign Name", text: $name)

@@ -77,7 +77,7 @@ struct AudioSettingsView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                 }
                 
@@ -85,7 +85,7 @@ struct AudioSettingsView: View {
                 
                 Text("AUDIO SETTINGS")
                     .font(.custom("PlayfairDisplay-Black", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .tracking(2)
                 
                 Spacer()
@@ -115,18 +115,18 @@ struct AudioSettingsView: View {
                 
                 Image(systemName: "waveform.circle.fill")
                     .font(.system(size: 60))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
                     .shadow(color: accentColor.opacity(0.5), radius: 15)
             }
             
             VStack(spacing: 4) {
                 Text("Sonic Experience")
                     .font(.custom("PlayfairDisplay-Bold", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 
                 Text("Fine-tune the sounds of your destiny")
                     .font(.custom("PlayfairDisplay-Regular", size: 14))
-                    .foregroundColor(DesignSystem.Colors.textTertiary)
+                    .foregroundStyle(DesignSystem.Colors.textTertiary)
             }
         }
     }
@@ -134,7 +134,7 @@ struct AudioSettingsView: View {
     private func sectionLabel(_ text: String) -> some View {
         Text(text)
             .font(.custom("PlayfairDisplay-Bold", size: 12))
-            .foregroundColor(accentColor.opacity(0.8))
+            .foregroundStyle(accentColor.opacity(0.8))
             .tracking(3)
             .padding(.leading, 8)
     }
@@ -144,10 +144,10 @@ struct AudioSettingsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Sound Effects")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Text(audioManager.isSFXEnabled ? "Magic sounds active" : "Silent rolling")
                     .font(.custom("PlayfairDisplay-Regular", size: 12))
-                    .foregroundColor(DesignSystem.Colors.textTertiary)
+                    .foregroundStyle(DesignSystem.Colors.textTertiary)
             }
             Spacer()
             Toggle("", isOn: $audioManager.isSFXEnabled)
@@ -163,22 +163,22 @@ struct AudioSettingsView: View {
             HStack {
                 Text("Master Volume")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Spacer()
                 Text("\(Int(audioManager.masterVolume * 100))%")
                     .font(.custom("PlayfairDisplay-Black", size: 16))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
             }
             
             HStack(spacing: 16) {
                 Image(systemName: "speaker.fill")
-                    .foregroundColor(DesignSystem.Colors.textTertiary)
+                    .foregroundStyle(DesignSystem.Colors.textTertiary)
                 
                 Slider(value: $audioManager.masterVolume, in: 0...1)
                     .tint(accentColor)
                 
                 Image(systemName: "speaker.wave.3.fill")
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
             }
             
             Button(action: { audioManager.playDiceRoll() }) {
@@ -187,7 +187,7 @@ struct AudioSettingsView: View {
                     Text("Test Current Volume")
                 }
                 .font(.custom("PlayfairDisplay-Bold", size: 14))
-                .foregroundColor(accentColor)
+                .foregroundStyle(accentColor)
                 .padding(.vertical, 8)
                 .frame(maxWidth: .infinity)
                 .background(accentColor.opacity(0.1))
@@ -207,14 +207,14 @@ struct SoundRow: View {
         HStack(spacing: 12) {
             Text(soundType.displayName)
                 .font(.custom("PlayfairDisplay-Bold", size: 16))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             
             Spacer()
             
             Button(action: onTest) {
                 Label("Preview", systemImage: "play.fill")
                     .font(.custom("PlayfairDisplay-Bold", size: 13))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
                     .padding(.horizontal, 20)
                     .frame(minHeight: 44)
                     .background(accentColor.opacity(0.1))

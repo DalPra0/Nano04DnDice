@@ -6,7 +6,7 @@ struct EditCampaignView: View {
     @Bindable var campaign: Campaign
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Campaign Details")) {
                     TextField("Campaign Name", text: $campaign.name)

@@ -21,7 +21,7 @@ struct EditCharacterSkillsSection: View {
                         Text(skill.rawValue)
                         Text("(\(skill.abilityScore.rawValue))")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                 }
             }

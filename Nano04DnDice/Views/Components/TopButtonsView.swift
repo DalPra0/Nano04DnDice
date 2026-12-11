@@ -50,7 +50,7 @@ struct TopButtonsView: View {
                     Button(action: onShowThemes) {
                         Image(systemName: "paintpalette.fill")
                             .font(.system(size: 20, weight: .semibold))
-                            .foregroundColor(accentColor)
+                            .foregroundStyle(accentColor)
                             .frame(width: 44, height: 44)
                             .background(Circle().fill(DesignSystem.Colors.backgroundOverlay))
                     }
@@ -61,7 +61,7 @@ struct TopButtonsView: View {
                     }) {
                         Image(systemName: "arkit")
                             .font(.system(size: 20, weight: .semibold))
-                            .foregroundColor(accentColor)
+                            .foregroundStyle(accentColor)
                             .frame(width: 44, height: 44)
                             .background(Circle().fill(DesignSystem.Colors.backgroundOverlay))
                     }
@@ -84,7 +84,7 @@ struct TopButtonsView: View {
                         }) {
                             Image(systemName: isMenuOpen ? "xmark" : "line.3.horizontal")
                                 .font(.system(size: 22, weight: .medium))
-                                .foregroundColor(accentColor)
+                                .foregroundStyle(accentColor)
                                 .frame(width: 44, height: 44)
                                 .background(Circle().fill(DesignSystem.Colors.backgroundOverlay))
                         }
@@ -139,7 +139,7 @@ struct MenuButton: View {
                     .font(.custom("PlayfairDisplay-Bold", size: 16))
                     .fixedSize() // "Campaign Manager" stays on one line
             }
-            .foregroundColor(.black)
+            .foregroundStyle(.black)
             .padding(.horizontal, 20)
             .padding(.vertical, 14)
             .background(

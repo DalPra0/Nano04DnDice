@@ -10,27 +10,27 @@ struct CustomDiceSheet: View {
     @FocusState private var isTextFieldFocused: Bool
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack {
                 Color.black.opacity(0.95)
                     .ignoresSafeArea()
+                    .preferredColorScheme(.dark)
                 
-                VStack(spacing: 24) {
-                    Spacer()
-                    
-                    headerView
-                    
-                    inputView
-                    
-                    bonusView
-                    
-                    quickSelectView
-                    
-                    Spacer()
-                    
-                    confirmButton
+                ScrollView {
+                    VStack(spacing: 24) {
+                        headerView
+                        
+                        inputView
+                        
+                        bonusView
+                        
+                        quickSelectView
+                    }
+                    .padding(.vertical, 24)
                 }
             }
+            // Pinned above the number pad, which has no return key to dismiss it
+            .safeAreaInset(edge: .bottom) { confirmButton.padding(.top, 8).background(Color.black) }
             .navigationTitle("Custom Dice")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -38,7 +38,7 @@ struct CustomDiceSheet: View {
                     Button("Cancel") {
                         dismiss()
                     }
-                    .foregroundColor(Color(hex: "#FFD700"))
+                    .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
             }
             .onAppear {
@@ -54,18 +54,10 @@ struct CustomDiceSheet: View {
     
     
     private var headerView: some View {
-        VStack(spacing: DesignSystem.Spacing.md) {  // 16pt
-            Image(systemName: "dice.fill")
-                .font(.system(size: 80))
-            
-            Text("Custom Dice")
-                .font(.custom("PlayfairDisplay-Bold", size: 28))
-                .foregroundColor(.white)
-            
-            Text("Enter number of sides (2-100)")
-                .font(.custom("PlayfairDisplay-Regular", size: 14))
-                .foregroundColor(DesignSystem.Colors.textSecondary)
-        }
+        // The navigation bar already names the screen; more here pushes the controls under the keyboard
+        Text("Enter number of sides (2-100)")
+            .font(.custom("PlayfairDisplay-Regular", size: 14))
+            .foregroundStyle(DesignSystem.Colors.textSecondary)
     }
     
     private var inputView: some View {
@@ -73,7 +65,7 @@ struct CustomDiceSheet: View {
             TextField("20", text: $diceSides)
                 .keyboardType(.numberPad)
                 .font(.custom("PlayfairDisplay-Bold", size: 60))
-                .foregroundColor(Color(hex: "#FFD700"))
+                .foregroundStyle(DesignSystem.Colors.brandGold)
                 .multilineTextAlignment(.center)
                 .focused($isTextFieldFocused)
                 .padding()
@@ -82,7 +74,7 @@ struct CustomDiceSheet: View {
                         .fill(DesignSystem.Colors.backgroundOverlay)
                         .overlay(
                             RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusXLarge)
-                                .stroke(Color(hex: "#FFD700")!, lineWidth: 2)
+                                .stroke(DesignSystem.Colors.brandGold, lineWidth: 2)
                         )
                 )
             
@@ -90,7 +82,7 @@ struct CustomDiceSheet: View {
                 if sides < 2 || sides > 100 {
                     Text("⚠️ Enter a number between 2 and 100")
                         .font(.custom("PlayfairDisplay-Regular", size: 12))
-                        .foregroundColor(.red)
+                        .foregroundStyle(.red)
                 }
             }
         }
@@ -101,7 +93,7 @@ struct CustomDiceSheet: View {
         VStack(spacing: 8) {
             Text("Proficiency Bonus")
                 .font(.custom("PlayfairDisplay-Regular", size: 12))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
             
             HStack(spacing: 16) {
                 Button(action: {
@@ -111,14 +103,14 @@ struct CustomDiceSheet: View {
                 }) {
                     Image(systemName: "minus.circle.fill")
                         .font(.system(size: 28))
-                        .foregroundColor(Color(hex: "#FFD700"))
+                        .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
                 .disabled(proficiencyBonus <= -10)
                 .opacity(proficiencyBonus <= -10 ? 0.3 : 1.0)
                 
                 Text("\(proficiencyBonus >= 0 ? "+" : "")\(proficiencyBonus)")
                     .font(.custom("PlayfairDisplay-Bold", size: 32))
-                    .foregroundColor(Color(hex: "#FFD700"))
+                    .foregroundStyle(DesignSystem.Colors.brandGold)
                     .frame(minWidth: 80)
                 
                 Button(action: {
@@ -128,7 +120,7 @@ struct CustomDiceSheet: View {
                 }) {
                     Image(systemName: "plus.circle.fill")
                         .font(.system(size: 28))
-                        .foregroundColor(Color(hex: "#FFD700"))
+                        .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
                 .disabled(proficiencyBonus >= 10)
                 .opacity(proficiencyBonus >= 10 ? 0.3 : 1.0)
@@ -141,7 +133,7 @@ struct CustomDiceSheet: View {
         VStack(spacing: 12) {
             Text("Quick Shortcuts")
                 .font(.custom("PlayfairDisplay-Bold", size: 14))
-                .foregroundColor(DesignSystem.Colors.textSecondary)
+                .foregroundStyle(DesignSystem.Colors.textSecondary)
             
             LazyVGrid(columns: [GridItem(), GridItem(), GridItem()], spacing: 12) {
                 ForEach([30, 50, 100], id: \.self) { sides in
@@ -150,12 +142,12 @@ struct CustomDiceSheet: View {
                     }) {
                         Text("D\(sides)")
                             .font(.custom("PlayfairDisplay-Bold", size: 16))
-                            .foregroundColor(.black)
+                            .foregroundStyle(.black)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                             .background(
                                 RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusMedium)
-                                    .fill(Color(hex: "#FFD700")!)
+                                    .fill(DesignSystem.Colors.brandGold)
                             )
                     }
                 }
@@ -168,19 +160,19 @@ struct CustomDiceSheet: View {
         Button(action: onConfirm) {
             Text("CONFIRM")
                 .font(.custom("PlayfairDisplay-Bold", size: 18))
-                .foregroundColor(.black)
+                .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
                 .padding()
                 .background(
                     RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusLarge)
-                        .fill(Color(hex: "#FFD700")!)
-                        .shadow(color: Color(hex: "#FFD700")!.opacity(0.5), radius: 10)  // Mantém relativo ao dourado
+                        .fill(DesignSystem.Colors.brandGold)
+                        .shadow(color: DesignSystem.Colors.brandGold.opacity(0.5), radius: 10)  // Mantém relativo ao dourado
                 )
         }
         .disabled(!isValidInput)
         .opacity(isValidInput ? 1.0 : 0.5)
         .padding(.horizontal, 40)
-        .padding(.bottom, 40)
+        .padding(.bottom, 12)
     }
     
     

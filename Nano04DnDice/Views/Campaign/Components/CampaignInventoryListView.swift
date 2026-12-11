@@ -56,13 +56,13 @@ struct CampaignInventoryListView: View {
                 VStack(spacing: 16) {
                     Image(systemName: "bag")
                         .font(.system(size: 50))
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("No Items Yet")
                         .font(.title3)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("Add items using the + button")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
@@ -88,7 +88,7 @@ struct CategoryFilterButton: View {
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.systemGray5)))
-                .foregroundColor(isSelected ? .white : .primary)
+                .foregroundStyle(isSelected ? .white : .primary)
                 .cornerRadius(8)
         }
     }

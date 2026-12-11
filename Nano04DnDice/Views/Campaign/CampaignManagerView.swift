@@ -96,7 +96,7 @@ struct CampaignManagerView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
@@ -106,13 +106,13 @@ struct CampaignManagerView: View {
                 VStack(spacing: 2) {
                     Text("CAMPAIGN MANAGER")
                         .font(.custom("PlayfairDisplay-Black", size: 16))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .tracking(2)
                     
                     if let active = activeCampaign {
                         Text(active.name.uppercased())
                             .font(.custom("PlayfairDisplay-Bold", size: 10))
-                            .foregroundColor(accentColor.opacity(0.7))
+                            .foregroundStyle(accentColor.opacity(0.7))
                             .tracking(1)
                     }
                 }
@@ -138,7 +138,7 @@ struct CampaignManagerView: View {
                 } label: {
                     Image(systemName: "plus.circle.fill")
                         .font(.system(size: 24))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                 }
             }
@@ -179,7 +179,7 @@ struct TabButton: View {
                     .cornerRadius(1)
                     .padding(.top, 4)
             }
-            .foregroundColor(isSelected ? accentColor : .white.opacity(0.4))
+            .foregroundStyle(isSelected ? accentColor : .white.opacity(0.4))
             .frame(maxWidth: .infinity)
         }
     }

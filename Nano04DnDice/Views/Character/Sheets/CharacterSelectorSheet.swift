@@ -10,7 +10,7 @@ struct CharacterSelectorSheet: View {
     @State private var characterToDelete: PlayerCharacter?
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 ForEach(characters) { character in
                     Button(action: {
@@ -23,14 +23,14 @@ struct CharacterSelectorSheet: View {
                                     .font(.headline)
                                 Text("\(character.race) \(character.characterClass) • Lvl \(character.level)")
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundStyle(.secondary)
                             }
                             
                             Spacer()
                             
                             if character.isActive {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
+                                    .foregroundStyle(.green)
                             }
                         }
                     }
@@ -77,11 +77,11 @@ struct PDFShareSheet: View {
     }
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             VStack(spacing: 24) {
                 Image(systemName: "doc.text.fill")
                     .font(.system(size: 60))
-                    .foregroundColor(.accentColor)
+                    .foregroundStyle(.tint)
                 
                 Text("D&D 5E Character Sheet")
                     .font(.title2)
@@ -89,7 +89,7 @@ struct PDFShareSheet: View {
                 
                 Text("Official fillable PDF character sheet")
                     .font(.body)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 
                 if pdfURL != nil {
@@ -98,7 +98,7 @@ struct PDFShareSheet: View {
                     }) {
                         Label("Download PDF", systemImage: "arrow.down.circle.fill")
                             .font(.headline)
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(.tint)
@@ -107,7 +107,7 @@ struct PDFShareSheet: View {
                     .padding(.horizontal)
                 } else {
                     Text("PDF file not found")
-                        .foregroundColor(.red)
+                        .foregroundStyle(.red)
                         .font(.caption)
                 }
             }

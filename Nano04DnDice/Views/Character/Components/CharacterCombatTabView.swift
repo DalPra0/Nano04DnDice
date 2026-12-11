@@ -34,7 +34,7 @@ struct CharacterCombatTabView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                                 .background(Color.orange.opacity(0.2))
-                                .foregroundColor(.orange)
+                                .foregroundStyle(.orange)
                                 .cornerRadius(8)
                         }
                         
@@ -47,7 +47,7 @@ struct CharacterCombatTabView: View {
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                                 .background(Color.blue.opacity(0.2))
-                                .foregroundColor(.blue)
+                                .foregroundStyle(.blue)
                                 .cornerRadius(8)
                         }
                     }
@@ -72,7 +72,7 @@ struct CharacterCombatTabView: View {
                     
                     if (character.attacks ?? []).isEmpty {
                         Text("No attacks configured.")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                             .padding()
                     } else {
                         ForEach(character.attacks ?? []) { attack in
@@ -85,7 +85,7 @@ struct CharacterCombatTabView: View {
                                             .font(.headline)
                                         Text(attack.damageType)
                                             .font(.caption)
-                                            .foregroundColor(.secondary)
+                                            .foregroundStyle(.secondary)
                                     }
                                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                     .contentShape(Rectangle())
@@ -155,7 +155,7 @@ struct CharacterCombatTabView: View {
             .padding(.horizontal, 10)
             .frame(minHeight: 44)
             .background(.tint.opacity(0.2))
-            .foregroundColor(.accentColor)
+            .foregroundStyle(.tint)
             .cornerRadius(8)
     }
     
@@ -174,12 +174,12 @@ struct EquipmentRow: View {
     var body: some View {
         HStack {
             Image(systemName: icon)
-                .foregroundColor(.accentColor)
+                .foregroundStyle(.tint)
                 .frame(width: 24)
             VStack(alignment: .leading) {
                 Text(title)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
                 Text(name.isEmpty ? "None" : name)
                     .font(.body)
             }

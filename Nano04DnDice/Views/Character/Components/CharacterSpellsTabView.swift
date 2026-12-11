@@ -12,21 +12,21 @@ struct CharacterSpellsTabView: View {
                 HStack {
                     VStack {
                         Text("Ability")
-                            .font(.caption).foregroundColor(.secondary)
+                            .font(.caption).foregroundStyle(.secondary)
                         Text(character.spellcastingAbility ?? "INT")
                             .font(.headline)
                     }
                     Spacer()
                     VStack {
                         Text("Save DC")
-                            .font(.caption).foregroundColor(.secondary)
+                            .font(.caption).foregroundStyle(.secondary)
                         Text("\(8 + character.proficiencyBonus + spellcastingModifier)")
                             .font(.headline)
                     }
                     Spacer()
                     VStack {
                         Text("Attack Bonus")
-                            .font(.caption).foregroundColor(.secondary)
+                            .font(.caption).foregroundStyle(.secondary)
                         Text((character.proficiencyBonus + spellcastingModifier).formatted(.number.sign(strategy: .always())))
                             .font(.headline)
                     }
@@ -41,7 +41,7 @@ struct CharacterSpellsTabView: View {
                     
                     if (1...9).allSatisfy({ character.spellSlot(level: $0).total == 0 }) {
                         Text("Set your spell slots in Edit Character.")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                     
                     ForEach(1...9, id: \.self) { level in
@@ -88,7 +88,7 @@ struct CharacterSpellsTabView: View {
                     
                     if (character.spells ?? []).isEmpty {
                         Text("No spells added.")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                             .padding()
                     } else {
                         ForEach(0...9, id: \.self) { level in
@@ -108,7 +108,7 @@ struct CharacterSpellsTabView: View {
                                                 Text(spell.name).font(.body)
                                                 Text("\(spell.castingTime) • \(spell.range)")
                                                     .font(.caption)
-                                                    .foregroundColor(.secondary)
+                                                    .foregroundStyle(.secondary)
                                             }
                                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                             .contentShape(Rectangle())
@@ -122,7 +122,7 @@ struct CharacterSpellsTabView: View {
                                             character.upsert(toggled)
                                         } label: {
                                             Image(systemName: spell.isPrepared ? "star.fill" : "star")
-                                                .foregroundColor(.accentColor)
+                                                .foregroundStyle(.tint)
                                                 .frame(width: 44, height: 44)
                                         }
                                         .accessibilityLabel(spell.isPrepared ? "Prepared" : "Not prepared")

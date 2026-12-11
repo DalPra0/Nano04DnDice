@@ -33,7 +33,7 @@ struct DiceSelectorView: View {
         Button(action: { onSelectDice(dice) }) {
             Text(dice.shortName)
                 .font(.custom("PlayfairDisplay-Bold", size: 18))
-                .foregroundColor(selectedDiceType == dice ? .black : accentColor)
+                .foregroundStyle(selectedDiceType == dice ? .black : accentColor)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
                 .background(
@@ -58,7 +58,7 @@ struct DiceSelectorView: View {
                 Text(selectedDiceType.isCustom ? "D\(selectedDiceType.sides)" : "D?")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
             }
-            .foregroundColor(selectedDiceType.isCustom ? .black : accentColor)
+            .foregroundStyle(selectedDiceType.isCustom ? .black : accentColor)
             .frame(maxWidth: .infinity)
             .frame(height: 48)
             .background(
@@ -83,7 +83,7 @@ struct DiceSelectorView: View {
                 Text("×D")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
             }
-            .foregroundColor(accentColor)
+            .foregroundStyle(accentColor)
             .frame(maxWidth: .infinity)
             .frame(height: 48)
             .background(

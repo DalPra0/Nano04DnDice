@@ -104,7 +104,7 @@ struct CharacterSheetView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
@@ -114,13 +114,13 @@ struct CharacterSheetView: View {
                 VStack(spacing: 2) {
                     Text("CHARACTER SHEET")
                         .font(.custom("PlayfairDisplay-Black", size: 16))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .tracking(2)
                     
                     if let character = activeCharacter {
                         Text(character.name.uppercased())
                             .font(.custom("PlayfairDisplay-Bold", size: 10))
-                            .foregroundColor(accentColor.opacity(0.7))
+                            .foregroundStyle(accentColor.opacity(0.7))
                             .tracking(1)
                     }
                 }
@@ -135,7 +135,7 @@ struct CharacterSheetView: View {
                         }) {
                             Image(systemName: "arrow.down.doc.fill")
                                 .font(.system(size: 18))
-                                .foregroundColor(accentColor)
+                                .foregroundStyle(accentColor)
                                 .frame(width: 44, height: 44)
                         }
                     }
@@ -143,7 +143,7 @@ struct CharacterSheetView: View {
                     Button(action: { showingCharacterSelector = true }) {
                         Image(systemName: "person.2.fill")
                             .font(.system(size: 18))
-                            .foregroundColor(accentColor)
+                            .foregroundStyle(accentColor)
                             .frame(width: 44, height: 44)
                     }
                 }
@@ -181,13 +181,13 @@ struct CharacterIdentityHeader: View {
                     Text("\(character.level)")
                         .font(.custom("PlayfairDisplay-Black", size: 18))
                 }
-                .foregroundColor(accentColor)
+                .foregroundStyle(accentColor)
             }
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(character.name)
                     .font(.custom("PlayfairDisplay-Black", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 
                 HStack(spacing: 8) {
                     Text(character.race)
@@ -195,7 +195,7 @@ struct CharacterIdentityHeader: View {
                     Text(character.characterClass)
                 }
                 .font(.custom("PlayfairDisplay-Bold", size: 14))
-                .foregroundColor(accentColor.opacity(0.8))
+                .foregroundStyle(accentColor.opacity(0.8))
             }
             
             Spacer()
@@ -204,7 +204,7 @@ struct CharacterIdentityHeader: View {
             Button { showingEdit = true } label: {
                 Image(systemName: "pencil.circle.fill")
                     .font(.system(size: 32))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
                     .frame(minWidth: 44, minHeight: 44)
             }
             .accessibilityLabel("Edit character")

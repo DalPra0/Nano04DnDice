@@ -15,7 +15,7 @@ struct RollButtonView: View {
             if rollMode != .normal {
                 Text(rollMode == .blessed ? "BLESSED" : "CURSED")
                     .font(.custom("PlayfairDisplay-Bold", size: 14))
-                    .foregroundColor(rollMode == .blessed ? .green : .red)
+                    .foregroundStyle(rollMode == .blessed ? .green : .red)
                     .accessibilityLabel(rollMode == .blessed ? "Modo abençoado" : "Modo amaldiçoado")
                     .accessibilityHint(rollMode == .blessed ? "Rola dois dados e usa o maior" : "Rola dois dados e usa o menor")
             }
@@ -53,7 +53,7 @@ struct ActionButton: View {
         Button(action: action) {
             Text(title)
                 .font(.custom("PlayfairDisplay-Bold", size: 20))
-                .foregroundColor(.black)
+                .foregroundStyle(.black)
                 .tracking(1.5)
                 .padding(.horizontal, 32)
                 .padding(.vertical, 16)

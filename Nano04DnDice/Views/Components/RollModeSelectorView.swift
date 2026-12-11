@@ -27,17 +27,17 @@ struct RollModeSelectorView: View {
                 HStack {
                     Text("ROLL MODE")
                         .font(.custom("PlayfairDisplay-Bold", size: 14))
-                        .foregroundColor(.white) // the card is dark on every theme
+                        .foregroundStyle(.white) // the card is dark on every theme
                     
                     Spacer()
                     
                     Text(selectedMode.displayName)
                         .font(.custom("PlayfairDisplay-Regular", size: 12))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                     
                     Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
                         .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 14)
@@ -91,11 +91,11 @@ struct RollModeSelectorView: View {
             HStack(spacing: 8) {
                 Image(systemName: icon)
                     .font(.system(size: 16))
-                    .foregroundColor(selectedMode == mode ? .black : accentColor)
+                    .foregroundStyle(selectedMode == mode ? .black : accentColor)
                 
                 Text(label)
                     .font(.custom("PlayfairDisplay-Bold", size: 16))
-                    .foregroundColor(selectedMode == mode ? .black : accentColor)
+                    .foregroundStyle(selectedMode == mode ? .black : accentColor)
                 
                 Spacer()
             }

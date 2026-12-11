@@ -13,12 +13,12 @@ struct DiceHeaderView: View {
             HStack(spacing: DesignSystem.Spacing.xxs + 2) {
                 Text("ROLLING")
                     .font(.custom("PlayfairDisplay-Bold", size: 20))
-                    .foregroundColor(backgroundColor.contrastTextSecondary)
+                    .foregroundStyle(backgroundColor.contrastTextSecondary)
                     .tracking(3)
                 
                 Text(diceName.uppercased())
                     .font(.custom("PlayfairDisplay-Black", size: 40))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.6)

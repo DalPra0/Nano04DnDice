@@ -59,7 +59,7 @@
 | `DetailedStatisticsView.swift:213-216`: o compilador avisa que pode travar abaixo do iOS 26 | Crítico | 12 |
 | O dado 3D perdeu o número e as arestas douradas que a 1.0 mostra; o D10 virou um cone | Alto | 7 |
 | O dado abre azul qualquer que seja o tema (o tema só é enviado antes de a cena carregar) | Médio | 7 |
-| O stepper de proficiência do editor de temas não tem efeito | Médio | 8 |
+| ~~O stepper de proficiência do editor de temas não tem efeito~~ (errado: o editor nunca teve esse controle; corrigido na execução) | — | 8 |
 | Botão CONTINUE cortado no rodapé em retrato | Médio | 12 |
 | Rodar os testes apaga o histórico de rolagens do simulador | Médio | 1 |
 | Descrição da loja promete o que o app não faz (imagem de fundo própria, partículas, 11 fontes, "compre uma vez" num app grátis) | Alto | 21 |

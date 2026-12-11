@@ -17,27 +17,16 @@ enum SoundType: String, CaseIterable, Codable {
         case .diceRoll: return "Dice Roll"
         case .critical: return "Critical Hit"
         case .fumble: return "Fumble"
-        case .successChime: return "Success"
-        case .failureDrone: return "Failure"
+        case .successChime: return "Critical Hit"
+        case .failureDrone: return "Fumble"
         }
     }
     
+    /// The sounds the app actually plays; `critical` and `fumble` have no file
+    static let listed: [SoundType] = [.diceRoll, .successChime, .failureDrone]
+    
     var defaultFileName: String {
         return self.rawValue
-    }
-}
-
-struct CustomSound: Codable, Identifiable {
-    let id: UUID
-    let type: SoundType
-    let fileName: String
-    let isCustom: Bool
-    
-    init(type: SoundType, fileName: String? = nil, isCustom: Bool = false) {
-        self.id = UUID()
-        self.type = type
-        self.fileName = fileName ?? type.defaultFileName
-        self.isCustom = isCustom
     }
 }
 
@@ -64,19 +53,10 @@ class AudioManager: ObservableObject {
         }
     }
     
-    @Published var customSounds: [SoundType: CustomSound] = [:] {
-        didSet {
-            saveCustomSounds()
-        }
-    }
-    
-    private let userDefaultsKey = "customSounds"
-    
     init() {
         self.isSFXEnabled = UserDefaults.standard.object(forKey: "isSFXEnabled") as? Bool ?? true
         self.masterVolume = UserDefaults.standard.object(forKey: "masterVolume") as? Float ?? 0.7
         
-        loadCustomSounds()
         setupAudioSession()
         preloadSounds()
     }
@@ -93,35 +73,15 @@ class AudioManager: ObservableObject {
     }
     
     /// Preload all sound files into memory for instant playback
-    /// Called on init and when custom sounds change
+    /// Called on init
     private func preloadSounds() {
         // Clear existing players to free memory
         audioPlayers.removeAll()
         
-        for type in SoundType.allCases {
-            let soundFileName = customSounds[type]?.fileName ?? type.defaultFileName
-            if let player = createPlayer(for: soundFileName) {
+        for type in SoundType.listed {
+            if let player = createPlayer(for: type.defaultFileName) {
                 audioPlayers[type.rawValue] = player
-                print("✅ Preloaded sound: \(soundFileName) for \(type.displayName)")
             }
-        }
-    }
-    
-    private func loadCustomSounds() {
-        if let data = UserDefaults.standard.data(forKey: userDefaultsKey),
-           let decoded = try? JSONDecoder().decode([SoundType: CustomSound].self, from: data) {
-            customSounds = decoded
-        } else {
-            // Initialize with default sounds
-            for type in SoundType.allCases {
-                customSounds[type] = CustomSound(type: type)
-            }
-        }
-    }
-    
-    private func saveCustomSounds() {
-        if let encoded = try? JSONEncoder().encode(customSounds) {
-            UserDefaults.standard.set(encoded, forKey: userDefaultsKey)
         }
     }
     
@@ -129,23 +89,6 @@ class AudioManager: ObservableObject {
         for player in audioPlayers.values {
             player.volume = masterVolume
         }
-    }
-    
-    func setCustomSound(for type: SoundType, fileName: String) {
-        customSounds[type] = CustomSound(type: type, fileName: fileName, isCustom: true)
-        preloadSounds()
-    }
-    
-    func resetToDefault(for type: SoundType) {
-        customSounds[type] = CustomSound(type: type)
-        preloadSounds()
-    }
-    
-    func resetAllToDefaults() {
-        for type in SoundType.allCases {
-            customSounds[type] = CustomSound(type: type)
-        }
-        preloadSounds()
     }
     
     private func createPlayer(for soundName: String) -> AVAudioPlayer? {
@@ -177,8 +120,7 @@ class AudioManager: ObservableObject {
             print("🔊 Playing SFX: \(soundType.displayName)")
         } else {
             print("⚠️ SFX não foi preloaded: \(soundType.rawValue)")
-            let soundFileName = customSounds[soundType]?.fileName ?? soundType.defaultFileName
-            if let newPlayer = createPlayer(for: soundFileName) {
+            if let newPlayer = createPlayer(for: soundType.defaultFileName) {
                 audioPlayers[soundType.rawValue] = newPlayer
                 newPlayer.volume = masterVolume * volume
                 newPlayer.play()

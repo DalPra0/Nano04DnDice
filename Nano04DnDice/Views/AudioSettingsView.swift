@@ -6,9 +6,6 @@ struct AudioSettingsView: View {
     @StateObject private var audioManager = AudioManager.shared
     @ObservedObject var themeManager: ThemeManager
     
-    @State private var showingSoundPicker = false
-    @State private var selectedSoundType: SoundType?
-    
     private var accentColor: Color {
         themeManager.currentTheme.accentColor.color
     }
@@ -54,27 +51,20 @@ struct AudioSettingsView: View {
                             sectionLabel("SOUNDSCAPES")
                             
                             VStack(spacing: 12) {
-                                ForEach(SoundType.allCases, id: \.self) { soundType in
-                                    SoundCustomRow(
+                                ForEach(SoundType.listed, id: \.self) { soundType in
+                                    SoundRow(
                                         soundType: soundType,
-                                        customSound: audioManager.customSounds[soundType],
                                         accentColor: accentColor,
-                                        onTest: { audioManager.playSFX(soundType) },
-                                        onCustomize: {
-                                            selectedSoundType = soundType
-                                            showingSoundPicker = true
-                                        },
-                                        onReset: { audioManager.resetToDefault(for: soundType) }
+                                        onTest: { audioManager.playSFX(soundType) }
                                     )
                                 }
                             }
                         }
                         
-                        resetAllButton
-                            .padding(.bottom, 40)
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 24)
+                    .padding(.bottom, 40)
                 }
             }
         }
@@ -206,85 +196,31 @@ struct AudioSettingsView: View {
         }
         .padding(20)
     }
-    
-    private var resetAllButton: some View {
-        Button(action: { audioManager.resetAllToDefaults() }) {
-            Text("RESET ALL TO DEFAULTS")
-                .font(.custom("PlayfairDisplay-Bold", size: 14))
-                .foregroundColor(.red.opacity(0.8))
-                .tracking(1)
-                .padding(.vertical, 16)
-                .frame(maxWidth: .infinity)
-                .background(Color.red.opacity(0.1))
-                .cornerRadius(12)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(Color.red.opacity(0.2), lineWidth: 1)
-                )
-        }
-    }
 }
 
-struct SoundCustomRow: View {
+struct SoundRow: View {
     let soundType: SoundType
-    let customSound: CustomSound?
     let accentColor: Color
     let onTest: () -> Void
-    let onCustomize: () -> Void
-    let onReset: () -> Void
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(soundType.displayName)
-                        .font(.custom("PlayfairDisplay-Bold", size: 16))
-                        .foregroundColor(.white)
-                    
-                    Text(customSound?.isCustom == true ? "Modified: \(customSound?.fileName ?? "")" : "Original Essence")
-                        .font(.custom("PlayfairDisplay-Regular", size: 12))
-                        .foregroundColor(customSound?.isCustom == true ? accentColor : DesignSystem.Colors.textTertiary)
-                }
-                
-                Spacer()
-                
-                if customSound?.isCustom == true {
-                    Button(action: onReset) {
-                        Image(systemName: "arrow.counterclockwise")
-                            .font(.system(size: 14, weight: .bold))
-                            .foregroundColor(.orange)
-                            .frame(width: 32, height: 32)
-                            .background(Color.orange.opacity(0.1))
-                            .clipShape(Circle())
-                    }
-                }
-            }
+        HStack(spacing: 12) {
+            Text(soundType.displayName)
+                .font(.custom("PlayfairDisplay-Bold", size: 16))
+                .foregroundColor(.white)
             
-            HStack(spacing: 12) {
-                Button(action: onTest) {
-                    Label("Preview", systemImage: "play.fill")
-                        .font(.custom("PlayfairDisplay-Bold", size: 13))
-                        .foregroundColor(accentColor)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(accentColor.opacity(0.1))
-                        .cornerRadius(8)
-                }
-                
-                Button(action: onCustomize) {
-                    Label("Custom", systemImage: "music.note.list")
-                        .font(.custom("PlayfairDisplay-Bold", size: 13))
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 10)
-                        .background(Color.white.opacity(0.05))
-                        .cornerRadius(8)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 8)
-                                .stroke(Color.white.opacity(0.1), lineWidth: 1)
-                        )
-                }
+            Spacer()
+            
+            Button(action: onTest) {
+                Label("Preview", systemImage: "play.fill")
+                    .font(.custom("PlayfairDisplay-Bold", size: 13))
+                    .foregroundColor(accentColor)
+                    .padding(.horizontal, 20)
+                    .frame(minHeight: 44)
+                    .background(accentColor.opacity(0.1))
+                    .cornerRadius(8)
             }
+            .accessibilityLabel("Preview \(soundType.displayName)")
         }
         .padding(16)
         .background(Color.white.opacity(0.04))

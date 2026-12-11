@@ -3,7 +3,6 @@ import SwiftUI
 import SwiftData
 
 struct CampaignManagerView: View {
-    @EnvironmentObject private var subManager: SubscriptionManager
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @StateObject private var themeManager = ThemeManager.shared

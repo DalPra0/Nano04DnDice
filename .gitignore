@@ -136,3 +136,7 @@ Temporary Items
 # graphify: tudo é regenerável por scripts/graph.py, menos o mapa de fluxos escrito à mão
 graphify-out/*
 !graphify-out/FLOW_MAP.md
+
+# Local editor state
+buildServer.json
+.vscode/

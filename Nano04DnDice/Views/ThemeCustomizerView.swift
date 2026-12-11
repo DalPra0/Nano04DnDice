@@ -2,7 +2,6 @@
 import SwiftUI
 
 struct ThemeCustomizerView: View {
-    @EnvironmentObject private var subManager: SubscriptionManager
     @Environment(\.dismiss) private var dismiss
     @StateObject private var themeManager = ThemeManager.shared
     

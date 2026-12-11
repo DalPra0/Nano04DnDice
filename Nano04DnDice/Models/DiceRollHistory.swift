@@ -36,23 +36,7 @@ struct DiceRollEntry: Identifiable, Codable {
         proficiencyBonus = try container.decode(Int.self, forKey: .proficiencyBonus)
         timestamp = try container.decode(Date.self, forKey: .timestamp)
         
-        let sides = try container.decode(Int.self, forKey: .diceTypeSides)
-        
-        if sides == 4 {
-            diceType = .d4
-        } else if sides == 6 {
-            diceType = .d6
-        } else if sides == 8 {
-            diceType = .d8
-        } else if sides == 10 {
-            diceType = .d10
-        } else if sides == 12 {
-            diceType = .d12
-        } else if sides == 20 {
-            diceType = .d20
-        } else {
-            diceType = .custom(sides: sides)
-        }
+        diceType = DiceType(sides: try container.decode(Int.self, forKey: .diceTypeSides))
     }
     
     func encode(to encoder: Encoder) throws {

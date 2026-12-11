@@ -36,7 +36,6 @@ class DiceRollerViewModel: ObservableObject {
     private let audioManager = AudioManager.shared
     private let historyManager: DiceRollHistoryManager
     private var bonusBeforeAttack: Int?
-    private let subscriptionManager = SubscriptionManager.shared
     
     /// The 3D scene reports the end of a roll; past this we finish without it (animation is 1.5s)
     var rollTimeout: Duration = .seconds(3)
@@ -156,8 +155,8 @@ class DiceRollerViewModel: ObservableObject {
         // Play sound
         audioManager.playDiceRoll()
         
-        // Animate glow - Pro users get epic glow on high rolls
-        let maxGlowValue = (subscriptionManager.isPro && finalRoll == selectedDiceType.sides) ? 1.5 : 1.0
+        // Stronger glow on the highest face
+        let maxGlowValue = finalRoll == selectedDiceType.sides ? 1.5 : 1.0
         withAnimation(.easeInOut(duration: 0.3)) {
             glowIntensity = maxGlowValue
         }

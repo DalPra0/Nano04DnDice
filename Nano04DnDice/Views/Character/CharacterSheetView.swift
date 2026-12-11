@@ -5,7 +5,6 @@ import SwiftData
 struct CharacterSheetView: View {
     let onRollAttack: (Int) -> Void
     
-    @EnvironmentObject private var subManager: SubscriptionManager
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query private var characters: [PlayerCharacter]

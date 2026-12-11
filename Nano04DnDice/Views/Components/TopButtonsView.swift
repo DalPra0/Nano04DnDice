@@ -2,7 +2,6 @@
 import SwiftUI
 
 struct TopButtonsView: View {
-    @EnvironmentObject private var subManager: SubscriptionManager
     let accentColor: Color
     let onShowThemes: () -> Void
     let onShowCustomizer: () -> Void

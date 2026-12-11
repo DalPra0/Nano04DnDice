@@ -6,7 +6,6 @@ import SwiftData
 @main
 struct Nano04DnDiceApp: App {
     let container: ModelContainer
-    @StateObject private var subscriptionManager = SubscriptionManager.shared
     
     @State private var showLoadError: Bool
     @Environment(\.scenePhase) private var scenePhase
@@ -21,7 +20,6 @@ struct Nano04DnDiceApp: App {
         WindowGroup {
             DiceRollerView()
                 .modelContainer(container)
-                .environmentObject(subscriptionManager)
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     guard phase == .active else { return }
                     DiceRollHistoryManager.shared.importPending(AppGroup.takePending())

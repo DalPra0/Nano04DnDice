@@ -257,4 +257,14 @@ final class DiceRollerViewModelTests: XCTestCase {
         XCTAssertNil(viewModel.secondResult)
         XCTAssertNil(viewModel.multipleDiceResult)
     }
+    
+    func testShakeIsIgnoredWhileAScreenIsOpen() {
+        XCTAssertTrue(viewModel.canRollFromShake)
+        viewModel.navigation.showCustomDice = true
+        XCTAssertFalse(viewModel.canRollFromShake)
+        viewModel.navigation.showCustomDice = false
+        XCTAssertTrue(viewModel.canRollFromShake)
+        viewModel.result = 4
+        XCTAssertFalse(viewModel.canRollFromShake)
+    }
 }

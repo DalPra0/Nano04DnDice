@@ -7,6 +7,7 @@ struct CharacterSelectorSheet: View {
     @Environment(\.dismiss) var dismiss
     @Query(sort: \PlayerCharacter.name) private var characters: [PlayerCharacter]
     @State private var showingAddCharacter = false
+    @State private var characterToDelete: PlayerCharacter?
     
     var body: some View {
         NavigationView {
@@ -34,8 +35,9 @@ struct CharacterSelectorSheet: View {
                         }
                     }
                 }
-                .onDelete(perform: deleteCharacters)
+                .onDelete { characterToDelete = $0.first.map { characters[$0] } }
             }
+            .confirmDeletion(of: $characterToDelete, title: "Delete character?") { modelContext.delete($0) }
             .navigationTitle("Select Character")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -59,12 +61,6 @@ struct CharacterSelectorSheet: View {
         // Deactivate all other characters
         for c in characters {
             c.isActive = (c.id == character.id)
-        }
-    }
-    
-    private func deleteCharacters(at offsets: IndexSet) {
-        for index in offsets {
-            modelContext.delete(characters[index])
         }
     }
 }

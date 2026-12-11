@@ -5,6 +5,7 @@ struct CampaignNPCsListView: View {
     @Environment(\.modelContext) private var modelContext
     let campaign: Campaign
     @State private var showingEditNPC: NPC?
+    @State private var npcToDelete: NPC?
     
     var body: some View {
         Group {
@@ -18,10 +19,7 @@ struct CampaignNPCsListView: View {
                             }
                     }
                     .onDelete { indexSet in
-                        indexSet.forEach { index in
-                            let npc = campaign.npcs.sorted(by: { $0.name < $1.name })[index]
-                            modelContext.delete(npc)
-                        }
+                        npcToDelete = indexSet.first.map { campaign.npcs.sorted(by: { $0.name < $1.name })[$0] }
                     }
                 }
                 .listStyle(.plain)
@@ -40,6 +38,7 @@ struct CampaignNPCsListView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .confirmDeletion(of: $npcToDelete, title: "Delete NPC?") { modelContext.delete($0) }
         .sheet(item: $showingEditNPC) { npc in
             EditNPCView(npc: npc)
         }

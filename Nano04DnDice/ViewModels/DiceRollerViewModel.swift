@@ -48,6 +48,11 @@ class DiceRollerViewModel: ObservableObject {
         sharedDefaults = shared
     }
     
+    /// A shake only rolls on the bare roller screen: not mid-roll, over a result or with another screen open.
+    var canRollFromShake: Bool {
+        !rolling && result == nil && navigation == NavigationState()
+    }
+    
     var hasResult: Bool {
         result != nil
     }

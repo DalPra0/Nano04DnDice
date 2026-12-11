@@ -17,15 +17,10 @@ struct ShakeViewModifier: ViewModifier {
     let action: () -> Void
     
     func body(content: Content) -> some View {
+        // onReceive subscribes once per view; addObserver in onAppear piled up a new observer each time
         content
-            .onAppear {
-                NotificationCenter.default.addObserver(
-                    forName: UIDevice.deviceDidShakeNotification,
-                    object: nil,
-                    queue: .main
-                ) { _ in
-                    action()
-                }
+            .onReceive(NotificationCenter.default.publisher(for: UIDevice.deviceDidShakeNotification)) { _ in
+                action()
             }
     }
 }

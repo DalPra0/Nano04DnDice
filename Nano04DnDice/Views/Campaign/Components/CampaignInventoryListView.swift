@@ -6,6 +6,7 @@ struct CampaignInventoryListView: View {
     let campaign: Campaign
     @State private var selectedCategory: ItemCategory?
     @State private var showingEditItem: InventoryItem?
+    @State private var itemToDelete: InventoryItem?
     
     var filteredItems: [InventoryItem] {
         if let category = selectedCategory {
@@ -47,10 +48,7 @@ struct CampaignInventoryListView: View {
                             }
                     }
                     .onDelete { indexSet in
-                        indexSet.forEach { index in
-                            let item = filteredItems[index]
-                            modelContext.delete(item)
-                        }
+                        itemToDelete = indexSet.first.map { filteredItems[$0] }
                     }
                 }
                 .listStyle(.plain)
@@ -69,6 +67,7 @@ struct CampaignInventoryListView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .confirmDeletion(of: $itemToDelete, title: "Delete item?") { modelContext.delete($0) }
         .sheet(item: $showingEditItem) { item in
             EditInventoryItemView(item: item)
         }

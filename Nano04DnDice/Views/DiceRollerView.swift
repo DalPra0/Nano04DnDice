@@ -87,7 +87,7 @@ struct DiceRollerView: View {
             viewModel.startAmbientAnimation()
         }
         .onShake {
-            if !viewModel.rolling && viewModel.result == nil {
+            if viewModel.canRollFromShake {
                 let generator = UIImpactFeedbackGenerator(style: .heavy)
                 generator.impactOccurred()
                 viewModel.rollDice()

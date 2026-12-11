@@ -4,6 +4,7 @@ import SwiftUI
 struct DiceRollHistoryView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var historyManager = DiceRollHistoryManager.shared
+    @State private var confirmingClear = false
     @StateObject private var themeManager = ThemeManager.shared
     
     private var accentColor: Color {
@@ -80,12 +81,18 @@ struct DiceRollHistoryView: View {
                 Spacer()
                 
                 if !historyManager.history.isEmpty {
-                    Button(action: { historyManager.clearHistory() }) {
+                    Button(action: { confirmingClear = true }) {
                         Image(systemName: "trash")
                             .font(.system(size: 18))
                             .foregroundColor(.red.opacity(0.8))
                             .frame(width: 44, height: 44)
                             .background(Circle().fill(Color.red.opacity(0.1)))
+                    }
+                    .accessibilityLabel("Clear history")
+                    .confirmationDialog("Clear all rolls?", isPresented: $confirmingClear, titleVisibility: .visible) {
+                        Button("Clear History", role: .destructive) { historyManager.clearHistory() }
+                    } message: {
+                        Text("This action cannot be undone.")
                     }
                 } else {
                     Spacer().frame(width: 44)

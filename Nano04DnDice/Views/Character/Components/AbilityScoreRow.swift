@@ -7,7 +7,7 @@ struct AbilityScoreRow: View {
     @Binding var value: Int
     
     var modifier: Int {
-        (value - 10) / 2
+        PlayerCharacter.modifier(for: value)
     }
     
     var body: some View {

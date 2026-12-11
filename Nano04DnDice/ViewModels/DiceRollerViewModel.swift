@@ -100,6 +100,11 @@ class DiceRollerViewModel: ObservableObject {
         }
     }
     
+    static func resolve(_ first: Int, _ second: Int, mode: RollMode) -> (kept: Int, discarded: Int) {
+        let keepsHigher = mode != .cursed
+        return (first >= second) == keepsHigher ? (first, second) : (second, first)
+    }
+    
     /// Trigger a dice roll with animation and audio
     /// Handles advantage/disadvantage rolls by generating 2 results
     /// Thread-safe: @MainActor ensures UI updates on main thread
@@ -118,25 +123,20 @@ class DiceRollerViewModel: ObservableObject {
         haptic.impactOccurred()
         
         // Generate roll values
-        let firstRoll = Int.random(in: 1...selectedDiceType.sides)
-        var finalRoll = firstRoll
-        var secondRollValue: Int? = nil
+        let sides = selectedDiceType.sides
+        var finalRoll = Int.random(in: 1...sides)
+        var discarded: Int? = nil
         
         // Handle advantage/disadvantage
         if rollMode != .normal {
-            let secondRoll = Int.random(in: 1...selectedDiceType.sides)
-            secondRollValue = secondRoll
-            
-            if rollMode == .blessed {
-                finalRoll = max(firstRoll, secondRoll)
-            } else { // cursed
-                finalRoll = min(firstRoll, secondRoll)
-            }
+            let pair = Self.resolve(finalRoll, Int.random(in: 1...sides), mode: rollMode)
+            finalRoll = pair.kept
+            discarded = pair.discarded
         }
         
         // Store values for WebView animation
         currentRoll = finalRoll
-        secondResult = secondRollValue
+        secondResult = discarded
         
         // Play sound
         audioManager.playDiceRoll()

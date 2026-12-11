@@ -82,7 +82,7 @@ final class PDFManager {
         
         var currentX = 50
         for (name, value) in attributes {
-            let mod = (value - 10) / 2
+            let mod = PlayerCharacter.modifier(for: value)
             let modStr = mod >= 0 ? "+\(mod)" : "\(mod)"
             
             // Box

@@ -129,7 +129,7 @@ struct AddCharacterView: View {
         default: hitDice = 6
         }
         
-        let conModifier = (constitution - 10) / 2
+        let conModifier = PlayerCharacter.modifier(for: constitution)
         return max(1, hitDice + conModifier)
     }
 }

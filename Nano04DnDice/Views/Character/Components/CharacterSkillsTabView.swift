@@ -46,7 +46,7 @@ struct CharacterSkillsTabView: View {
         case .charisma: baseScore = character.charisma
         }
         
-        let baseMod = (baseScore - 10) / 2
+        let baseMod = PlayerCharacter.modifier(for: baseScore)
         let bonus = isProficient(skill) ? character.proficiencyBonus : 0
         return baseMod + bonus
     }

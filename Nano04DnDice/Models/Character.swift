@@ -121,8 +121,13 @@ final class PlayerCharacter {
     }
     
     // Modifiers
+    /// 5e rounds down, also below 10
+    static func modifier(for score: Int) -> Int {
+        Int((Double(score - 10) / 2).rounded(.down))
+    }
+    
     func modifier(for score: Int) -> Int {
-        return (score - 10) / 2
+        Self.modifier(for: score)
     }
     
     var strModifier: Int { modifier(for: strength) }
@@ -166,7 +171,7 @@ final class PlayerCharacter {
     
     // Resting
     func shortRest(healing: Int) {
-        hitPoints = min(maxHitPoints, hitPoints + healing)
+        hitPoints = min(maxHitPoints, hitPoints + max(0, healing))
     }
     
     func longRest() {

@@ -35,17 +35,21 @@ struct DiceResultView: View {
                         .tracking(2)
                     
                     HStack(spacing: 8) {
-                        Text("[\(second)]")
-                            .font(.custom("PlayfairDisplay-Regular", size: 22))
-                            .foregroundColor(backgroundColor.contrastTextTertiary)
-                            .strikethrough()
+                        VStack(spacing: 0) {
+                            Text("[\(second)]")
+                                .font(.custom("PlayfairDisplay-Regular", size: 22))
+                                .strikethrough()
+                            Text("Discarded")
+                                .font(.caption2)
+                        }
+                        .foregroundColor(backgroundColor.contrastTextTertiary)
                         
                         Text("[\(baseRoll)]")
                             .font(.custom("PlayfairDisplay-Bold", size: 24))
                             .foregroundColor(accentColor)
                     }
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Rolou \(baseRoll) e \(second), usando \(baseRoll)")
+                    .accessibilityLabel("Kept \(baseRoll), discarded \(second)")
                 }
             }
             

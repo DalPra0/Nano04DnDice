@@ -14,6 +14,11 @@ struct ThreeJSWebView: UIViewRepresentable {
         let configuration = WKWebViewConfiguration()
         let contentController = configuration.userContentController
         contentController.add(context.coordinator, name: "diceRollComplete")
+        // Injected instead of <script src>: HTML loaded as a string may be refused file access
+        if let url = Bundle.main.url(forResource: "three.min", withExtension: "js"),
+           let three = try? String(contentsOf: url, encoding: .utf8) {
+            contentController.addUserScript(WKUserScript(source: three, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.backgroundColor = UIColor.clear
@@ -132,6 +137,12 @@ struct ThreeJSWebView: UIViewRepresentable {
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
             print("❌ WebView navigation failed: \(error.localizedDescription)")
             isSceneLoaded = false
+        }
+        
+        // iOS can kill the web process under memory pressure, which would leave the dice area blank
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            isSceneLoaded = false
+            currentDiceSides = 0 // the next updateUIView loads the scene again
         }
     }
     

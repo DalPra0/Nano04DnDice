@@ -119,6 +119,30 @@ final class DiceRollerViewModelTests: XCTestCase {
         XCTAssertTrue(firstRolling)
     }
     
+    // MARK: - Roll Completion Tests
+    
+    func testRollFinishesWhenSceneNeverReports() async throws {
+        viewModel.rollTimeout = .milliseconds(50)
+        
+        viewModel.rollDice()
+        try await Task.sleep(for: .milliseconds(300))
+        
+        XCTAssertFalse(viewModel.rolling)
+        XCTAssertEqual(viewModel.result, viewModel.currentRoll)
+    }
+    
+    func testFinishRollRecordsTheRollOnlyOnce() {
+        viewModel.rollDice()
+        viewModel.finishRoll()
+        let recorded = DiceRollHistoryManager.shared.history.first?.id
+        
+        viewModel.finishRoll() // late message from the 3D scene
+        
+        XCTAssertEqual(viewModel.result, viewModel.currentRoll)
+        XCTAssertFalse(viewModel.rolling)
+        XCTAssertEqual(DiceRollHistoryManager.shared.history.first?.id, recorded)
+    }
+    
     // MARK: - Result Tests
     
     func testHandleRollCompleteWithProficiencyBonus() {

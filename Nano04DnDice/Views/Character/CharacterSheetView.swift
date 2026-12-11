@@ -163,6 +163,7 @@ struct CharacterSheetView: View {
 struct CharacterIdentityHeader: View {
     let character: PlayerCharacter
     let accentColor: Color
+    @State private var showingEdit = false
     
     var body: some View {
         HStack(spacing: 16) {
@@ -198,13 +199,20 @@ struct CharacterIdentityHeader: View {
             Spacer()
             
             // Edit Button
-            NavigationLink(destination: EditCharacterView(character: character)) {
+            Button { showingEdit = true } label: {
                 Image(systemName: "pencil.circle.fill")
                     .font(.system(size: 32))
-                    .foregroundColor(accentColor.opacity(0.3))
+                    .foregroundColor(accentColor)
+                    .frame(minWidth: 44, minHeight: 44)
             }
+            .accessibilityLabel("Edit character")
         }
         .padding(20)
         .background(Color.white.opacity(0.02))
+        .sheet(isPresented: $showingEdit) {
+            NavigationStack {
+                EditCharacterView(character: character)
+            }
+        }
     }
 }

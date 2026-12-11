@@ -84,6 +84,9 @@ struct EditCharacterView: View {
                 }
             }
         }
+        .onChange(of: character.maxHitPoints) {
+            character.hitPoints = min(character.hitPoints, character.maxHitPoints)
+        }
         .navigationTitle("Edit Character")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

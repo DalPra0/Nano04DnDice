@@ -47,18 +47,22 @@ class DiceRollerViewModel: ObservableObject {
     private let historyManager = DiceRollHistoryManager.shared
     private let subscriptionManager = SubscriptionManager.shared
     
+    /// The 3D scene reports the end of a roll; past this we finish without it (animation is 1.5s)
+    var rollTimeout: Duration = .seconds(3)
+    private var rollFallback: Task<Void, Never>?
+    
     var hasResult: Bool {
         result != nil
     }
     
     var isCritical: Bool {
         guard let result = result else { return false }
-        return result == selectedDiceType.sides
+        return result - proficiencyBonus == selectedDiceType.sides
     }
     
     var isFumble: Bool {
         guard let result = result else { return false }
-        return result == 1
+        return result - proficiencyBonus == 1
     }
     
     var isSuccess: Bool {
@@ -138,6 +142,20 @@ class DiceRollerViewModel: ObservableObject {
         withAnimation(.easeInOut(duration: 0.3)) {
             glowIntensity = maxGlowValue
         }
+        
+        rollFallback?.cancel()
+        rollFallback = Task { [weak self, rollTimeout] in
+            try? await Task.sleep(for: rollTimeout)
+            guard !Task.isCancelled else { return }
+            self?.finishRoll()
+        }
+    }
+    
+    /// Ends the roll in progress, once. Safe to call from the scene and from the fallback.
+    func finishRoll() {
+        guard rolling else { return }
+        rollFallback?.cancel()
+        handleRollComplete(currentRoll)
     }
     
     func handleRollComplete(_ finalResult: Int) {

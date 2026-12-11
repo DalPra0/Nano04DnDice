@@ -45,11 +45,11 @@ struct DiceRollerLandscapeView: View {
                                 }
                                 
                                 ThreeJSWebView(
-                                    currentNumber: viewModel.result ?? 1,
+                                    currentNumber: viewModel.result ?? viewModel.currentRoll,
                                     isRolling: viewModel.rolling,
                                     diceSides: viewModel.selectedDiceType.sides,
                                     theme: currentTheme,
-                                    onRollComplete: { _ in }
+                                    onRollComplete: { _ in viewModel.finishRoll() }
                                 )
                                 .aspectRatio(1, contentMode: .fit)
                                 .background(
@@ -142,7 +142,7 @@ struct DiceRollerLandscapeView: View {
         let isSelected = viewModel.selectedDiceType == dice
         
         return Button(action: {
-            viewModel.selectedDiceType = dice
+            viewModel.selectDiceType(dice)
         }) {
             Text(dice.shortName)
                 .font(.custom("PlayfairDisplay-Bold", size: 20))

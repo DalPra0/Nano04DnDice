@@ -8,26 +8,12 @@ struct Nano04DnDiceApp: App {
     let container: ModelContainer
     @StateObject private var subscriptionManager = SubscriptionManager.shared
     
+    @State private var showLoadError: Bool
+    
     init() {
-        // 1. Configure SwiftData
-        do {
-            let schema = Schema([
-                Campaign.self,
-                NPC.self,
-                InventoryItem.self,
-                PlayerCharacter.self
-            ])
-            let config = ModelConfiguration(
-                "DnDice",
-                schema: schema,
-                isStoredInMemoryOnly: false,
-                groupContainer: .identifier("group.com.DalPra.DiceAndDragons"),
-                cloudKitDatabase: .none
-            )
-            container = try ModelContainer(for: schema, configurations: [config])
-        } catch {
-            fatalError("Could not configure SwiftData container: \(error.localizedDescription)")
-        }
+        let store = DiceStore.make()
+        container = store.container
+        _showLoadError = State(initialValue: store.loadFailed)
     }
     
     var body: some Scene {
@@ -35,6 +21,11 @@ struct Nano04DnDiceApp: App {
             DiceRollerView()
                 .modelContainer(container)
                 .environmentObject(subscriptionManager)
+                .alert("Your data couldn't be opened", isPresented: $showLoadError) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text("Nothing was deleted. Changes made now will not be saved.")
+                }
         }
     }
 }

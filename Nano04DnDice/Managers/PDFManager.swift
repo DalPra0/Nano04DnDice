@@ -13,7 +13,8 @@ final class PDFManager {
     func generateCharacterPDF(character: PlayerCharacter) -> URL? {
         let pdfRenderer = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 595.2, height: 841.8)) // A4 Size
         
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(character.name)_Sheet.pdf")
+        let fileName = character.name.replacingOccurrences(of: "/", with: "-") // "/" would make it a path
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(fileName)_Sheet.pdf")
         
         do {
             try pdfRenderer.writePDF(to: url) { context in

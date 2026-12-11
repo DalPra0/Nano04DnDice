@@ -26,6 +26,14 @@ final class PDFTests: XCTestCase {
         XCTAssertTrue(try text(of: c).text.contains("+5"))
     }
 
+    func testNameWithPathCharactersStillExports() throws {
+        for name in ["Half/Orc", "../escape"] {
+            let url = try XCTUnwrap(PDFManager.shared.generateCharacterPDF(character: PlayerCharacter(name: name)), name)
+            XCTAssertEqual(url.deletingLastPathComponent().standardizedFileURL,
+                           FileManager.default.temporaryDirectory.standardizedFileURL, name)
+        }
+    }
+
     func testLongListsContinueOnANewPage() throws {
         let c = PlayerCharacter(name: "B")
         for i in 1...60 { c.upsert(CharacterSpell(name: "Spell number \(i)", level: 1)) }

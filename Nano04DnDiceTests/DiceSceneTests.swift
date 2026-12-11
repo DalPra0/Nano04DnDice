@@ -1,5 +1,6 @@
 import XCTest
 import WebKit
+import SwiftUI
 @testable import Nano04DnDice
 
 @MainActor
@@ -54,4 +55,11 @@ private final class SceneProbe: NSObject, WKScriptMessageHandler, WKNavigationDe
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {}
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { loaded.fulfill() }
+}
+
+final class HexColorTests: XCTestCase {
+    func testWideGamutColorStaysAValidHex() {
+        XCTAssertEqual(ThreeJSWebView.hex(Color(red: 1.4, green: -0.2, blue: 0.5)), "#FF0080")
+        XCTAssertEqual(ThreeJSWebView.hex(Color(red: 1, green: 0.5, blue: 0)), "#FF8000")
+    }
 }

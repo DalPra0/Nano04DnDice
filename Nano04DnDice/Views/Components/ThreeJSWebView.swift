@@ -139,11 +139,7 @@ struct ThreeJSWebView: UIViewRepresentable {
             }
         }
         
-        private func hex(_ color: Color) -> String {
-            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-            UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a)
-            return String(format: "#%02X%02X%02X", Int(r * 255), Int(g * 255), Int(b * 255))
-        }
+        private func hex(_ color: Color) -> String { ThreeJSWebView.hex(color) }
         
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
             print("❌ WebView navigation failed: \(error.localizedDescription)")
@@ -157,6 +153,14 @@ struct ThreeJSWebView: UIViewRepresentable {
         }
     }
     
+    /// Wide-gamut (Display P3) colors can have components outside 0...1; clamp so the string stays a valid #RRGGBB
+    static func hex(_ color: Color) -> String {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a)
+        let byte = { (v: CGFloat) in Int((min(max(v, 0), 1) * 255).rounded()) }
+        return String(format: "#%02X%02X%02X", byte(r), byte(g), byte(b))
+    }
+
     static func configuration(handler: WKScriptMessageHandler) -> WKWebViewConfiguration {
         let configuration = WKWebViewConfiguration()
         configuration.userContentController.add(handler, name: "diceRollComplete")

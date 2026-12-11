@@ -12,7 +12,7 @@ Nothing leaves the device: there is no account, server or iCloud sync.
 
 ## Rules
 
-- **Schema changes:** add a new `VersionedSchema` next to `SchemaV1` and a stage in `DiceMigrationPlan` (both in `Models/DiceStore.swift`). Never change `SchemaV1` after a release.
+- **Schema changes:** `SchemaV1.models` points at the live `@Model` classes, so editing one changes V1 too, and a V2 listing the same classes would have the same checksum and fail to open. Before the first model change, freeze V1: copy the four models as nested types inside `SchemaV1`, keep them as released, then add `SchemaV2` with the new classes and a stage in `DiceMigrationPlan` (both in `Models/DiceStore.swift`).
 - **Unreadable store:** the file is left untouched, the app runs on a temporary in-memory store and warns the user.
 - **Themes, history and sound stay in `UserDefaults`:** 1.0 users only have themes there, which already load; moving them to SwiftData would add risk and no benefit.
 - **Persisted enum cases** (`SoundType`, `RollMode`, `DiceTexture`, `BackgroundType`) and unused theme fields stay in the models, so old JSON still decodes.

@@ -16,7 +16,7 @@ struct RollButtonView: View {
                 Text(rollMode == .blessed ? "BLESSED" : "CURSED")
                     .font(.custom("PlayfairDisplay-Bold", size: 14))
                     .foregroundStyle(rollMode == .blessed ? .green : .red)
-                    .accessibilityLabel(rollMode == .blessed ? "Modo abençoado" : "Modo amaldiçoado")
+                    .accessibilityLabel(rollMode == .blessed ? "Blessed mode" : "Cursed mode")
                     .accessibilityHint(rollMode == .blessed ? "Rola dois dados e usa o maior" : "Rola dois dados e usa o menor")
             }
             
@@ -28,8 +28,8 @@ struct RollButtonView: View {
                 disabled: isRolling,
                 action: onRoll
             )
-            .accessibilityLabel(isRolling ? "Rolando dado" : "Rolar dado de \(diceType.sides) lados")
-            .accessibilityHint(isRolling ? "" : "Toque para rolar o dado")
+            .accessibilityLabel(isRolling ? "Rolling" : "Roll \(diceType.sides)-sided die")
+            .accessibilityHint(isRolling ? "" : "Rolls the die")
             .accessibilityAddTraits(isRolling ? .updatesFrequently : [])
         }
         .enableInjection()

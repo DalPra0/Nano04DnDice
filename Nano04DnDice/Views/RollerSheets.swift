@@ -10,16 +10,16 @@ private struct RollerSheets: ViewModifier {
     func body(content: Content) -> some View {
         content
         .sheet(isPresented: $viewModel.navigation.showHistory) {
-            DiceRollHistoryView()
+            DiceRollHistoryView().cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showDetailedStats) {
-            DetailedStatisticsView(themeManager: themeManager)
+            DetailedStatisticsView(themeManager: themeManager).cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showAudioSettings) {
-            AudioSettingsView(themeManager: themeManager)
+            AudioSettingsView(themeManager: themeManager).cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showCampaignManager) {
-            CampaignManagerView()
+            CampaignManagerView().cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showCharacterSheet) {
             CharacterSheetView(onRollAttack: { bonus in
@@ -32,12 +32,13 @@ private struct RollerSheets: ViewModifier {
                     viewModel.rollDamage(notation, bonus: bonus)
                 }
             })
+            .cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showThemesList) {
-            ThemesListView()
+            ThemesListView().cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showCustomizer) {
-            ThemeCustomizerView()
+            ThemeCustomizerView().cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showCustomDice) {
             CustomDiceSheet(
@@ -45,6 +46,7 @@ private struct RollerSheets: ViewModifier {
                 proficiencyBonus: $viewModel.proficiencyBonus,
                 onConfirm: viewModel.confirmCustomDice
             )
+            .cappedText()
         }
         .sheet(isPresented: $viewModel.navigation.showMultipleDice, onDismiss: {
             viewModel.multipleDiceResult = nil
@@ -58,10 +60,20 @@ private struct RollerSheets: ViewModifier {
                 accentColor: theme.accentColor.color,
                 borderColor: theme.diceBorderColor.color
             )
+            .cappedText()
         }
         .fullScreenCover(isPresented: $viewModel.navigation.showARDice) {
             ARDiceView(themeManager: themeManager)
+            .cappedText()
         }
+    }
+}
+
+private extension View {
+    /// Past this size the custom headers and tab bars leave no room for content.
+    /// Sheets don't inherit a cap set on the presenter, so each one gets it.
+    func cappedText() -> some View {
+        dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }
 

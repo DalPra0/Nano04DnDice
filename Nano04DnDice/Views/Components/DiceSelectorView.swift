@@ -45,8 +45,8 @@ struct DiceSelectorView: View {
                         )
                 )
         }
-        .accessibilityLabel("Dado de \(dice.sides) lados")
-        .accessibilityHint(selectedDiceType == dice ? "Selecionado" : "Toque para selecionar")
+        .accessibilityLabel("\(dice.sides)-sided die")
+        .accessibilityHint(selectedDiceType == dice ? "Selected" : "Selects this die")
         .accessibilityAddTraits(selectedDiceType == dice ? [.isButton, .isSelected] : .isButton)
     }
     
@@ -70,8 +70,8 @@ struct DiceSelectorView: View {
                     )
             )
         }
-        .accessibilityLabel(selectedDiceType.isCustom ? "Dado customizado de \(selectedDiceType.sides) lados" : "Dado customizado")
-        .accessibilityHint(selectedDiceType.isCustom ? "Selecionado. Toque para editar" : "Toque para configurar dado customizado")
+        .accessibilityLabel(selectedDiceType.isCustom ? "Custom \(selectedDiceType.sides)-sided die" : "Custom die")
+        .accessibilityHint(selectedDiceType.isCustom ? "Selected. Edits the custom die" : "Sets up a custom die")
         .accessibilityAddTraits(selectedDiceType.isCustom ? [.isButton, .isSelected] : .isButton)
     }
     
@@ -95,7 +95,7 @@ struct DiceSelectorView: View {
                     )
             )
         }
-        .accessibilityLabel("Múltiplos dados")
-        .accessibilityHint("Toque para rolar vários dados ao mesmo tempo")
+        .accessibilityLabel("Multiple dice")
+        .accessibilityHint("Rolls several dice at once")
     }
 }

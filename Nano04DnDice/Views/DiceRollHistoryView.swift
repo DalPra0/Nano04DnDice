@@ -70,6 +70,7 @@ struct DiceRollHistoryView: View {
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Close")
                 
                 Spacer()
                 

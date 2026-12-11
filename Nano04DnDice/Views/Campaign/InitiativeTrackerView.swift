@@ -72,7 +72,7 @@ struct InitiativeTrackerView: View {
                 }) {
                     Text("ADD TO TRACKER")
                         .font(.custom("PlayfairDisplay-Black", size: 14))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ThemeManager.shared.currentTheme.onAccent)
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(.tint)

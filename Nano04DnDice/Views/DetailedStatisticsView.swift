@@ -110,6 +110,7 @@ struct DetailedStatisticsView: View {
                         .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                 }
+                .accessibilityLabel("Back")
                 
                 Spacer()
                 
@@ -141,6 +142,9 @@ struct DetailedStatisticsView: View {
                 .font(.custom("PlayfairDisplay-Bold", size: 12))
                 .foregroundStyle(accentColor.opacity(0.8))
                 .tracking(3)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .layoutPriority(1) // the divider takes only what the title leaves
             Spacer()
             Rectangle()
                 .fill(accentColor.opacity(0.2))

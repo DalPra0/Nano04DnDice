@@ -111,6 +111,7 @@ struct ThemesListView: View {
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Close")
                 
                 Spacer()
                 
@@ -244,6 +245,7 @@ struct ThemeGalleryCard: View {
                             .background(Color.red.opacity(0.1))
                             .clipShape(Circle())
                     }
+                    .accessibilityLabel("Delete theme")
                     .buttonStyle(.plain)
                 } else if isCurrent {
                     Text("ACTIVE")

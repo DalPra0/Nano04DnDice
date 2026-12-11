@@ -185,6 +185,7 @@ struct ThemeCustomizerView: View {
                         .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                 }
+                .accessibilityLabel("Back")
                 
                 Spacer()
                 

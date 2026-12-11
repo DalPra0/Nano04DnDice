@@ -50,7 +50,7 @@ class ThemeManager: ObservableObject {
     func duplicateTheme(_ theme: DiceCustomization) -> DiceCustomization {
         var newTheme = theme
         newTheme.id = UUID()
-        newTheme.name = "\(theme.name) (Cópia)"
+        newTheme.name = "\(theme.name) (Copy)"
         return newTheme
     }
     

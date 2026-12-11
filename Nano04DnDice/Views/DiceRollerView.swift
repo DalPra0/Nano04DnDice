@@ -31,6 +31,9 @@ struct DiceRollerView: View {
                 portraitView
             }
         }
+        // The roller is a fixed board of buttons around the die; larger text overlaps and hides them.
+        // Presented screens are not capped.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .ignoresSafeArea(.keyboard) // otherwise the keyboard can make an iPad look landscape
         // Presentations live here so rotating doesn't tear them down
         .rollerSheets(viewModel: viewModel, themeManager: themeManager)

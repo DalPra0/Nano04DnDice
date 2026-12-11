@@ -102,7 +102,7 @@ struct EmptyCharacterView: View {
             Button(action: onCreateCharacter) {
                 Label("Create Character", systemImage: "plus.circle.fill")
                     .font(.headline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ThemeManager.shared.currentTheme.onAccent)
                     .padding()
                     .background(.tint)
                     .cornerRadius(12)

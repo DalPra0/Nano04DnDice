@@ -51,7 +51,7 @@ struct RollModeSelectorView: View {
                 )
             }
             .accessibilityLabel("Modo de rolagem: \(selectedMode.displayName)")
-            .accessibilityHint(isExpanded ? "Toque para fechar opções" : "Toque para ver opções de modo")
+            .accessibilityHint(isExpanded ? "Closes the options" : "Shows the roll mode options")
             .accessibilityAddTraits(.isButton)
             
             if isExpanded {
@@ -115,8 +115,8 @@ struct RollModeSelectorView: View {
     private func accessibilityLabelForMode(_ mode: RollMode) -> String {
         switch mode {
         case .normal: return "Modo normal"
-        case .blessed: return "Modo abençoado"
-        case .cursed: return "Modo amaldiçoado"
+        case .blessed: return "Blessed mode"
+        case .cursed: return "Cursed mode"
         }
     }
     

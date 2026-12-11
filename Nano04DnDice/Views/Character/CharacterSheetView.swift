@@ -108,11 +108,14 @@ struct CharacterSheetView: View {
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Close")
                 
                 Spacer()
                 
                 VStack(spacing: 2) {
                     Text("CHARACTER SHEET")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                         .font(.custom("PlayfairDisplay-Black", size: 16))
                         .foregroundStyle(.white)
                         .tracking(2)
@@ -138,6 +141,7 @@ struct CharacterSheetView: View {
                                 .foregroundStyle(accentColor)
                                 .frame(width: 44, height: 44)
                         }
+                        .accessibilityLabel("Export PDF")
                     }
                     
                     Button(action: { showingCharacterSelector = true }) {
@@ -146,6 +150,7 @@ struct CharacterSheetView: View {
                             .foregroundStyle(accentColor)
                             .frame(width: 44, height: 44)
                     }
+                    .accessibilityLabel("Choose character")
                 }
             }
             .padding(.horizontal, 16)

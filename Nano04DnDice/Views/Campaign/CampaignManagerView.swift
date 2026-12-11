@@ -100,6 +100,7 @@ struct CampaignManagerView: View {
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Close")
                 
                 Spacer()
                 
@@ -140,6 +141,7 @@ struct CampaignManagerView: View {
                         .font(.system(size: 24))
                         .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
+                        .accessibilityLabel("Add")
                 }
             }
             .padding(.horizontal, 16)
@@ -171,6 +173,8 @@ struct TabButton: View {
                 Text(title)
                     .font(.custom("PlayfairDisplay-Black", size: 10))
                     .tracking(1)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                 
                 // Selection Indicator
                 Rectangle()

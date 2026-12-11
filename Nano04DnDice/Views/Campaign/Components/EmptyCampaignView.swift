@@ -26,7 +26,7 @@ struct EmptyCampaignView: View {
                     .padding()
                     .frame(maxWidth: 300)
                     .background(.tint)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ThemeManager.shared.currentTheme.onAccent)
                     .cornerRadius(12)
             }
         }

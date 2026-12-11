@@ -12,14 +12,14 @@ struct CampaignsListView: View {
             if !campaigns.isEmpty {
                 List {
                     ForEach(campaigns) { campaign in
-                        CampaignRowView(campaign: campaign)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                // Set active campaign logic
-                                for c in campaigns {
-                                    c.isActive = (c.id == campaign.id)
-                                }
+                        Button {
+                            for c in campaigns {
+                                c.isActive = (c.id == campaign.id)
                             }
+                        } label: {
+                            CampaignRowView(campaign: campaign).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                             .swipeActions(edge: .trailing) {
                                 // No destructive role: it would drop the row before the user confirms
                                 Button {

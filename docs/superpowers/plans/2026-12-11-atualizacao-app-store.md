@@ -472,6 +472,17 @@ func testShakeIsIgnoredWhileAScreenIsOpen() {
 - [ ] **Step 5:** No simulador, com a maior fonte de acessibilidade, nenhuma tela esconde um botão; com o Accessibility Inspector, zero elementos sem rótulo.
 - [ ] **Step 6:** Commit `fix: acessibilidade e idioma`.
 
+**Achados novos da Step 1 (accessibility-review + impeccable), corrigidos nesta task:**
+
+| Sev. | Achado | Correção |
+|---|---|---|
+| P0 | Múltiplos dados: botão ROLL fora da tela em fonte grande, sem rolagem | conteúdo rola, botão fixo |
+| P1 | 18 botões só com ícone sem rótulo | `accessibilityLabel` |
+| P1 | Menu em fonte grande empurrava a tela para fora da largura | item encolhe em uma linha |
+| P1 | Texto branco sobre cor de destaque clara (cerca de 1,4:1 no dourado) em 4 botões | `DiceCustomization.onAccent` |
+| P2 | Título da ficha, abas e títulos de seção quebrando no meio da palavra | uma linha com `minimumScaleFactor` |
+| P2 | Brilho em repetição ignorava Reduce Motion | não anima com Reduce Motion |
+
 ### Task 15: PDF completo
 
 **Files:**

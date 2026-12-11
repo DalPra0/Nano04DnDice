@@ -74,6 +74,7 @@ class DiceRollerViewModel: ObservableObject {
     
     
     func startAmbientAnimation() {
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
         withAnimation(Animation.easeInOut(duration: 2).repeatForever(autoreverses: true)) {
             glowIntensity = 0.6
         }

@@ -41,11 +41,10 @@ struct CampaignInventoryListView: View {
             if !filteredItems.isEmpty {
                 List {
                     ForEach(filteredItems) { item in
-                        InventoryItemRowView(item: item)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                showingEditItem = item
-                            }
+                        Button { showingEditItem = item } label: {
+                            InventoryItemRowView(item: item).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                     }
                     .onDelete { indexSet in
                         itemToDelete = indexSet.first.map { filteredItems[$0] }

@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import Nano04DnDice
 
 final class RulesTests: XCTestCase {
@@ -23,6 +24,14 @@ final class RulesTests: XCTestCase {
         XCTAssertTrue(DiceRollerViewModel.resolve(9, 9, mode: .blessed) == (9, 9))
     }
     
+    func testTextOnAccentFollowsAccentBrightness() {
+        var theme = PresetThemes.classic
+        theme.accentColor = CodableColor(color: Color(hex: "#FFD700")!)
+        XCTAssertEqual(theme.onAccent, .black)
+        theme.accentColor = CodableColor(color: Color(hex: "#800080")!)
+        XCTAssertEqual(theme.onAccent, .white)
+    }
+
     func testColorSchemeFollowsThemeBackground() {
         XCTAssertEqual(PresetThemes.classic.colorScheme, .dark)
         XCTAssertEqual(PresetThemes.light.colorScheme, .light)

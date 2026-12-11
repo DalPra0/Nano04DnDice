@@ -49,6 +49,7 @@ struct CharacterSelectorSheet: View {
                     Button(action: { showingAddCharacter = true }) {
                         Image(systemName: "plus")
                     }
+                    .accessibilityLabel("Add character")
                 }
             }
             .sheet(isPresented: $showingAddCharacter) {
@@ -98,7 +99,7 @@ struct PDFShareSheet: View {
                     }) {
                         Label("Download PDF", systemImage: "arrow.down.circle.fill")
                             .font(.headline)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ThemeManager.shared.currentTheme.onAccent)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(.tint)

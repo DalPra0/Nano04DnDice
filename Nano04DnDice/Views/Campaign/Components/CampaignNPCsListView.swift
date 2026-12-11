@@ -12,11 +12,10 @@ struct CampaignNPCsListView: View {
             if !campaign.npcs.isEmpty {
                 List {
                     ForEach(campaign.npcs.sorted(by: { $0.name < $1.name })) { npc in
-                        NPCRowView(npc: npc)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                showingEditNPC = npc
-                            }
+                        Button { showingEditNPC = npc } label: {
+                            NPCRowView(npc: npc).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                     }
                     .onDelete { indexSet in
                         npcToDelete = indexSet.first.map { campaign.npcs.sorted(by: { $0.name < $1.name })[$0] }

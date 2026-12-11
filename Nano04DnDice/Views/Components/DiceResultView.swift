@@ -72,12 +72,12 @@ struct DiceResultView: View {
                         .foregroundStyle(accentColor)
                 }
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel("Resultado: \(baseRoll) mais \(proficiencyBonus) igual a \(result)")
+                .accessibilityLabel("Result: \(baseRoll) plus \(proficiencyBonus) equals \(result)")
             } else {
                 Text("\(result)")
                     .font(.custom("PlayfairDisplay-Black", size: 56))
                     .foregroundStyle(accentColor)
-                    .accessibilityLabel("Resultado: \(result)")
+                    .accessibilityLabel("Result: \(result)")
             }
             
             if let text = resultText {
@@ -85,7 +85,7 @@ struct DiceResultView: View {
                     .font(.custom("PlayfairDisplay-Black", size: 24))
                     .foregroundStyle(resultColor)
                     .tracking(2)
-                    .accessibilityLabel(text == "CRITICAL!" ? "Crítico!" : text == "FUMBLE!" ? "Falha crítica!" : text)
+                    .accessibilityLabel(text == "CRITICAL!" ? "Critical hit!" : text == "FUMBLE!" ? "Fumble!" : text)
             }
             
             ActionButton(
@@ -95,8 +95,8 @@ struct DiceResultView: View {
                 glowIntensity: glowIntensity,
                 action: onContinue
             )
-            .accessibilityLabel("Continuar")
-            .accessibilityHint("Toque para rolar novamente")
+            .accessibilityLabel("Continue")
+            .accessibilityHint("Returns to the roll screen")
         }
         .enableInjection()
     }

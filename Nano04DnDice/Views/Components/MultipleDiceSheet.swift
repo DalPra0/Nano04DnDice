@@ -17,15 +17,20 @@ struct MultipleDiceSheet: View {
                     .ignoresSafeArea()
                 
                 VStack(spacing: DesignSystem.Spacing.lg) {  // 24pt
-                    Spacer()
-                    
-                    if let roll = result {
-                        resultView(roll)
-                    } else {
-                        setupView
+                    // Scrolls when it doesn't fit, so the button below stays on screen
+                    GeometryReader { geometry in
+                        ScrollView {
+                            Group {
+                                if let roll = result {
+                                    resultView(roll)
+                                } else {
+                                    setupView
+                                }
+                            }
+                            .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+                        }
+                        .scrollBounceBehavior(.basedOnSize)
                     }
-                    
-                    Spacer()
                     
                     if result != nil {
                         continueButton
@@ -202,6 +207,7 @@ struct MultipleDiceSheet: View {
                         .font(.system(size: 36))
                         .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
+                .accessibilityLabel("Fewer dice")
                 .disabled(quantity <= 1)
                 .opacity(quantity <= 1 ? 0.3 : 1.0)
                 
@@ -219,6 +225,7 @@ struct MultipleDiceSheet: View {
                         .font(.system(size: 36))
                         .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
+                .accessibilityLabel("More dice")
                 .disabled(quantity >= 20)
                 .opacity(quantity >= 20 ? 0.3 : 1.0)
             }

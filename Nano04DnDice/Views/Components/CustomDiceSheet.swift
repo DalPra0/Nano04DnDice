@@ -105,6 +105,7 @@ struct CustomDiceSheet: View {
                         .font(.system(size: 28))
                         .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
+                .accessibilityLabel("Decrease bonus")
                 .disabled(proficiencyBonus <= -10)
                 .opacity(proficiencyBonus <= -10 ? 0.3 : 1.0)
                 
@@ -122,6 +123,7 @@ struct CustomDiceSheet: View {
                         .font(.system(size: 28))
                         .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
+                .accessibilityLabel("Increase bonus")
                 .disabled(proficiencyBonus >= 10)
                 .opacity(proficiencyBonus >= 10 ? 0.3 : 1.0)
             }

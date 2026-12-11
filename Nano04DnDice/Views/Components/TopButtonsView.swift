@@ -41,6 +41,7 @@ struct TopButtonsView: View {
                     .onTapGesture {
                         closeMenu()
                     }
+                    .accessibilityHidden(true) // VoiceOver closes with the X button
                     .zIndex(998)
             }
             
@@ -54,6 +55,7 @@ struct TopButtonsView: View {
                             .frame(width: 44, height: 44)
                             .background(Circle().fill(DesignSystem.Colors.backgroundOverlay))
                     }
+                    .accessibilityLabel("Themes")
                     
                     // Quick Action: AR (Always Unlocked)
                     Button(action: {
@@ -65,6 +67,7 @@ struct TopButtonsView: View {
                             .frame(width: 44, height: 44)
                             .background(Circle().fill(DesignSystem.Colors.backgroundOverlay))
                     }
+                    .accessibilityLabel("AR dice")
                     
                     Spacer()
                     
@@ -88,6 +91,7 @@ struct TopButtonsView: View {
                                 .frame(width: 44, height: 44)
                                 .background(Circle().fill(DesignSystem.Colors.backgroundOverlay))
                         }
+                        .accessibilityLabel(isMenuOpen ? "Close menu" : "Menu")
                         
                         if isMenuOpen {
                             // Scrolls only where the six items don't fit (landscape phones)
@@ -137,7 +141,8 @@ struct MenuButton: View {
                     .font(.system(size: 20))
                 Text(LocalizedStringKey(title))
                     .font(.custom("PlayfairDisplay-Bold", size: 16))
-                    .fixedSize() // "Campaign Manager" stays on one line
+                    .lineLimit(1) // large text shrinks instead of widening the screen
+                    .minimumScaleFactor(0.6)
             }
             .foregroundStyle(.black)
             .padding(.horizontal, 20)

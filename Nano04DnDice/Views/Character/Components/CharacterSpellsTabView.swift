@@ -26,7 +26,7 @@ struct CharacterSpellsTabView: View {
                     VStack {
                         Text("Attack Bonus")
                             .font(.caption).foregroundColor(.secondary)
-                        Text("+\(character.proficiencyBonus + spellcastingModifier)")
+                        Text((character.proficiencyBonus + spellcastingModifier).formatted(.number.sign(strategy: .always())))
                             .font(.headline)
                     }
                 }
@@ -38,31 +38,33 @@ struct CharacterSpellsTabView: View {
                     Text("Spell Slots")
                         .font(.headline)
                     
+                    if (1...9).allSatisfy({ character.spellSlot(level: $0).total == 0 }) {
+                        Text("Set your spell slots in Edit Character.")
+                            .foregroundColor(.secondary)
+                    }
+                    
                     ForEach(1...9, id: \.self) { level in
-                        let slots = character.spellSlots ?? Array(repeating: SpellSlotStatus(), count: 9)
-                        if level <= slots.count && slots[level - 1].total > 0 {
+                        let slot = character.spellSlot(level: level)
+                        if slot.total > 0 {
                             HStack {
                                 Text("Lvl \(level)")
                                     .frame(width: 50, alignment: .leading)
                                 
-                                HStack {
-                                    ForEach(0..<slots[level - 1].total, id: \.self) { index in
-                                        Circle()
-                                            .fill(index < slots[level - 1].used ? Color.accentColor : Color.gray.opacity(0.3))
-                                            .frame(width: 20, height: 20)
-                                            .onTapGesture {
-                                                if character.spellSlots == nil {
-                                                    character.spellSlots = Array(repeating: SpellSlotStatus(), count: 9)
-                                                }
-                                                if index < character.spellSlots![level - 1].used {
-                                                    character.spellSlots![level - 1].used -= 1
-                                                } else {
-                                                    character.spellSlots![level - 1].used += 1
-                                                }
+                                ScrollView(.horizontal, showsIndicators: false) {
+                                    HStack(spacing: 0) {
+                                        ForEach(0..<slot.total, id: \.self) { index in
+                                            Button {
+                                                character.toggleSpellSlot(level: level, index: index)
+                                            } label: {
+                                                Circle()
+                                                    .fill(index < slot.used ? Color.accentColor : Color.gray.opacity(0.3))
+                                                    .frame(width: 20, height: 20)
+                                                    .frame(width: 32, height: 44)
                                             }
+                                            .accessibilityLabel("Level \(level) slot \(index + 1), \(index < slot.used ? "used" : "available")")
+                                        }
                                     }
                                 }
-                                Spacer()
                             }
                         }
                     }

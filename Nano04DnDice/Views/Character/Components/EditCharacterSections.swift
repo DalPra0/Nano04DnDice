@@ -5,7 +5,7 @@ struct EditCharacterSkillsSection: View {
     @Binding var selectedSkills: Set<Skill>
     
     var body: some View {
-        Section("Proficient Skills") {
+        Section("Skill Proficiencies") {
             ForEach(Skill.allCases, id: \.self) { skill in
                 Toggle(isOn: Binding(
                     get: { selectedSkills.contains(skill) },
@@ -33,7 +33,7 @@ struct EditCharacterSavingThrowsSection: View {
     @Binding var selectedSavingThrows: Set<AbilityScore>
     
     var body: some View {
-        Section("Proficient Saving Throws") {
+        Section("Saving Throws") {
             ForEach(AbilityScore.allCases, id: \.self) { ability in
                 Toggle(ability.fullName, isOn: Binding(
                     get: { selectedSavingThrows.contains(ability) },

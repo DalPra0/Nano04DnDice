@@ -169,6 +169,27 @@ final class PlayerCharacter {
         return baseModifier
     }
     
+    // Spell slots (level 1...9). Older characters may have a missing or short array.
+    func spellSlot(level: Int) -> SpellSlotStatus {
+        guard let slots = spellSlots, slots.indices.contains(level - 1) else { return SpellSlotStatus() }
+        return slots[level - 1]
+    }
+    
+    func setSpellSlotTotal(_ total: Int, level: Int) {
+        guard (1...9).contains(level) else { return }
+        var slots = spellSlots ?? []
+        while slots.count < 9 { slots.append(SpellSlotStatus()) }
+        slots[level - 1].total = min(max(total, 0), 9)
+        slots[level - 1].used = min(slots[level - 1].used, slots[level - 1].total)
+        spellSlots = slots
+    }
+    
+    func toggleSpellSlot(level: Int, index: Int) {
+        let slot = spellSlot(level: level)
+        guard index < slot.total else { return }
+        spellSlots?[level - 1].used += index < slot.used ? -1 : 1
+    }
+    
     // Resting
     func shortRest(healing: Int) {
         hitPoints = min(maxHitPoints, hitPoints + max(0, healing))

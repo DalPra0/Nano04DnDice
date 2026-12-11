@@ -30,26 +30,26 @@ struct DiceRollerLandscapeView: View {
                                     VStack(spacing: 4) {
                                         Text("RESULT")
                                             .font(.custom("PlayfairDisplay-Bold", size: 12))
-                                            .foregroundColor(DesignSystem.Colors.textDisabled)
+                                            .foregroundStyle(currentTheme.backgroundColor.color.contrastTextTertiary)
                                             .tracking(3)
                                         
                                         Text("\(result)")
                                             .font(.custom("PlayfairDisplay-Black", size: 56))
-                                            .foregroundColor(currentTheme.accentColor.color)
+                                            .foregroundStyle(currentTheme.accentColor.color)
                                     }
                                 } else {
                                     Text("TAP TO ROLL")
                                         .font(.custom("PlayfairDisplay-Regular", size: 11))
-                                        .foregroundColor(.white.opacity(0.25))
+                                        .foregroundStyle(currentTheme.backgroundColor.color.contrastTextTertiary)
                                         .tracking(2)
                                 }
                                 
                                 ThreeJSWebView(
-                                    currentNumber: viewModel.result ?? 1,
+                                    currentNumber: viewModel.currentRoll,
                                     isRolling: viewModel.rolling,
                                     diceSides: viewModel.selectedDiceType.sides,
                                     theme: currentTheme,
-                                    onRollComplete: { _ in }
+                                    onRollComplete: { _ in viewModel.finishRoll() }
                                 )
                                 .aspectRatio(1, contentMode: .fit)
                                 .background(
@@ -81,7 +81,7 @@ struct DiceRollerLandscapeView: View {
                         VStack(spacing: DesignSystem.Spacing.xxl) {
                             Text(viewModel.selectedDiceType.shortName.uppercased())
                                 .font(.custom("PlayfairDisplay-Black", size: 36))
-                                .foregroundColor(currentTheme.accentColor.color)
+                                .foregroundStyle(currentTheme.accentColor.color)
                                 .tracking(1)
                             
                             VStack(spacing: DesignSystem.Spacing.sm) {
@@ -107,7 +107,7 @@ struct DiceRollerLandscapeView: View {
                             }) {
                                 Text("ROLL")
                                     .font(.custom("PlayfairDisplay-Bold", size: 22))
-                                    .foregroundColor(.black)
+                                    .foregroundStyle(.black)
                                     .tracking(2)
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 16)
@@ -142,11 +142,11 @@ struct DiceRollerLandscapeView: View {
         let isSelected = viewModel.selectedDiceType == dice
         
         return Button(action: {
-            viewModel.selectedDiceType = dice
+            viewModel.selectDiceType(dice)
         }) {
             Text(dice.shortName)
                 .font(.custom("PlayfairDisplay-Bold", size: 20))
-                .foregroundColor(isSelected ? .black : currentTheme.accentColor.color)
+                .foregroundStyle(isSelected ? .black : currentTheme.accentColor.color)
                 .frame(maxWidth: .infinity)
                 .frame(height: max(50, DesignSystem.ButtonSize.medium.height))  // Garante 44pt mínimo
                 .background(

@@ -3,7 +3,9 @@ import SwiftUI
 import SwiftData
 
 struct CharacterSheetView: View {
-    @EnvironmentObject private var subManager: SubscriptionManager
+    let onRollAttack: (Int) -> Void
+    let onRollDamage: (DiceNotation, Int) -> Void
+    
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @Query private var characters: [PlayerCharacter]
@@ -25,7 +27,7 @@ struct CharacterSheetView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -61,7 +63,7 @@ struct CharacterSheetView: View {
                             CharacterSkillsTabView(character: character)
                                 .tag(1)
                             
-                            CharacterCombatTabView(character: character)
+                            CharacterCombatTabView(character: character, onRollAttack: onRollAttack, onRollDamage: onRollDamage)
                                 .tag(2)
                             
                             CharacterSpellsTabView(character: character)
@@ -102,23 +104,26 @@ struct CharacterSheetView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Close")
                 
                 Spacer()
                 
                 VStack(spacing: 2) {
                     Text("CHARACTER SHEET")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                         .font(.custom("PlayfairDisplay-Black", size: 16))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .tracking(2)
                     
                     if let character = activeCharacter {
                         Text(character.name.uppercased())
                             .font(.custom("PlayfairDisplay-Bold", size: 10))
-                            .foregroundColor(accentColor.opacity(0.7))
+                            .foregroundStyle(accentColor.opacity(0.7))
                             .tracking(1)
                     }
                 }
@@ -133,17 +138,19 @@ struct CharacterSheetView: View {
                         }) {
                             Image(systemName: "arrow.down.doc.fill")
                                 .font(.system(size: 18))
-                                .foregroundColor(accentColor)
+                                .foregroundStyle(accentColor)
                                 .frame(width: 44, height: 44)
                         }
+                        .accessibilityLabel("Export PDF")
                     }
                     
                     Button(action: { showingCharacterSelector = true }) {
                         Image(systemName: "person.2.fill")
                             .font(.system(size: 18))
-                            .foregroundColor(accentColor)
+                            .foregroundStyle(accentColor)
                             .frame(width: 44, height: 44)
                     }
+                    .accessibilityLabel("Choose character")
                 }
             }
             .padding(.horizontal, 16)
@@ -163,6 +170,7 @@ struct CharacterSheetView: View {
 struct CharacterIdentityHeader: View {
     let character: PlayerCharacter
     let accentColor: Color
+    @State private var showingEdit = false
     
     var body: some View {
         HStack(spacing: 16) {
@@ -178,13 +186,13 @@ struct CharacterIdentityHeader: View {
                     Text("\(character.level)")
                         .font(.custom("PlayfairDisplay-Black", size: 18))
                 }
-                .foregroundColor(accentColor)
+                .foregroundStyle(accentColor)
             }
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(character.name)
                     .font(.custom("PlayfairDisplay-Black", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 
                 HStack(spacing: 8) {
                     Text(character.race)
@@ -192,19 +200,26 @@ struct CharacterIdentityHeader: View {
                     Text(character.characterClass)
                 }
                 .font(.custom("PlayfairDisplay-Bold", size: 14))
-                .foregroundColor(accentColor.opacity(0.8))
+                .foregroundStyle(accentColor.opacity(0.8))
             }
             
             Spacer()
             
             // Edit Button
-            NavigationLink(destination: EditCharacterView(character: character)) {
+            Button { showingEdit = true } label: {
                 Image(systemName: "pencil.circle.fill")
                     .font(.system(size: 32))
-                    .foregroundColor(accentColor.opacity(0.3))
+                    .foregroundStyle(accentColor)
+                    .frame(minWidth: 44, minHeight: 44)
             }
+            .accessibilityLabel("Edit character")
         }
         .padding(20)
         .background(Color.white.opacity(0.02))
+        .sheet(isPresented: $showingEdit) {
+            NavigationStack {
+                EditCharacterView(character: character)
+            }
+        }
     }
 }

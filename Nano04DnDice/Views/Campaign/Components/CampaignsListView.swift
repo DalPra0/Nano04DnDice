@@ -5,26 +5,29 @@ struct CampaignsListView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \Campaign.createdDate, order: .reverse) private var campaigns: [Campaign]
     @State private var showingEditCampaign: Campaign?
+    @State private var campaignToDelete: Campaign?
     
     var body: some View {
         Group {
             if !campaigns.isEmpty {
                 List {
                     ForEach(campaigns) { campaign in
-                        CampaignRowView(campaign: campaign)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                // Set active campaign logic
-                                for c in campaigns {
-                                    c.isActive = (c.id == campaign.id)
-                                }
+                        Button {
+                            for c in campaigns {
+                                c.isActive = (c.id == campaign.id)
                             }
+                        } label: {
+                            CampaignRowView(campaign: campaign).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                             .swipeActions(edge: .trailing) {
-                                Button(role: .destructive) {
-                                    modelContext.delete(campaign)
+                                // No destructive role: it would drop the row before the user confirms
+                                Button {
+                                    campaignToDelete = campaign
                                 } label: {
                                     Label("Delete", systemImage: "trash")
                                 }
+                                .tint(.red)
                                 
                                 Button {
                                     showingEditCampaign = campaign
@@ -40,16 +43,20 @@ struct CampaignsListView: View {
                 VStack(spacing: 16) {
                     Image(systemName: "book.closed")
                         .font(.system(size: 50))
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("No Campaigns Yet")
                         .font(.title3)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("Create a campaign using the + button")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+        }
+        .confirmDeletion(of: $campaignToDelete, title: "Delete campaign?",
+                         message: "NPCs and items will be deleted too. This action cannot be undone.") {
+            modelContext.delete($0)
         }
         .sheet(item: $showingEditCampaign) { campaign in
             EditCampaignView(campaign: campaign)

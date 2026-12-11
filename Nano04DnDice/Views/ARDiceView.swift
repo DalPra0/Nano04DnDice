@@ -34,28 +34,28 @@ struct ARDiceView: View {
                         }) {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.system(size: 32))
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                                 .shadow(color: .black.opacity(0.3), radius: 4, x: 0, y: 2)
                         }
-                        .accessibilityLabel("Fechar visualização AR")
-                        .accessibilityHint("Volta para a tela principal")
+                        .accessibilityLabel("Close AR view")
+                        .accessibilityHint("Returns to the main screen")
                         .padding(DesignSystem.Spacing.lg)  // 20pt→24pt arredondado
                         
                         Spacer()
                     }
                     
                     if !arCoordinator.surfaceDetected {
-                        Text("Aponte a câmera para uma superfície plana")
+                        Text("Point the camera at a flat surface")
                             .font(.custom("PlayfairDisplay-Regular", size: 16))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .padding()
                             .background(
                                 RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusMedium)
                                     .fill(Color.black.opacity(0.6))
                             )
                             .padding(.top, 20)
-                            .accessibilityLabel("Procurando superfície")
-                            .accessibilityHint("Mova o dispositivo lentamente sobre uma superfície plana como mesa ou chão")
+                            .accessibilityLabel("Looking for a surface")
+                            .accessibilityHint("Move the device slowly over a flat surface such as a table or the floor")
                     }
                     
                     Spacer()
@@ -64,12 +64,12 @@ struct ARDiceView: View {
                         VStack(spacing: 8) {
                             Text("RESULTADO")
                                 .font(.custom("PlayfairDisplay-Bold", size: 16))
-                                .foregroundColor(DesignSystem.Colors.textSecondary)
+                                .foregroundStyle(DesignSystem.Colors.textSecondary)
                                 .tracking(3)
                             
                             Text("\(result)")
                                 .font(.custom("PlayfairDisplay-Black", size: 72))
-                                .foregroundColor(currentTheme.accentColor.color)
+                                .foregroundStyle(currentTheme.accentColor.color)
                                 .shadow(color: currentTheme.accentColor.color.opacity(0.5), radius: 20, x: 0, y: 0)
                         }
                         .padding()
@@ -80,7 +80,7 @@ struct ARDiceView: View {
                         .padding(.bottom, 200)
                         .transition(.scale.combined(with: .opacity))
                         .accessibilityElement(children: .combine)
-                        .accessibilityLabel("Resultado: \(result)")
+                        .accessibilityLabel("Result: \(result)")
                         .accessibilityAddTraits(.updatesFrequently)
                     }
                     
@@ -93,8 +93,8 @@ struct ARDiceView: View {
                 cameraPermissionDeniedView
             } else {
                 // Loading state while checking permission
-                ProgressView("Verificando permissões...")
-                    .foregroundColor(.white)
+                ProgressView("Checking permissions...")
+                    .foregroundStyle(.white)
             }
         }
         .onAppear {
@@ -105,8 +105,8 @@ struct ARDiceView: View {
                 arCoordinator.stopSession()
             }
         }
-        .alert("Permissão de Câmera Necessária", isPresented: $showPermissionAlert) {
-            Button("Abrir Configurações") {
+        .alert("Camera Access Needed", isPresented: $showPermissionAlert) {
+            Button("Open Settings") {
                 if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
                     UIApplication.shared.open(settingsURL)
                 }
@@ -115,7 +115,7 @@ struct ARDiceView: View {
                 dismiss()
             }
         } message: {
-            Text("Para usar AR, permita acesso à câmera nas Configurações do iOS.")
+            Text("To use AR, allow camera access in Settings.")
         }
         .onChange(of: arCoordinator.diceResult) { oldValue, newResult in
             if let result = newResult {
@@ -127,7 +127,7 @@ struct ARDiceView: View {
                     }
                 }
                 
-                UIAccessibility.post(notification: .announcement, argument: "Resultado: \(result)")
+                UIAccessibility.post(notification: .announcement, argument: "Result: \(result)")
                 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
                     if reduceMotion {
@@ -149,11 +149,11 @@ struct ARDiceView: View {
             if arCoordinator.surfaceDetected && !arCoordinator.isDiceThrown {
                 Text("SEGURE E ARRASTE PARA ARREMESSAR")
                     .font(.custom("PlayfairDisplay-Bold", size: 14))
-                    .foregroundColor(currentTheme.accentColor.color)
+                    .foregroundStyle(currentTheme.accentColor.color)
                     .tracking(2)
                     .opacity(isDragging ? 0.3 : 1.0)
                     .accessibilityLabel("Arraste o dado para arremessar")
-                    .accessibilityHint("Arraste em qualquer direção. Quanto mais longe, mais forte o arremesso")
+                    .accessibilityHint("Drag in any direction. The farther you drag, the harder the throw")
             }
             
             ZStack {
@@ -175,7 +175,7 @@ struct ARDiceView: View {
                         
                         Image(systemName: "dice.fill")
                             .font(.system(size: 70))
-                            .foregroundColor(currentTheme.accentColor.color)
+                            .foregroundStyle(currentTheme.accentColor.color)
                             .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
                         
                         Circle()
@@ -196,8 +196,8 @@ struct ARDiceView: View {
                            y: isDragging ? dragOffset.height : 0)
                     .scaleEffect(isDragging ? 1.2 : 1.0)
                     .animation(reduceMotion ? .none : .spring(response: 0.3, dampingFraction: 0.6), value: isDragging)
-                    .accessibilityLabel(arCoordinator.surfaceDetected ? "Dado pronto para arremessar" : "Aguardando detecção de superfície")
-                    .accessibilityHint(arCoordinator.surfaceDetected ? "Toque duas vezes para arremessar com força média para frente" : "")
+                    .accessibilityLabel(arCoordinator.surfaceDetected ? "Die ready to throw" : "Waiting to detect a surface")
+                    .accessibilityHint(arCoordinator.surfaceDetected ? "Double tap to throw forward with medium force" : "")
                     .accessibilityAddTraits(.isButton)
                     .accessibilityAction {
                         if arCoordinator.surfaceDetected {
@@ -206,7 +206,7 @@ struct ARDiceView: View {
                                 direction: SIMD3<Float>(0, 0, -1),
                                 at: CGPoint(x: 200, y: 400)
                             )
-                            UIAccessibility.post(notification: .announcement, argument: "Dado arremessado")
+                            UIAccessibility.post(notification: .announcement, argument: "Die thrown")
                             let generator = UIImpactFeedbackGenerator(style: .heavy)
                             generator.impactOccurred()
                         }
@@ -215,14 +215,14 @@ struct ARDiceView: View {
                     VStack(spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.system(size: 50))
-                            .foregroundColor(.green)
-                        Text("Dado arremessado!")
+                            .foregroundStyle(.green)
+                        Text("Die thrown!")
                             .font(.custom("PlayfairDisplay-Regular", size: 14))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                     }
                     .transition(.scale.combined(with: .opacity))
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Dado arremessado")
+                    .accessibilityLabel("Die thrown")
                     .accessibilityHint("Aguardando resultado")
                 }
             }
@@ -323,15 +323,15 @@ struct ARDiceView: View {
         VStack(spacing: 24) {
             Image(systemName: "camera.fill")
                 .font(.system(size: 72))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
             
-            Text("Permissão de Câmera Necessária")
+            Text("Camera Access Needed")
                 .font(.custom("PlayfairDisplay-Bold", size: 24))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             
-            Text("Para usar a visualização AR, você precisa permitir acesso à câmera nas Configurações do iOS.")
+            Text("To use the AR view, allow camera access in Settings.")
                 .font(.custom("PlayfairDisplay-Regular", size: 16))
-                .foregroundColor(DesignSystem.Colors.textSecondary)
+                .foregroundStyle(DesignSystem.Colors.textSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
             
@@ -340,9 +340,9 @@ struct ARDiceView: View {
                     UIApplication.shared.open(settingsURL)
                 }
             }) {
-                Text("Abrir Configurações")
+                Text("Open Settings")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .padding()
                     .frame(maxWidth: 280)
                     .background(
@@ -356,7 +356,7 @@ struct ARDiceView: View {
             }) {
                 Text("Voltar")
                     .font(.custom("PlayfairDisplay-Regular", size: 16))
-                    .foregroundColor(DesignSystem.Colors.textSecondary)
+                    .foregroundStyle(DesignSystem.Colors.textSecondary)
             }
             .padding(.top, 8)
         }

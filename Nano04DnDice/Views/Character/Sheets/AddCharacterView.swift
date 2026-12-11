@@ -23,7 +23,7 @@ struct AddCharacterView: View {
     private let races = ["Dragonborn", "Dwarf", "Elf", "Gnome", "Half-Elf", "Half-Orc", "Halfling", "Human", "Tiefling"]
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section("Basic Info") {
                     TextField("Character Name", text: $name)
@@ -129,7 +129,7 @@ struct AddCharacterView: View {
         default: hitDice = 6
         }
         
-        let conModifier = (constitution - 10) / 2
+        let conModifier = PlayerCharacter.modifier(for: constitution)
         return max(1, hitDice + conModifier)
     }
 }

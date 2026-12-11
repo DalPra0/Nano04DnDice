@@ -1,6 +1,6 @@
 import Foundation
 
-struct CharacterAttack: Codable, Identifiable {
+nonisolated struct CharacterAttack: Codable, Identifiable {
     var id: UUID = UUID()
     var name: String
     var attackBonus: Int

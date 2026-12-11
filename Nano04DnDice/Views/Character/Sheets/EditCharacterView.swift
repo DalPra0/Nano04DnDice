@@ -63,6 +63,25 @@ struct EditCharacterView: View {
                 }
             }
             
+            EditCharacterSavingThrowsSection(selectedSavingThrows: Binding(
+                get: { Set(character.proficientSavingThrows) },
+                set: { picked in character.proficientSavingThrows = AbilityScore.allCases.filter(picked.contains) }
+            ))
+            
+            EditCharacterSkillsSection(selectedSkills: Binding(
+                get: { Set(character.proficientSkills) },
+                set: { picked in character.proficientSkills = Skill.allCases.filter(picked.contains) }
+            ))
+            
+            Section("Spell Slots") {
+                ForEach(1...9, id: \.self) { level in
+                    Stepper("Level \(level): \(character.spellSlot(level: level).total)",
+                            value: Binding(get: { character.spellSlot(level: level).total },
+                                           set: { character.setSpellSlotTotal($0, level: level) }),
+                            in: 0...9)
+                }
+            }
+            
             Section("Equipment") {
                 TextField("Weapon", text: $character.equippedWeapon)
                 TextField("Armor", text: $character.equippedArmor)
@@ -83,6 +102,9 @@ struct EditCharacterView: View {
                     Label("Delete Character", systemImage: "trash")
                 }
             }
+        }
+        .onChange(of: character.maxHitPoints) {
+            character.hitPoints = min(character.hitPoints, character.maxHitPoints)
         }
         .navigationTitle("Edit Character")
         .navigationBarTitleDisplayMode(.inline)

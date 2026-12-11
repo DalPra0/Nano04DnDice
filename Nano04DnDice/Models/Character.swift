@@ -121,8 +121,13 @@ final class PlayerCharacter {
     }
     
     // Modifiers
+    /// 5e rounds down, also below 10
+    static func modifier(for score: Int) -> Int {
+        Int((Double(score - 10) / 2).rounded(.down))
+    }
+    
     func modifier(for score: Int) -> Int {
-        return (score - 10) / 2
+        Self.modifier(for: score)
     }
     
     var strModifier: Int { modifier(for: strength) }
@@ -164,9 +169,48 @@ final class PlayerCharacter {
         return baseModifier
     }
     
+    // Spell slots (level 1...9). Older characters may have a missing or short array.
+    func spellSlot(level: Int) -> SpellSlotStatus {
+        guard let slots = spellSlots, slots.indices.contains(level - 1) else { return SpellSlotStatus() }
+        return slots[level - 1]
+    }
+    
+    func setSpellSlotTotal(_ total: Int, level: Int) {
+        guard (1...9).contains(level) else { return }
+        var slots = spellSlots ?? []
+        while slots.count < 9 { slots.append(SpellSlotStatus()) }
+        slots[level - 1].total = min(max(total, 0), 9)
+        slots[level - 1].used = min(slots[level - 1].used, slots[level - 1].total)
+        spellSlots = slots
+    }
+    
+    func toggleSpellSlot(level: Int, index: Int) {
+        let slot = spellSlot(level: level)
+        guard index < slot.total else { return }
+        spellSlots?[level - 1].used += index < slot.used ? -1 : 1
+    }
+    
+    // Attacks, spells and traits
+    func upsert(_ attack: CharacterAttack) { attacks = Self.upserting(attack, into: attacks) }
+    func upsert(_ spell: CharacterSpell) { spells = Self.upserting(spell, into: spells) }
+    func upsert(_ trait: CharacterTrait) { traits = Self.upserting(trait, into: traits) }
+    func removeAttack(id: UUID) { attacks?.removeAll { $0.id == id } }
+    func removeSpell(id: UUID) { spells?.removeAll { $0.id == id } }
+    func removeTrait(id: UUID) { traits?.removeAll { $0.id == id } }
+    
+    private static func upserting<Item: Identifiable>(_ item: Item, into list: [Item]?) -> [Item] {
+        var items = list ?? []
+        if let index = items.firstIndex(where: { $0.id == item.id }) {
+            items[index] = item
+        } else {
+            items.append(item)
+        }
+        return items
+    }
+    
     // Resting
     func shortRest(healing: Int) {
-        hitPoints = min(maxHitPoints, hitPoints + healing)
+        hitPoints = min(maxHitPoints, hitPoints + max(0, healing))
     }
     
     func longRest() {

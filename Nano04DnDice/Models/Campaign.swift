@@ -142,7 +142,7 @@ enum ItemCategory: String, Codable, CaseIterable {
     
     var icon: String {
         switch self {
-        case .weapon: return "sword.fill"
+        case .weapon: return "figure.fencing"
         case .armor: return "shield.fill"
         case .potion: return "flask.fill"
         case .scroll: return "scroll.fill"

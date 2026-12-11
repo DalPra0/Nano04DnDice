@@ -17,14 +17,14 @@ struct DiceRollEntry: Identifiable, Codable {
         case diceTypeName, diceTypeSides
     }
     
-    init(diceType: DiceType, result: Int, secondResult: Int? = nil, rollMode: RollMode = .normal, proficiencyBonus: Int = 0) {
+    init(diceType: DiceType, result: Int, secondResult: Int? = nil, rollMode: RollMode = .normal, proficiencyBonus: Int = 0, timestamp: Date = Date()) {
         self.id = UUID()
         self.diceType = diceType
         self.result = result
         self.secondResult = secondResult
         self.rollMode = rollMode
         self.proficiencyBonus = proficiencyBonus
-        self.timestamp = Date()
+        self.timestamp = timestamp
     }
     
     init(from decoder: Decoder) throws {
@@ -36,23 +36,7 @@ struct DiceRollEntry: Identifiable, Codable {
         proficiencyBonus = try container.decode(Int.self, forKey: .proficiencyBonus)
         timestamp = try container.decode(Date.self, forKey: .timestamp)
         
-        let sides = try container.decode(Int.self, forKey: .diceTypeSides)
-        
-        if sides == 4 {
-            diceType = .d4
-        } else if sides == 6 {
-            diceType = .d6
-        } else if sides == 8 {
-            diceType = .d8
-        } else if sides == 10 {
-            diceType = .d10
-        } else if sides == 12 {
-            diceType = .d12
-        } else if sides == 20 {
-            diceType = .d20
-        } else {
-            diceType = .custom(sides: sides)
-        }
+        diceType = DiceType(sides: try container.decode(Int.self, forKey: .diceTypeSides))
     }
     
     func encode(to encoder: Encoder) throws {
@@ -97,7 +81,10 @@ class DiceRollHistoryManager: ObservableObject {
     private let maxHistoryCount = 50
     private let userDefaultsKey = "diceRollHistory"
     
-    init() {
+    private let defaults: UserDefaults
+    
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         loadHistory()
     }
     
@@ -108,6 +95,14 @@ class DiceRollHistoryManager: ObservableObject {
             history = Array(history.prefix(maxHistoryCount))
         }
         
+        saveHistory()
+    }
+    
+    /// Adds rolls made by Siri or the widget while the app wasn't running
+    func importPending(_ rolls: [PendingRoll]) {
+        guard !rolls.isEmpty else { return }
+        let imported = rolls.map { DiceRollEntry(diceType: DiceType(sides: $0.sides), result: $0.natural, timestamp: $0.date) }
+        history = Array((history + imported).sorted { $0.timestamp > $1.timestamp }.prefix(maxHistoryCount))
         saveHistory()
     }
     
@@ -122,12 +117,12 @@ class DiceRollHistoryManager: ObservableObject {
     
     private func saveHistory() {
         if let encoded = try? JSONEncoder().encode(history) {
-            UserDefaults.standard.set(encoded, forKey: userDefaultsKey)
+            defaults.set(encoded, forKey: userDefaultsKey)
         }
     }
     
     private func loadHistory() {
-        if let data = UserDefaults.standard.data(forKey: userDefaultsKey),
+        if let data = defaults.data(forKey: userDefaultsKey),
            let decoded = try? JSONDecoder().decode([DiceRollEntry].self, from: data) {
             history = decoded
         }

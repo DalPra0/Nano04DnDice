@@ -7,13 +7,13 @@ struct AbilityScoreRow: View {
     @Binding var value: Int
     
     var modifier: Int {
-        (value - 10) / 2
+        PlayerCharacter.modifier(for: value)
     }
     
     var body: some View {
         HStack {
             Image(systemName: icon)
-                .foregroundColor(.accentColor)
+                .foregroundStyle(.tint)
                 .frame(width: 30)
             
             Text(title)
@@ -22,7 +22,7 @@ struct AbilityScoreRow: View {
             
             Text(formatModifier(modifier))
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
                 .frame(width: 30)
             
             Stepper("\(value)", value: $value, in: 3...30)

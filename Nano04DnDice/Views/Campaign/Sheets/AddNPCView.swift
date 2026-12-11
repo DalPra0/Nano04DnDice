@@ -18,7 +18,7 @@ struct AddNPCView: View {
     @State private var notes = ""
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Basic Info")) {
                     TextField("NPC Name", text: $name)

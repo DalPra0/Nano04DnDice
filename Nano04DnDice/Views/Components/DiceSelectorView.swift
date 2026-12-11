@@ -33,20 +33,20 @@ struct DiceSelectorView: View {
         Button(action: { onSelectDice(dice) }) {
             Text(dice.shortName)
                 .font(.custom("PlayfairDisplay-Bold", size: 18))
-                .foregroundColor(selectedDiceType == dice ? .black : accentColor)
+                .foregroundStyle(selectedDiceType == dice ? .black : accentColor)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(selectedDiceType == dice ? accentColor : Color.black.opacity(0.5))
+                        .fill(selectedDiceType == dice ? accentColor : DesignSystem.Colors.backgroundSecondary)
                         .overlay(
                             RoundedRectangle(cornerRadius: 10)
                                 .stroke(accentColor.opacity(0.5), lineWidth: 1.5)
                         )
                 )
         }
-        .accessibilityLabel("Dado de \(dice.sides) lados")
-        .accessibilityHint(selectedDiceType == dice ? "Selecionado" : "Toque para selecionar")
+        .accessibilityLabel("\(dice.sides)-sided die")
+        .accessibilityHint(selectedDiceType == dice ? "Selected" : "Selects this die")
         .accessibilityAddTraits(selectedDiceType == dice ? [.isButton, .isSelected] : .isButton)
     }
     
@@ -58,7 +58,7 @@ struct DiceSelectorView: View {
                 Text(selectedDiceType.isCustom ? "D\(selectedDiceType.sides)" : "D?")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
             }
-            .foregroundColor(selectedDiceType.isCustom ? .black : accentColor)
+            .foregroundStyle(selectedDiceType.isCustom ? .black : accentColor)
             .frame(maxWidth: .infinity)
             .frame(height: 48)
             .background(
@@ -70,8 +70,8 @@ struct DiceSelectorView: View {
                     )
             )
         }
-        .accessibilityLabel(selectedDiceType.isCustom ? "Dado customizado de \(selectedDiceType.sides) lados" : "Dado customizado")
-        .accessibilityHint(selectedDiceType.isCustom ? "Selecionado. Toque para editar" : "Toque para configurar dado customizado")
+        .accessibilityLabel(selectedDiceType.isCustom ? "Custom \(selectedDiceType.sides)-sided die" : "Custom die")
+        .accessibilityHint(selectedDiceType.isCustom ? "Selected. Edits the custom die" : "Sets up a custom die")
         .accessibilityAddTraits(selectedDiceType.isCustom ? [.isButton, .isSelected] : .isButton)
     }
     
@@ -83,7 +83,7 @@ struct DiceSelectorView: View {
                 Text("×D")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
             }
-            .foregroundColor(accentColor)
+            .foregroundStyle(accentColor)
             .frame(maxWidth: .infinity)
             .frame(height: 48)
             .background(
@@ -95,7 +95,7 @@ struct DiceSelectorView: View {
                     )
             )
         }
-        .accessibilityLabel("Múltiplos dados")
-        .accessibilityHint("Toque para rolar vários dados ao mesmo tempo")
+        .accessibilityLabel("Multiple dice")
+        .accessibilityHint("Rolls several dice at once")
     }
 }

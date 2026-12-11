@@ -6,7 +6,7 @@ struct EditNPCView: View {
     @Bindable var npc: NPC
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
                 Section(header: Text("Basic Info")) {
                     TextField("NPC Name", text: $npc.name)
@@ -25,11 +25,11 @@ struct EditNPCView: View {
                 Section(header: Text("Quick Actions")) {
                     HStack {
                         Button(action: { npc.hitPoints = max(0, npc.hitPoints - 5) }) {
-                            Label("Damage -5", systemImage: "heart.slash.fill").foregroundColor(.red)
+                            Label("Damage -5", systemImage: "heart.slash.fill").foregroundStyle(.red)
                         }
                         Spacer()
                         Button(action: { npc.hitPoints = min(npc.maxHitPoints, npc.hitPoints + 5) }) {
-                            Label("Heal +5", systemImage: "heart.fill").foregroundColor(.green)
+                            Label("Heal +5", systemImage: "heart.fill").foregroundStyle(.green)
                         }
                     }
                 }

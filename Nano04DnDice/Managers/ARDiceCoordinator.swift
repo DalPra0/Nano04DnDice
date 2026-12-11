@@ -333,11 +333,7 @@ class ARDiceCoordinator: NSObject, ObservableObject {
     private func detectDiceResult() {
         guard let dice = diceEntity else { return }
         
-        // Get the dice's current orientation in world space
-        let rotation = dice.orientation
-        
-        // Detect which face is pointing up using normal vectors
-        let result = detectTopFace(orientation: rotation)
+        let result = D20Faces.value(for: dice.orientation(relativeTo: nil))
         
         DispatchQueue.main.async {
             self.diceResult = result
@@ -348,58 +344,6 @@ class ARDiceCoordinator: NSObject, ObservableObject {
                 self.diceEntity = nil
             }
         }
-    }
-    
-    /// Detects which face of the D20 is pointing up using face normal vectors
-    private func detectTopFace(orientation: simd_quatf) -> Int {
-        // D20 (icosahedron) face normals in local space
-        // Each normal corresponds to a face value (1-20)
-        let faceNormals: [SIMD3<Float>] = [
-            SIMD3<Float>(0, 1, 0),           // Face 1
-            SIMD3<Float>(0.8944, 0.4472, 0), // Face 2
-            SIMD3<Float>(0.2764, 0.4472, 0.8506), // Face 3
-            SIMD3<Float>(-0.7236, 0.4472, 0.5257), // Face 4
-            SIMD3<Float>(-0.7236, 0.4472, -0.5257), // Face 5
-            SIMD3<Float>(0.2764, 0.4472, -0.8506), // Face 6
-            SIMD3<Float>(0.7236, -0.4472, 0.5257), // Face 7
-            SIMD3<Float>(-0.2764, -0.4472, 0.8506), // Face 8
-            SIMD3<Float>(-0.8944, -0.4472, 0), // Face 9
-            SIMD3<Float>(-0.2764, -0.4472, -0.8506), // Face 10
-            SIMD3<Float>(0.7236, -0.4472, -0.5257), // Face 11
-            SIMD3<Float>(0, -1, 0),          // Face 12
-            SIMD3<Float>(0.5257, 0.8507, 0), // Face 13
-            SIMD3<Float>(-0.5257, 0.8507, 0), // Face 14
-            SIMD3<Float>(0, 0.8507, 0.5257), // Face 15
-            SIMD3<Float>(0, 0.8507, -0.5257), // Face 16
-            SIMD3<Float>(0, -0.8507, 0.5257), // Face 17
-            SIMD3<Float>(0, -0.8507, -0.5257), // Face 18
-            SIMD3<Float>(0.5257, -0.8507, 0), // Face 19
-            SIMD3<Float>(-0.5257, -0.8507, 0) // Face 20
-        ]
-        
-        // World up direction (gravity direction)
-        let upDirection = SIMD3<Float>(0, 1, 0)
-        
-        var maxDotProduct: Float = -1.0
-        var topFaceIndex = 0
-        
-        // Find which face normal aligns best with the up direction
-        for (index, normal) in faceNormals.enumerated() {
-            // Transform the face normal from local space to world space
-            let worldNormal = orientation.act(normal)
-            
-            // Calculate dot product with up direction
-            let dotProduct = simd_dot(worldNormal, upDirection)
-            
-            // Track the face with the highest dot product (most aligned with up)
-            if dotProduct > maxDotProduct {
-                maxDotProduct = dotProduct
-                topFaceIndex = index
-            }
-        }
-        
-        // Return face value (1-indexed)
-        return topFaceIndex + 1
     }
 }
 

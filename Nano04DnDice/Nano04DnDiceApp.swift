@@ -6,35 +6,32 @@ import SwiftData
 @main
 struct Nano04DnDiceApp: App {
     let container: ModelContainer
-    @StateObject private var subscriptionManager = SubscriptionManager.shared
+    @StateObject private var themeManager = ThemeManager.shared
+    
+    @State private var showLoadError: Bool
+    @Environment(\.scenePhase) private var scenePhase
     
     init() {
-        // 1. Configure SwiftData
-        do {
-            let schema = Schema([
-                Campaign.self,
-                NPC.self,
-                InventoryItem.self,
-                PlayerCharacter.self
-            ])
-            let config = ModelConfiguration(
-                "DnDice",
-                schema: schema,
-                isStoredInMemoryOnly: false,
-                groupContainer: .identifier("group.com.DalPra.DiceAndDragons"),
-                cloudKitDatabase: .none
-            )
-            container = try ModelContainer(for: schema, configurations: [config])
-        } catch {
-            fatalError("Could not configure SwiftData container: \(error.localizedDescription)")
-        }
+        let store = DiceStore.make()
+        container = store.container
+        _showLoadError = State(initialValue: store.loadFailed)
     }
     
     var body: some Scene {
         WindowGroup {
             DiceRollerView()
+                .tint(themeManager.currentTheme.accentColor.color)
+                .preferredColorScheme(themeManager.currentTheme.colorScheme)
                 .modelContainer(container)
-                .environmentObject(subscriptionManager)
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    guard phase == .active else { return }
+                    DiceRollHistoryManager.shared.importPending(AppGroup.takePending())
+                }
+                .alert("Your data couldn't be opened", isPresented: $showLoadError) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text("Nothing was deleted. Changes made now will not be saved.")
+                }
         }
     }
 }

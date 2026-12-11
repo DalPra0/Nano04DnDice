@@ -3,7 +3,6 @@ import SwiftUI
 import SwiftData
 
 struct CampaignManagerView: View {
-    @EnvironmentObject private var subManager: SubscriptionManager
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
     @StateObject private var themeManager = ThemeManager.shared
@@ -25,7 +24,7 @@ struct CampaignManagerView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -44,7 +43,7 @@ struct CampaignManagerView: View {
                         HStack(spacing: 0) {
                             TabButton(title: "NPCS", icon: "person.3.fill", isSelected: selectedTab == 0, accentColor: accentColor) { selectedTab = 0 }
                             TabButton(title: "ITEMS", icon: "bag.fill", isSelected: selectedTab == 1, accentColor: accentColor) { selectedTab = 1 }
-                            TabButton(title: "LORE", icon: "book.fill", isSelected: selectedTab == 2, accentColor: accentColor) { selectedTab = 2 }
+                            TabButton(title: "CAMPAIGNS", icon: "book.fill", isSelected: selectedTab == 2, accentColor: accentColor) { selectedTab = 2 }
                             TabButton(title: "COMBAT", icon: "shield.fill", isSelected: selectedTab == 3, accentColor: accentColor) { selectedTab = 3 }
                         }
                         .padding(.vertical, 12)
@@ -97,23 +96,24 @@ struct CampaignManagerView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Close")
                 
                 Spacer()
                 
                 VStack(spacing: 2) {
                     Text("CAMPAIGN MANAGER")
                         .font(.custom("PlayfairDisplay-Black", size: 16))
-                        .foregroundColor(.white)
+                        .foregroundStyle(.white)
                         .tracking(2)
                     
                     if let active = activeCampaign {
                         Text(active.name.uppercased())
                             .font(.custom("PlayfairDisplay-Bold", size: 10))
-                            .foregroundColor(accentColor.opacity(0.7))
+                            .foregroundStyle(accentColor.opacity(0.7))
                             .tracking(1)
                     }
                 }
@@ -139,8 +139,9 @@ struct CampaignManagerView: View {
                 } label: {
                     Image(systemName: "plus.circle.fill")
                         .font(.system(size: 24))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
+                        .accessibilityLabel("Add")
                 }
             }
             .padding(.horizontal, 16)
@@ -172,6 +173,8 @@ struct TabButton: View {
                 Text(title)
                     .font(.custom("PlayfairDisplay-Black", size: 10))
                     .tracking(1)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
                 
                 // Selection Indicator
                 Rectangle()
@@ -180,7 +183,7 @@ struct TabButton: View {
                     .cornerRadius(1)
                     .padding(.top, 4)
             }
-            .foregroundColor(isSelected ? accentColor : .white.opacity(0.4))
+            .foregroundStyle(isSelected ? accentColor : .white.opacity(0.4))
             .frame(maxWidth: .infinity)
         }
     }

@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CharacterInfoTabView: View {
     @Bindable var character: PlayerCharacter
+    @State private var editingTrait: CharacterTrait?
     
     var body: some View {
         Form {
@@ -23,18 +24,25 @@ struct CharacterInfoTabView: View {
             
             Section {
                 ForEach(character.traits ?? []) { trait in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(trait.name).font(.headline)
-                        Text(trait.source).font(.caption).foregroundColor(.secondary)
-                        Text(trait.descriptionText).font(.body)
+                    Button {
+                        editingTrait = trait
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(trait.name).font(.headline)
+                            Text(trait.source).font(.caption).foregroundStyle(.secondary)
+                            if !trait.descriptionText.isEmpty {
+                                Text(trait.descriptionText).font(.body)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 4)
+                        .contentShape(Rectangle())
                     }
-                    .padding(.vertical, 4)
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Edits this trait")
                 }
                 
-                Button(action: {
-                    if character.traits == nil { character.traits = [] }
-                    character.traits?.append(CharacterTrait(name: "New Trait", descriptionText: "Trait description..."))
-                }) {
+                Button(action: { editingTrait = CharacterTrait(name: "New Trait", descriptionText: "") }) {
                     Label("Add Trait", systemImage: "plus")
                 }
             } header: {
@@ -55,6 +63,15 @@ struct CharacterInfoTabView: View {
                 }
             }
         }
+        .sheet(item: $editingTrait) { trait in
+            TraitEditorView(
+                trait: trait,
+                onSave: { character.upsert($0) },
+                onDelete: (character.traits ?? []).contains { $0.id == trait.id }
+                    ? { character.removeTrait(id: trait.id) }
+                    : nil
+            )
+        }
     }
 }
 
@@ -67,7 +84,7 @@ struct CurrencyView: View {
         VStack {
             Text(label)
                 .font(.caption)
-                .foregroundColor(color)
+                .foregroundStyle(color)
             TextField("0", value: $value, format: .number)
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.center)
@@ -83,7 +100,7 @@ struct InfoRow: View {
     var body: some View {
         HStack {
             Text(title)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
             Spacer()
             Text(value)
         }

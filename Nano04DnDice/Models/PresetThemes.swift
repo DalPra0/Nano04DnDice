@@ -8,7 +8,7 @@ import SwiftUI
 struct PresetThemes {
     
     static let classic = DiceCustomization(
-        name: "Classic D&D",
+        name: "Classic",
         diceFaceColor: Color(hex: "#8B0000") ?? .red,  // Fallback: .red
         diceBorderColor: Color(hex: "#FFD700") ?? .yellow,  // Fallback: .yellow
         diceNumberColor: .white,

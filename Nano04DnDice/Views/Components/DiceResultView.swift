@@ -31,21 +31,25 @@ struct DiceResultView: View {
                 VStack(spacing: 4) {
                     Text(rollMode == .blessed ? "BLESSED" : "CURSED")
                         .font(.custom("PlayfairDisplay-Bold", size: 18))
-                        .foregroundColor(rollMode == .blessed ? .green : .red)
+                        .foregroundStyle(rollMode == .blessed ? .green : .red)
                         .tracking(2)
                     
                     HStack(spacing: 8) {
-                        Text("[\(second)]")
-                            .font(.custom("PlayfairDisplay-Regular", size: 22))
-                            .foregroundColor(backgroundColor.contrastTextTertiary)
-                            .strikethrough()
+                        VStack(spacing: 0) {
+                            Text("[\(second)]")
+                                .font(.custom("PlayfairDisplay-Regular", size: 22))
+                                .strikethrough()
+                            Text("Discarded")
+                                .font(.caption2)
+                        }
+                        .foregroundStyle(backgroundColor.contrastTextTertiary)
                         
                         Text("[\(baseRoll)]")
                             .font(.custom("PlayfairDisplay-Bold", size: 24))
-                            .foregroundColor(accentColor)
+                            .foregroundStyle(accentColor)
                     }
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Rolou \(baseRoll) e \(second), usando \(baseRoll)")
+                    .accessibilityLabel("Kept \(baseRoll), discarded \(second)")
                 }
             }
             
@@ -53,35 +57,35 @@ struct DiceResultView: View {
                 HStack(spacing: 4) {
                     Text("\(baseRoll)")
                         .font(.custom("PlayfairDisplay-Black", size: 38))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                     
                     Text("\(proficiencyBonus >= 0 ? "+" : "")\(proficiencyBonus)")
                         .font(.custom("PlayfairDisplay-Bold", size: 28))
-                        .foregroundColor(backgroundColor.contrastTextSecondary)
+                        .foregroundStyle(backgroundColor.contrastTextSecondary)
                     
                     Text("=")
                         .font(.custom("PlayfairDisplay-Regular", size: 28))
-                        .foregroundColor(backgroundColor.contrastTextTertiary)
+                        .foregroundStyle(backgroundColor.contrastTextTertiary)
                     
                     Text("\(result)")
                         .font(.custom("PlayfairDisplay-Black", size: 48))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                 }
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel("Resultado: \(baseRoll) mais \(proficiencyBonus) igual a \(result)")
+                .accessibilityLabel("Result: \(baseRoll) plus \(proficiencyBonus) equals \(result)")
             } else {
                 Text("\(result)")
                     .font(.custom("PlayfairDisplay-Black", size: 56))
-                    .foregroundColor(accentColor)
-                    .accessibilityLabel("Resultado: \(result)")
+                    .foregroundStyle(accentColor)
+                    .accessibilityLabel("Result: \(result)")
             }
             
             if let text = resultText {
                 Text(text)
                     .font(.custom("PlayfairDisplay-Black", size: 24))
-                    .foregroundColor(resultColor)
+                    .foregroundStyle(resultColor)
                     .tracking(2)
-                    .accessibilityLabel(text == "CRITICAL!" ? "Crítico!" : text == "FUMBLE!" ? "Falha crítica!" : text)
+                    .accessibilityLabel(text == "CRITICAL!" ? "Critical hit!" : text == "FUMBLE!" ? "Fumble!" : text)
             }
             
             ActionButton(
@@ -91,8 +95,8 @@ struct DiceResultView: View {
                 glowIntensity: glowIntensity,
                 action: onContinue
             )
-            .accessibilityLabel("Continuar")
-            .accessibilityHint("Toque para rolar novamente")
+            .accessibilityLabel("Continue")
+            .accessibilityHint("Returns to the roll screen")
         }
         .enableInjection()
     }

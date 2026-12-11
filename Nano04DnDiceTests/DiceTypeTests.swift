@@ -4,6 +4,11 @@ import XCTest
 
 final class DiceTypeTests: XCTestCase {
     
+    func testInitBySides() {
+        XCTAssertEqual(DiceType(sides: 20), .d20)
+        XCTAssertEqual(DiceType(sides: 100), .custom(sides: 100))
+    }
+    
     func testStandardDiceSides() {
         XCTAssertEqual(DiceType.d4.sides, 4)
         XCTAssertEqual(DiceType.d6.sides, 6)

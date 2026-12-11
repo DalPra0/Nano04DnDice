@@ -7,6 +7,10 @@ enum DiceType: Hashable {
     
     static var allCases: [DiceType] = [.d4, .d6, .d8, .d10, .d12, .d20]
     
+    init(sides: Int) {
+        self = Self.allCases.first { $0.sides == sides } ?? .custom(sides: sides)
+    }
+    
     var sides: Int {
         switch self {
         case .d4: return 4

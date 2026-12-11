@@ -15,17 +15,17 @@ struct CharacterHeaderView: View {
                     HStack(spacing: 8) {
                         Text(character.race)
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                         Text("•")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                         Text(character.characterClass)
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                         Text("•")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                         Text("Level \(character.level)")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                 }
                 
@@ -34,18 +34,18 @@ struct CharacterHeaderView: View {
                 VStack(spacing: 4) {
                     ZStack {
                         Circle()
-                            .fill(Color.accentColor.opacity(0.2))  // Mantém relativo à cor de acento
+                            .fill(.tint.opacity(0.2))  // Mantém relativo à cor de acento
                             .frame(width: 60, height: 60)
                         
                         Text("\(character.level)")
                             .font(.title)
                             .fontWeight(.bold)
-                            .foregroundColor(.accentColor)
+                            .foregroundStyle(.tint)
                     }
                     
                     Text("LVL")
                         .font(.caption2)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                 }
             }
             
@@ -53,11 +53,11 @@ struct CharacterHeaderView: View {
                 HStack {
                     Label("\(character.hitPoints)/\(character.maxHitPoints) HP", systemImage: "heart.fill")
                         .font(.caption)
-                        .foregroundColor(.red)
+                        .foregroundStyle(.red)
                     Spacer()
                     Text("\(Int(character.healthPercentage * 100))%")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 
                 GeometryReader { geometry in
@@ -88,7 +88,7 @@ struct EmptyCharacterView: View {
         VStack(spacing: 20) {
             Image(systemName: "person.crop.circle.badge.plus")
                 .font(.system(size: 60))
-                .foregroundColor(.gray)
+                .foregroundStyle(.gray)
             
             Text("No Character")
                 .font(.title2)
@@ -96,15 +96,15 @@ struct EmptyCharacterView: View {
             
             Text("Create a character to start tracking stats and skills")
                 .font(.body)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             
             Button(action: onCreateCharacter) {
                 Label("Create Character", systemImage: "plus.circle.fill")
                     .font(.headline)
-                    .foregroundColor(.white)
+                    .foregroundStyle(ThemeManager.shared.currentTheme.onAccent)
                     .padding()
-                    .background(Color.accentColor)
+                    .background(.tint)
                     .cornerRadius(12)
             }
         }

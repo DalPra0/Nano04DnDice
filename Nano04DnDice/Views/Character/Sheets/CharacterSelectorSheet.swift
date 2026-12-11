@@ -7,9 +7,10 @@ struct CharacterSelectorSheet: View {
     @Environment(\.dismiss) var dismiss
     @Query(sort: \PlayerCharacter.name) private var characters: [PlayerCharacter]
     @State private var showingAddCharacter = false
+    @State private var characterToDelete: PlayerCharacter?
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 ForEach(characters) { character in
                     Button(action: {
@@ -22,20 +23,21 @@ struct CharacterSelectorSheet: View {
                                     .font(.headline)
                                 Text("\(character.race) \(character.characterClass) • Lvl \(character.level)")
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundStyle(.secondary)
                             }
                             
                             Spacer()
                             
                             if character.isActive {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
+                                    .foregroundStyle(.green)
                             }
                         }
                     }
                 }
-                .onDelete(perform: deleteCharacters)
+                .onDelete { characterToDelete = $0.first.map { characters[$0] } }
             }
+            .confirmDeletion(of: $characterToDelete, title: "Delete character?") { modelContext.delete($0) }
             .navigationTitle("Select Character")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -47,6 +49,7 @@ struct CharacterSelectorSheet: View {
                     Button(action: { showingAddCharacter = true }) {
                         Image(systemName: "plus")
                     }
+                    .accessibilityLabel("Add character")
                 }
             }
             .sheet(isPresented: $showingAddCharacter) {
@@ -61,87 +64,4 @@ struct CharacterSelectorSheet: View {
             c.isActive = (c.id == character.id)
         }
     }
-    
-    private func deleteCharacters(at offsets: IndexSet) {
-        for index in offsets {
-            modelContext.delete(characters[index])
-        }
-    }
-}
-
-struct PDFShareSheet: View {
-    @Environment(\.dismiss) var dismiss
-    @State private var showingActivityView = false
-    
-    var pdfURL: URL? {
-        if let url = Bundle.main.url(forResource: "5E_CharacterSheet_Fillable", withExtension: "pdf", subdirectory: "Resources/CharacterSheetModel") {
-            return url
-        }
-        return Bundle.main.url(forResource: "5E_CharacterSheet_Fillable", withExtension: "pdf")
-    }
-    
-    var body: some View {
-        NavigationView {
-            VStack(spacing: 24) {
-                Image(systemName: "doc.text.fill")
-                    .font(.system(size: 60))
-                    .foregroundColor(.accentColor)
-                
-                Text("D&D 5E Character Sheet")
-                    .font(.title2)
-                    .fontWeight(.bold)
-                
-                Text("Official fillable PDF character sheet")
-                    .font(.body)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
-                
-                if pdfURL != nil {
-                    Button(action: {
-                        showingActivityView = true
-                    }) {
-                        Label("Download PDF", systemImage: "arrow.down.circle.fill")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(Color.accentColor)
-                            .cornerRadius(12)
-                    }
-                    .padding(.horizontal)
-                } else {
-                    Text("PDF file not found")
-                        .foregroundColor(.red)
-                        .font(.caption)
-                }
-            }
-            .padding()
-            .navigationTitle("Character Sheet PDF")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Close") { dismiss() }
-                }
-            }
-            .sheet(isPresented: $showingActivityView) {
-                if let url = pdfURL {
-                    ActivityViewController(activityItems: [url])
-                }
-            }
-        }
-    }
-}
-
-struct ActivityViewController: UIViewControllerRepresentable {
-    let activityItems: [Any]
-    
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(
-            activityItems: activityItems,
-            applicationActivities: nil
-        )
-        return controller
-    }
-    
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-struct CharacterTrait: Codable, Identifiable {
+nonisolated struct CharacterTrait: Codable, Identifiable {
     var id: UUID = UUID()
     var name: String
     var descriptionText: String

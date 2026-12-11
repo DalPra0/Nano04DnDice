@@ -11,21 +11,26 @@ struct MultipleDiceSheet: View {
     let borderColor: Color
     
     var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack {
                 backgroundColor
                     .ignoresSafeArea()
                 
                 VStack(spacing: DesignSystem.Spacing.lg) {  // 24pt
-                    Spacer()
-                    
-                    if let roll = result {
-                        resultView(roll)
-                    } else {
-                        setupView
+                    // Scrolls when it doesn't fit, so the button below stays on screen
+                    GeometryReader { geometry in
+                        ScrollView {
+                            Group {
+                                if let roll = result {
+                                    resultView(roll)
+                                } else {
+                                    setupView
+                                }
+                            }
+                            .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+                        }
+                        .scrollBounceBehavior(.basedOnSize)
                     }
-                    
-                    Spacer()
                     
                     if result != nil {
                         continueButton
@@ -42,7 +47,7 @@ struct MultipleDiceSheet: View {
                     Button("Cancel") {
                         dismiss()
                     }
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
                 }
             }
         }
@@ -67,18 +72,18 @@ struct MultipleDiceSheet: View {
         VStack(spacing: 0) {
             Text(roll.displayName)
                 .font(.custom("PlayfairDisplay-Bold", size: 20))
-                .foregroundColor(accentColor.opacity(0.6))
+                .foregroundStyle(accentColor.opacity(0.6))
                 .padding(.bottom, 32)
             
             VStack(spacing: 8) {
                 Text("TOTAL")
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
                     .tracking(6)
-                    .foregroundColor(DesignSystem.Colors.textSecondary)
+                    .foregroundStyle(DesignSystem.Colors.textSecondary)
                 
                 Text("\(roll.total)")
                     .font(.custom("PlayfairDisplay-Black", size: 120))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
                     .minimumScaleFactor(0.5)
             }
             .padding(.vertical, 20)
@@ -124,11 +129,11 @@ struct MultipleDiceSheet: View {
         return VStack(spacing: 8) {
             Text("\(value)")
                 .font(.custom("PlayfairDisplay-Black", size: 48))
-                .foregroundColor(cardColor)
+                .foregroundStyle(cardColor)
             
             Text("dice \(index)")
                 .font(.custom("PlayfairDisplay-Regular", size: 11))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
                 .textCase(.uppercase)
                 .tracking(1)
         }
@@ -147,10 +152,10 @@ struct MultipleDiceSheet: View {
         VStack(spacing: 4) {
             Text(value)
                 .font(.custom("PlayfairDisplay-Bold", size: 28))
-                .foregroundColor(accentColor)
+                .foregroundStyle(accentColor)
             Text(label)
                 .font(.custom("PlayfairDisplay-Bold", size: 13))
-                .foregroundColor(.white.opacity(0.7))
+                .foregroundStyle(.white.opacity(0.7))
                 .tracking(2)
         }
     }
@@ -161,7 +166,7 @@ struct MultipleDiceSheet: View {
         }) {
             Text("CONTINUE")
                 .font(.custom("PlayfairDisplay-Bold", size: 20))
-                .foregroundColor(.black)
+                .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
                 .background(
@@ -177,12 +182,12 @@ struct MultipleDiceSheet: View {
         VStack(spacing: 8) {
             Text("\(quantity)D\(diceType.sides)")
                 .font(.custom("PlayfairDisplay-Black", size: 60))
-                .foregroundColor(accentColor)
+                .foregroundStyle(accentColor)
                 .shadow(color: accentColor.opacity(0.5), radius: 15, x: 0, y: 0)
             
             Text("Roll multiple dice at once")
                 .font(.custom("PlayfairDisplay-Regular", size: 14))
-                .foregroundColor(DesignSystem.Colors.textSecondary)
+                .foregroundStyle(DesignSystem.Colors.textSecondary)
         }
     }
     
@@ -190,7 +195,7 @@ struct MultipleDiceSheet: View {
         VStack(spacing: 12) {
             Text("Quantity")
                 .font(.custom("PlayfairDisplay-Bold", size: 16))
-                .foregroundColor(DesignSystem.Colors.textSecondary)
+                .foregroundStyle(DesignSystem.Colors.textSecondary)
             
             HStack(spacing: 20) {
                 Button(action: {
@@ -200,14 +205,15 @@ struct MultipleDiceSheet: View {
                 }) {
                     Image(systemName: "minus.circle.fill")
                         .font(.system(size: 36))
-                        .foregroundColor(Color(hex: "#FFD700"))
+                        .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
+                .accessibilityLabel("Fewer dice")
                 .disabled(quantity <= 1)
                 .opacity(quantity <= 1 ? 0.3 : 1.0)
                 
                 Text("\(quantity)")
                     .font(.custom("PlayfairDisplay-Black", size: 48))
-                    .foregroundColor(Color(hex: "#FFD700"))
+                    .foregroundStyle(DesignSystem.Colors.brandGold)
                     .frame(minWidth: 80)
                 
                 Button(action: {
@@ -217,8 +223,9 @@ struct MultipleDiceSheet: View {
                 }) {
                     Image(systemName: "plus.circle.fill")
                         .font(.system(size: 36))
-                        .foregroundColor(Color(hex: "#FFD700"))
+                        .foregroundStyle(DesignSystem.Colors.brandGold)
                 }
+                .accessibilityLabel("More dice")
                 .disabled(quantity >= 20)
                 .opacity(quantity >= 20 ? 0.3 : 1.0)
             }
@@ -229,7 +236,7 @@ struct MultipleDiceSheet: View {
         VStack(spacing: 12) {
             Text("Dice Type")
                 .font(.custom("PlayfairDisplay-Bold", size: 16))
-                .foregroundColor(DesignSystem.Colors.textSecondary)
+                .foregroundStyle(DesignSystem.Colors.textSecondary)
             
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
@@ -245,14 +252,14 @@ struct MultipleDiceSheet: View {
         Button(action: { diceType = dice }) {
             Text(dice.shortName)
                 .font(.custom("PlayfairDisplay-Bold", size: 18))
-                .foregroundColor(diceType == dice ? .black : Color(hex: "#FFD700"))
+                .foregroundStyle(diceType == dice ? .black : DesignSystem.Colors.brandGold)
                 .frame(width: 60, height: 60)
                 .background(
                     RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusMedium)
-                        .fill(diceType == dice ? Color(hex: "#FFD700")! : DesignSystem.Colors.backgroundOverlay)
+                        .fill(diceType == dice ? DesignSystem.Colors.brandGold : DesignSystem.Colors.backgroundOverlay)
                         .overlay(
                             RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusMedium)
-                                .stroke(Color(hex: "#FFD700")!, lineWidth: 2)
+                                .stroke(DesignSystem.Colors.brandGold, lineWidth: 2)
                         )
                 )
         }
@@ -262,7 +269,7 @@ struct MultipleDiceSheet: View {
         VStack(spacing: 12) {
             Text("Quick Presets")
                 .font(.custom("PlayfairDisplay-Bold", size: 14))
-                .foregroundColor(.white.opacity(0.7))
+                .foregroundStyle(.white.opacity(0.7))
             
             LazyVGrid(columns: [GridItem(), GridItem(), GridItem()], spacing: 12) {
                 ForEach(MultipleDicePreset.allCases) { preset in
@@ -272,7 +279,7 @@ struct MultipleDiceSheet: View {
                     }) {
                         Text(preset.rawValue)
                             .font(.custom("PlayfairDisplay-Bold", size: 14))
-                            .foregroundColor(.black)
+                            .foregroundStyle(.black)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 12)
                             .background(
@@ -292,7 +299,7 @@ struct MultipleDiceSheet: View {
         }) {
             Text("ROLL \(quantity)D\(diceType.sides)")
                 .font(.custom("PlayfairDisplay-Bold", size: 20))
-                .foregroundColor(.black)
+                .foregroundStyle(.black)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 18)
                 .background(
@@ -312,7 +319,7 @@ struct MultipleDiceSheet: View {
         result: .constant(nil),
         onConfirm: {},
         backgroundColor: .black,
-        accentColor: Color(hex: "#FFD700")!,
-        borderColor: Color(hex: "#FFD700")!
+        accentColor: DesignSystem.Colors.brandGold,
+        borderColor: DesignSystem.Colors.brandGold
     )
 }

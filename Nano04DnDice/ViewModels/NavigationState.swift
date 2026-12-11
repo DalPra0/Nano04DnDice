@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Manages navigation state for the dice roller app
 /// Extracted from DiceRollerViewModel to follow Single Responsibility Principle
-struct NavigationState {
+struct NavigationState: Equatable {
     var showThemesList = false
     var showCustomizer = false
     var showCustomDice = false

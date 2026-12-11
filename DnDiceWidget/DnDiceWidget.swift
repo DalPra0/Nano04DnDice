@@ -3,18 +3,10 @@ import WidgetKit
 import SwiftUI
 import AppIntents
 
-// MARK: - Constants & Provider
-private enum WidgetConstants {
-    static let appGroup = "group.com.DalPra.DiceAndDragons"
-    enum Keys {
-        static let lastResult = "lastDiceResult"
-        static let lastType = "lastDiceType"
-    }
-}
-
+// MARK: - Provider
 struct Provider: TimelineProvider {
     func placeholder(in context: Context) -> DiceEntry {
-        DiceEntry(date: Date(), result: 20, type: "D20")
+        DiceEntry(date: Date(), result: 20, natural: 20, type: "D20")
     }
 
     func getSnapshot(in context: Context, completion: @escaping (DiceEntry) -> ()) {
@@ -27,23 +19,26 @@ struct Provider: TimelineProvider {
     }
     
     private func fetchData() -> DiceEntry {
-        let defaults = UserDefaults(suiteName: WidgetConstants.appGroup)
-        let res = defaults?.integer(forKey: WidgetConstants.Keys.lastResult) ?? 0
-        let type = defaults?.string(forKey: WidgetConstants.Keys.lastType) ?? "D20"
-        return DiceEntry(date: Date(), result: res, type: type)
+        let defaults = AppGroup.defaults
+        let result = defaults?.integer(forKey: AppGroup.Key.result) ?? 0
+        let natural = defaults?.object(forKey: AppGroup.Key.natural) as? Int ?? result
+        let type = defaults?.string(forKey: AppGroup.Key.type) ?? "D20"
+        return DiceEntry(date: Date(), result: result, natural: natural, type: type)
     }
 }
 
 struct DiceEntry: TimelineEntry {
     let date: Date
     let result: Int
+    /// The die face, without the bonus: what decides critical and fumble
+    let natural: Int
     let type: String
     
     var isCrit: Bool {
         let sides = Int(type.replacingOccurrences(of: "D", with: "")) ?? 20
-        return result == sides
+        return natural == sides
     }
-    var isFumble: Bool { result == 1 && result != 0 }
+    var isFumble: Bool { natural == 1 }
 }
 
 // MARK: - Components
@@ -224,7 +219,7 @@ struct DnDiceWidget: Widget {
             DnDiceWidgetEntryView(entry: entry)
                 .containerBackground(Color.black, for: .widget)
         }
-        .configurationDisplayName("D&D Master Tray")
+        .configurationDisplayName("Dice & Dragons")
         .description("Quickly roll any die directly from your home screen.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }

@@ -15,7 +15,7 @@ struct ThemesListView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -107,16 +107,17 @@ struct ThemesListView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "xmark")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                         .background(Circle().fill(Color.white.opacity(0.1)))
                 }
+                .accessibilityLabel("Close")
                 
                 Spacer()
                 
                 Text("THEME GALLERY")
                     .font(.custom("PlayfairDisplay-Black", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .tracking(2)
                 
                 Spacer()
@@ -140,16 +141,16 @@ struct ThemesListView: View {
         VStack(spacing: 12) {
             Image(systemName: "paintpalette.fill")
                 .font(.system(size: 50))
-                .foregroundColor(accentColor)
+                .foregroundStyle(accentColor)
                 .shadow(color: accentColor.opacity(0.5), radius: 10)
             
             Text("Choose your Aura")
                 .font(.custom("PlayfairDisplay-Bold", size: 24))
-                .foregroundColor(.white)
+                .foregroundStyle(.white)
             
             Text("Select a preset or visit the forge to create")
                 .font(.custom("PlayfairDisplay-Regular", size: 14))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
         }
     }
     
@@ -162,7 +163,7 @@ struct ThemesListView: View {
                 .tracking(3)
             Spacer()
         }
-        .foregroundColor(accentColor.opacity(0.8))
+        .foregroundStyle(accentColor.opacity(0.8))
         .padding(.leading, 8)
     }
     
@@ -170,11 +171,11 @@ struct ThemesListView: View {
         VStack(spacing: 16) {
             Image(systemName: "wand.and.stars")
                 .font(.system(size: 40))
-                .foregroundColor(accentColor.opacity(0.3))
+                .foregroundStyle(accentColor.opacity(0.3))
             
             Text("No custom auras forged yet")
                 .font(.custom("PlayfairDisplay-Regular", size: 14))
-                .foregroundColor(DesignSystem.Colors.textTertiary)
+                .foregroundStyle(DesignSystem.Colors.textTertiary)
         }
         .frame(maxWidth: .infinity)
         .padding(40)
@@ -211,7 +212,7 @@ struct ThemeGalleryCard: View {
                     
                     Text("20")
                         .font(.custom("PlayfairDisplay-Black", size: 10))
-                        .foregroundColor(theme.accentColor.color)
+                        .foregroundStyle(theme.accentColor.color)
                 }
                 .shadow(color: theme.accentColor.color.opacity(0.4), radius: 8)
                 
@@ -219,18 +220,18 @@ struct ThemeGalleryCard: View {
                     HStack {
                         Text(theme.name)
                             .font(.custom("PlayfairDisplay-Bold", size: 18))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                         
                         if isCurrent {
                             Image(systemName: "sparkles")
                                 .font(.system(size: 12))
-                                .foregroundColor(theme.accentColor.color)
+                                .foregroundStyle(theme.accentColor.color)
                         }
                     }
                     
                     Text(theme.diceTexture.rawValue.capitalized)
                         .font(.custom("PlayfairDisplay-Regular", size: 12))
-                        .foregroundColor(DesignSystem.Colors.textTertiary)
+                        .foregroundStyle(DesignSystem.Colors.textTertiary)
                 }
                 
                 Spacer()
@@ -239,16 +240,17 @@ struct ThemeGalleryCard: View {
                     Button(action: { onDelete?() }) {
                         Image(systemName: "trash")
                             .font(.system(size: 14))
-                            .foregroundColor(.red.opacity(0.7))
+                            .foregroundStyle(.red.opacity(0.7))
                             .frame(width: 32, height: 32)
                             .background(Color.red.opacity(0.1))
                             .clipShape(Circle())
                     }
+                    .accessibilityLabel("Delete theme")
                     .buttonStyle(.plain)
                 } else if isCurrent {
                     Text("ACTIVE")
                         .font(.custom("PlayfairDisplay-Black", size: 10))
-                        .foregroundColor(theme.accentColor.color)
+                        .foregroundStyle(theme.accentColor.color)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(theme.accentColor.color.opacity(0.1))

@@ -2,13 +2,48 @@ import Foundation
 import AppIntents
 import WidgetKit
 
-nonisolated private enum IntentConstants {
-    nonisolated static let appGroup = "group.com.DalPra.DiceAndDragons"
+/// A roll made outside the app (Siri, widget), waiting to enter the history
+nonisolated struct PendingRoll: Codable {
+    let natural: Int
+    let sides: Int
+    let date: Date
+}
+
+/// Everything the app, the widget and Siri share through the App Group
+nonisolated enum AppGroup {
+    static let id = "group.com.DalPra.DiceAndDragons"
+    static var defaults: UserDefaults? { UserDefaults(suiteName: id) }
     
-    nonisolated enum UserDefaultsKeys {
-        nonisolated static let lastDiceResult = "lastDiceResult"
-        nonisolated static let lastDiceType = "lastDiceType"
-        nonisolated static let lastRollDate = "lastRollDate"
+    enum Key {
+        static let result = "lastDiceResult"
+        static let natural = "lastDiceNatural"
+        static let type = "lastDiceType"
+        static let date = "lastRollDate"
+        static let pending = "pendingRolls"
+    }
+    
+    static func recordRoll(total: Int, natural: Int, sides: Int, defaults: UserDefaults? = AppGroup.defaults) {
+        defaults?.set(total, forKey: Key.result)
+        defaults?.set(natural, forKey: Key.natural)
+        defaults?.set("D\(sides)", forKey: Key.type)
+        defaults?.set(Date(), forKey: Key.date)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+    
+    static func addPending(_ roll: PendingRoll, defaults: UserDefaults? = AppGroup.defaults) {
+        let rolls = Array((pending(in: defaults) + [roll]).suffix(50))
+        defaults?.set(try? JSONEncoder().encode(rolls), forKey: Key.pending)
+    }
+    
+    static func takePending(defaults: UserDefaults? = AppGroup.defaults) -> [PendingRoll] {
+        let rolls = pending(in: defaults)
+        defaults?.removeObject(forKey: Key.pending)
+        return rolls
+    }
+    
+    private static func pending(in defaults: UserDefaults?) -> [PendingRoll] {
+        guard let data = defaults?.data(forKey: Key.pending) else { return [] }
+        return (try? JSONDecoder().decode([PendingRoll].self, from: data)) ?? []
     }
 }
 
@@ -35,13 +70,8 @@ struct RollDiceIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let result = Int.random(in: 1...diceType.sides)
         
-        if let sharedDefaults = UserDefaults(suiteName: IntentConstants.appGroup) {
-            sharedDefaults.set(result, forKey: IntentConstants.UserDefaultsKeys.lastDiceResult)
-            sharedDefaults.set(diceType.displayName, forKey: IntentConstants.UserDefaultsKeys.lastDiceType)
-            sharedDefaults.set(Date(), forKey: IntentConstants.UserDefaultsKeys.lastRollDate)
-        }
-        
-        WidgetCenter.shared.reloadAllTimelines()
+        AppGroup.recordRoll(total: result, natural: result, sides: diceType.sides)
+        AppGroup.addPending(PendingRoll(natural: result, sides: diceType.sides, date: Date()))
         
         return .result(dialog: "You rolled a \(diceType.displayName) and got \(result)")
     }
@@ -101,13 +131,8 @@ struct QuickRollD20Intent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let result = Int.random(in: 1...20)
         
-        if let sharedDefaults = UserDefaults(suiteName: IntentConstants.appGroup) {
-            sharedDefaults.set(result, forKey: IntentConstants.UserDefaultsKeys.lastDiceResult)
-            sharedDefaults.set("D20", forKey: IntentConstants.UserDefaultsKeys.lastDiceType)
-            sharedDefaults.set(Date(), forKey: IntentConstants.UserDefaultsKeys.lastRollDate)
-        }
-        
-        WidgetCenter.shared.reloadAllTimelines()
+        AppGroup.recordRoll(total: result, natural: result, sides: 20)
+        AppGroup.addPending(PendingRoll(natural: result, sides: 20, date: Date()))
         
         return .result(dialog: "You rolled a D20 and got \(result)")
     }

@@ -9,9 +9,9 @@ struct CampaignRowView: View {
         HStack(spacing: 12) {
             Image(systemName: campaign.isActive ? "star.fill" : "book.closed.fill")
                 .font(.title3)
-                .foregroundColor(campaign.isActive ? .yellow : .accentColor)
+                .foregroundStyle(campaign.isActive ? .yellow : .accentColor)
                 .frame(width: 40, height: 40)
-                .background(campaign.isActive ? Color.yellow.opacity(0.2) : Color.accentColor.opacity(0.2))
+                .background(campaign.isActive ? AnyShapeStyle(Color.yellow.opacity(0.2)) : AnyShapeStyle(.tint.opacity(0.2)))
                 .cornerRadius(8)
             
             VStack(alignment: .leading, spacing: 4) {
@@ -23,7 +23,7 @@ struct CampaignRowView: View {
                         Text("Active")
                             .font(.caption)
                             .fontWeight(.semibold)
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                             .padding(.horizontal, 8)
                             .padding(.vertical, 2)
                             .background(Color.green)
@@ -34,7 +34,7 @@ struct CampaignRowView: View {
                 if !campaign.campaignDescription.isEmpty {
                     Text(campaign.campaignDescription)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                         .lineLimit(2)
                 }
                 
@@ -45,7 +45,7 @@ struct CampaignRowView: View {
                         Text("\(campaign.npcs.count) NPCs")
                             .font(.caption)
                     }
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
                     
                     HStack(spacing: 4) {
                         Image(systemName: "bag.fill")
@@ -53,7 +53,7 @@ struct CampaignRowView: View {
                         Text("\(campaign.inventory.count) Items")
                             .font(.caption)
                     }
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
                 }
             }
             

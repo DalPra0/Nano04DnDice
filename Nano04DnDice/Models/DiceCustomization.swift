@@ -73,6 +73,16 @@ struct DiceCustomization: Codable, Identifiable {
 }
 
 
+extension DiceCustomization {
+    /// System controls and titles must contrast with the theme's background
+    /// Text and icons drawn on top of the accent color.
+    var onAccent: Color { accentColor.color.isLight ? .black : .white }
+
+    var colorScheme: ColorScheme {
+        backgroundColor.color.isLight ? .light : .dark
+    }
+}
+
 struct CodableColor: Codable {
     var red: Double
     var green: Double

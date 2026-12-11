@@ -5,18 +5,19 @@ struct MultipleDiceRoll: Identifiable, Equatable {
     let diceType: DiceType
     let quantity: Int
     let results: [Int]
+    var bonus: Int = 0
     
     var total: Int {
-        results.reduce(0, +)
+        results.reduce(0, +) + bonus
     }
     
     var average: Double {
         guard !results.isEmpty else { return 0.0 }
-        return Double(total) / Double(results.count)
+        return Double(results.reduce(0, +)) / Double(results.count)
     }
     
     var displayName: String {
-        "\(quantity)D\(diceType.sides)"
+        "\(quantity)D\(diceType.sides)" + (bonus == 0 ? "" : bonus.formatted(.number.sign(strategy: .always())))
     }
 }
 

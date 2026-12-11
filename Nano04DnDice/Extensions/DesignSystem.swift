@@ -149,7 +149,7 @@ extension View {
     
     /// Apply WCAG AA compliant text color
     func textStyle(_ level: TextLevel) -> some View {
-        self.foregroundColor(level.color)
+        self.foregroundStyle(level.color)
     }
     
     /// Apply minimum touch target size (44x44pt)

@@ -5,13 +5,16 @@ import XCTest
 final class DiceRollerViewModelTests: XCTestCase {
     
     var viewModel: DiceRollerViewModel!
+    var history: DiceRollHistoryManager!
     
     override func setUpWithError() throws {
-        viewModel = DiceRollerViewModel()
+        history = DiceRollHistoryManager(defaults: makeDefaults())
+        viewModel = DiceRollerViewModel(history: history, shared: makeDefaults())
     }
     
     override func tearDownWithError() throws {
         viewModel = nil
+        history = nil
     }
     
     // MARK: - Dice Selection Tests
@@ -119,6 +122,55 @@ final class DiceRollerViewModelTests: XCTestCase {
         XCTAssertTrue(firstRolling)
     }
     
+    // MARK: - Roll Completion Tests
+    
+    func testRollFinishesWhenSceneNeverReports() async throws {
+        viewModel.rollTimeout = .milliseconds(50)
+        
+        viewModel.rollDice()
+        try await Task.sleep(for: .milliseconds(300))
+        
+        XCTAssertFalse(viewModel.rolling)
+        XCTAssertEqual(viewModel.result, viewModel.currentRoll)
+    }
+    
+    func testFinishRollRecordsTheRollOnlyOnce() {
+        viewModel.rollDice()
+        viewModel.finishRoll()
+        let recorded = history.history.first?.id
+        
+        viewModel.finishRoll() // late message from the 3D scene
+        
+        XCTAssertEqual(viewModel.result, viewModel.currentRoll)
+        XCTAssertFalse(viewModel.rolling)
+        XCTAssertEqual(history.history.first?.id, recorded)
+    }
+    
+    // MARK: - Attack Tests
+    
+    func testAttackBonusDoesNotStick() {
+        viewModel.proficiencyBonus = 2
+        viewModel.rollAttack(bonus: 7)
+        viewModel.finishRoll()
+        XCTAssertTrue((8...27).contains(viewModel.result ?? 0))
+        viewModel.continueAfterResult()
+        XCTAssertEqual(viewModel.proficiencyBonus, 2)
+    }
+    
+    func testPlainRollAfterAnAttackUsesTheOwnBonus() {
+        viewModel.proficiencyBonus = 2
+        viewModel.rollAttack(bonus: 7)
+        viewModel.finishRoll()
+        viewModel.rollDice() // landscape rolls again without CONTINUE
+        XCTAssertEqual(viewModel.proficiencyBonus, 2)
+    }
+    
+    func testAttackDuringARollIsIgnored() {
+        viewModel.rollDice()
+        viewModel.rollAttack(bonus: 7)
+        XCTAssertEqual(viewModel.proficiencyBonus, 0)
+    }
+    
     // MARK: - Result Tests
     
     func testHandleRollCompleteWithProficiencyBonus() {
@@ -204,5 +256,15 @@ final class DiceRollerViewModelTests: XCTestCase {
         XCTAssertNil(viewModel.result)
         XCTAssertNil(viewModel.secondResult)
         XCTAssertNil(viewModel.multipleDiceResult)
+    }
+    
+    func testShakeIsIgnoredWhileAScreenIsOpen() {
+        XCTAssertTrue(viewModel.canRollFromShake)
+        viewModel.navigation.showCustomDice = true
+        XCTAssertFalse(viewModel.canRollFromShake)
+        viewModel.navigation.showCustomDice = false
+        XCTAssertTrue(viewModel.canRollFromShake)
+        viewModel.result = 4
+        XCTAssertFalse(viewModel.canRollFromShake)
     }
 }

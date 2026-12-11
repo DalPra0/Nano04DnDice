@@ -31,23 +31,23 @@ struct NPCRowView: View {
                     if !npc.characterClass.isEmpty {
                         Text(npc.characterClass)
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                     
                     if !npc.race.isEmpty {
                         Text("•")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                         Text(npc.race)
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                     
                     if npc.level > 0 {
                         Text("•")
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                         Text("Lvl \(npc.level)")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                 }
             }
@@ -58,7 +58,7 @@ struct NPCRowView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "heart.fill")
                         .font(.caption2)
-                        .foregroundColor(.red)
+                        .foregroundStyle(.red)
                     Text("\(npc.hitPoints)/\(npc.maxHitPoints)")
                         .font(.caption)
                         .fontWeight(.medium)
@@ -67,7 +67,7 @@ struct NPCRowView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "shield.fill")
                         .font(.caption2)
-                        .foregroundColor(.blue)
+                        .foregroundStyle(.blue)
                     Text("AC \(npc.armorClass)")
                         .font(.caption)
                         .fontWeight(.medium)

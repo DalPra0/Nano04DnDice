@@ -11,7 +11,7 @@ struct QuickStatCard: View {
         VStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.title3)
-                .foregroundColor(color)
+                .foregroundStyle(color)
             
             Text(value)
                 .font(.title3)
@@ -19,7 +19,7 @@ struct QuickStatCard: View {
             
             Text(title)
                 .font(.caption2)
-                .foregroundColor(.secondary)
+                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding()
@@ -51,7 +51,7 @@ struct AbilityScoreCard: View {
         VStack(spacing: 12) {
             HStack {
                 Image(systemName: ability.icon)
-                    .foregroundColor(.accentColor)
+                    .foregroundStyle(.tint)
                 Text(ability.rawValue)
                     .font(.headline)
                 Spacer()
@@ -61,7 +61,7 @@ struct AbilityScoreCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Score")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("\(score)")
                         .font(.title2)
                         .fontWeight(.bold)
@@ -72,11 +72,11 @@ struct AbilityScoreCard: View {
                 VStack(alignment: .trailing, spacing: 4) {
                     Text("Modifier")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text(formatModifier(modifier))
                         .font(.title2)
                         .fontWeight(.bold)
-                        .foregroundColor(.accentColor)
+                        .foregroundStyle(.tint)
                 }
             }
         }
@@ -105,7 +105,7 @@ struct SavingThrowRow: View {
     var body: some View {
         HStack {
             Image(systemName: isProficient ? "checkmark.circle.fill" : "circle")
-                .foregroundColor(isProficient ? .green : .gray)
+                .foregroundStyle(isProficient ? .green : .gray)
             
             Text(ability.fullName)
                 .font(.body)
@@ -114,7 +114,7 @@ struct SavingThrowRow: View {
             
             Text(formatModifier(modifier))
                 .font(.headline)
-                .foregroundColor(.accentColor)
+                .foregroundStyle(.tint)
         }
         .padding(.horizontal)
         .padding(.vertical, 8)

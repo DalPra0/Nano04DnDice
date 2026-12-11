@@ -16,49 +16,49 @@ A 3D dice roller for D&D and tabletop RPGs, published on the App Store. No ads, 
 
 ## What it does
 - 3D dice that tumble on screen; shake the phone to roll.
-- d4 to d20, plus custom dice with up to 100 sides.
-- D&D 5e mechanics: advantage/disadvantage, proficiency bonus, up to 20 dice at once.
-- Campaign manager (campaigns, NPCs, inventory, initiative tracker), character sheets (attacks, spells, traits) and PDF export.
-- AR dice view, Apple Watch app, widget and App Shortcuts.
+- D4 to D20, custom dice up to D100, and several dice at once.
+- Advantage, disadvantage and proficiency bonus.
+- Character sheets (skills, attacks, spells, spell slots, traits) with PDF export.
+- Campaign manager: campaigns, NPCs, inventory and initiative tracker.
+- Roll history and statistics, themes with custom colors and materials.
+- AR D20, home screen widget and Siri shortcuts.
+- Works offline; the interface is in English.
 
 ## How it is built
-The app is native SwiftUI with MVVM; the 3D die is a small web page rendered inside the app.
+Native SwiftUI. The 3D die is a small web page rendered inside the app.
 
 ```text
 Nano04DnDice/
-  Models/        Campaign, Character, DiceType, DiceRollHistory, RollMode...
-  ViewModels/    DiceRollerViewModel, NavigationState
-  Managers/      ShakeDetector, AudioManager, PDFManager, ThemeManager,
-                 SubscriptionManager, ARDiceCoordinator
-  Views/         Campaign, Character, Components (incl. ThreeJSWebView)
-  Resources/     ThreeJSScene.html
-DnDiceWatchApp Watch App/   quick roll, history, complication
-DnDiceWidget/               widget, control and live activity
-Shared/                     RollDiceIntent (App Intent) and constants
+  Models/        character, campaign, dice, themes, history, SwiftData store
+  ViewModels/    DiceRollerViewModel
+  Managers/      theme, audio, shake, PDF, AR coordinator and D20 face table
+  Views/         roller, Campaign, Character, Components (incl. ThreeJSWebView)
+  Resources/     ThreeJSScene.html, three.min.js, D20.usdz, audio, fonts
+DnDiceWidget/               home screen widget
+RollDiceIntent.swift        App Intents and App Group storage, shared with the widget
 Nano04DnDiceTests/          XCTest
+DnDiceWatchApp Watch App/   not shipped: it doesn't sync with the phone yet
 ```
 
-- **Persistence:** SwiftData for campaigns, characters and roll history.
-- **System integrations:** WidgetKit (widget, control, live activity), App Intents for Shortcuts, WatchKit, PDFKit for sheet export, and RealityKit/ARKit for the AR dice view.
-- **Packages (Swift Package Manager):** [Inject](https://github.com/krzysztofzablocki/Inject) for hot reload while developing, and [RevenueCat](https://github.com/RevenueCat/purchases-ios-spm), which is linked but not in use: `SubscriptionManager` currently reports every user as Pro, which is why the app has no paywall.
-- **Tests:** XCTest (`DiceRollerViewModelTests`, `DiceRollHistoryTests`, `DiceTypeTests`).
+- **Persistence:** see [PERSISTENCE_STRATEGY.md](PERSISTENCE_STRATEGY.md).
+- **Packages:** only [Inject](https://github.com/krzysztofzablocki/Inject), for hot reload while developing.
 
 ### The 3D die: Swift and Three.js talking
-`ThreeJSWebView` hosts a `WKWebView` that loads `ThreeJSScene.html`, a single-file [Three.js](https://threejs.org) scene (r150) with one geometry per die shape.
+`ThreeJSWebView` hosts a `WKWebView` that loads `ThreeJSScene.html` and the bundled [Three.js](https://threejs.org) r150.
 
 1. Swift picks the result (`Int.random(in:)` in `DiceRollerViewModel`), so the number never depends on the animation.
 2. It calls `startDiceRoll(n)` in the page with `evaluateJavaScript`.
-3. The page spins the die for about 1.5 s with an eased rotation, lands on the number and reports back through a `WKScriptMessageHandler` (`diceRollComplete`).
+3. The page spins the die and reports back through a `WKScriptMessageHandler` (`diceRollComplete`).
 4. Dice colors and materials are pushed the other way as JSON (`updateDiceTheme`).
 
 I gave a talk about this pattern at the First NodeBR Curitiba (2025); the demo is in [DemoNodeBR](https://github.com/DalPra0/DemoNodeBR).
 
 ## Run it
-Open `Nano04DnDice.xcodeproj` in Xcode, pick the `Nano04DnDice` scheme and run on a simulator. The 3D scene loads Three.js from a CDN, so the simulator needs internet access.
+Open `Nano04DnDice.xcodeproj` in Xcode, pick the `Nano04DnDice` scheme and run on a simulator (iOS 17.6 or later). Run the tests with ⌘U.
 
 ## Limits worth knowing
-- The tumble is an eased rotation, not a physics simulation: the outcome comes from Swift, and the animation only presents it.
-- Because Three.js comes from a CDN, the 3D die needs an internet connection.
+- The tumble is an eased rotation, not a physics simulation: the outcome comes from Swift, and the number is drawn over the die.
+- The AR view is D20 only and needs a real device.
 
 ## Author
 Lucas Dal Pra Brascher · [dalpra0.dev](https://dalpra0.dev) · [LinkedIn](https://www.linkedin.com/in/lucas-dal-pra-2115692b6/)

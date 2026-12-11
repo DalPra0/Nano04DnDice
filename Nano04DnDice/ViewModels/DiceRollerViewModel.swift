@@ -2,16 +2,6 @@
 import SwiftUI
 import Combine
 
-private enum ViewModelConstants {
-    static let appGroup = "group.com.DalPra.DiceAndDragons"
-    
-    enum UserDefaultsKeys {
-        static let lastDiceResult = "lastDiceResult"
-        static let lastDiceType = "lastDiceType"
-        static let lastRollDate = "lastRollDate"
-    }
-}
-
 @MainActor
 class DiceRollerViewModel: ObservableObject {
     // MARK: - Dice State
@@ -44,8 +34,24 @@ class DiceRollerViewModel: ObservableObject {
     
     // MARK: - Dependencies
     private let audioManager = AudioManager.shared
-    private let historyManager = DiceRollHistoryManager.shared
-    private let subscriptionManager = SubscriptionManager.shared
+    private let historyManager: DiceRollHistoryManager
+    private var bonusBeforeAttack: Int?
+    
+    /// The 3D scene reports the end of a roll; past this we finish without it (animation is 1.5s)
+    var rollTimeout: Duration = .seconds(3)
+    private var rollFallback: Task<Void, Never>?
+    
+    private let sharedDefaults: UserDefaults?
+    
+    init(history: DiceRollHistoryManager? = nil, shared: UserDefaults? = AppGroup.defaults) {
+        historyManager = history ?? .shared
+        sharedDefaults = shared
+    }
+    
+    /// A shake only rolls on the bare roller screen: not mid-roll, over a result or with another screen open.
+    var canRollFromShake: Bool {
+        !rolling && result == nil && navigation == NavigationState()
+    }
     
     var hasResult: Bool {
         result != nil
@@ -53,12 +59,12 @@ class DiceRollerViewModel: ObservableObject {
     
     var isCritical: Bool {
         guard let result = result else { return false }
-        return result == selectedDiceType.sides
+        return result - proficiencyBonus == selectedDiceType.sides
     }
     
     var isFumble: Bool {
         guard let result = result else { return false }
-        return result == 1
+        return result - proficiencyBonus == 1
     }
     
     var isSuccess: Bool {
@@ -68,13 +74,16 @@ class DiceRollerViewModel: ObservableObject {
     
     
     func startAmbientAnimation() {
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
         withAnimation(Animation.easeInOut(duration: 2).repeatForever(autoreverses: true)) {
             glowIntensity = 0.6
         }
     }
     
     func selectDiceType(_ type: DiceType) {
+        restoreBonus()
         selectedDiceType = type
+        currentRoll = min(currentRoll, type.sides)
         result = nil
         secondResult = nil
     }
@@ -87,9 +96,16 @@ class DiceRollerViewModel: ObservableObject {
     
     func confirmCustomDice() {
         if let sides = Int(customDiceSides), sides >= 2, sides <= 100 {
+            restoreBonus()
             selectedDiceType = .custom(sides: sides)
+            currentRoll = min(currentRoll, sides)
             navigation.showCustomDice = false
         }
+    }
+    
+    static func resolve(_ first: Int, _ second: Int, mode: RollMode) -> (kept: Int, discarded: Int) {
+        let keepsHigher = mode != .cursed
+        return (first >= second) == keepsHigher ? (first, second) : (second, first)
     }
     
     /// Trigger a dice roll with animation and audio
@@ -100,7 +116,43 @@ class DiceRollerViewModel: ObservableObject {
             print("[Dice] Already rolling, ignoring tap")
             return
         }
+        restoreBonus()
+        startRoll()
+    }
+    
+    /// Rolls a d20 with an attack's bonus; the player's own bonus comes back afterwards.
+    func rollAttack(bonus: Int) {
+        guard !rolling else { return }
+        selectDiceType(.d20)
+        bonusBeforeAttack = proficiencyBonus
+        proficiencyBonus = bonus
+        startRoll()
+    }
+    
+    /// Rolls an attack's damage and shows it in the multiple dice sheet, which works in both orientations.
+    func rollDamage(_ notation: DiceNotation, bonus: Int) {
+        guard !rolling else { return }
+        restoreBonus()
+        result = nil
+        secondResult = nil
         
+        let type = DiceType(sides: notation.sides)
+        let results = (0..<notation.quantity).map { _ in Int.random(in: 1...notation.sides) }
+        multipleDiceResult = MultipleDiceRoll(diceType: type, quantity: notation.quantity, results: results, bonus: bonus)
+        navigation.showMultipleDice = true
+        results.forEach { historyManager.addRoll(DiceRollEntry(diceType: type, result: $0)) }
+        
+        audioManager.playDiceRoll()
+        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+    }
+    
+    private func restoreBonus() {
+        guard let own = bonusBeforeAttack else { return }
+        proficiencyBonus = own
+        bonusBeforeAttack = nil
+    }
+    
+    private func startRoll() {
         // Lock state immediately to prevent race conditions
         rolling = true
         result = nil
@@ -110,34 +162,43 @@ class DiceRollerViewModel: ObservableObject {
         haptic.impactOccurred()
         
         // Generate roll values
-        let firstRoll = Int.random(in: 1...selectedDiceType.sides)
-        var finalRoll = firstRoll
-        var secondRollValue: Int? = nil
+        let sides = selectedDiceType.sides
+        var finalRoll = Int.random(in: 1...sides)
+        var discarded: Int? = nil
         
         // Handle advantage/disadvantage
         if rollMode != .normal {
-            let secondRoll = Int.random(in: 1...selectedDiceType.sides)
-            secondRollValue = secondRoll
-            
-            if rollMode == .blessed {
-                finalRoll = max(firstRoll, secondRoll)
-            } else { // cursed
-                finalRoll = min(firstRoll, secondRoll)
-            }
+            let pair = Self.resolve(finalRoll, Int.random(in: 1...sides), mode: rollMode)
+            finalRoll = pair.kept
+            discarded = pair.discarded
         }
         
         // Store values for WebView animation
         currentRoll = finalRoll
-        secondResult = secondRollValue
+        secondResult = discarded
         
         // Play sound
         audioManager.playDiceRoll()
         
-        // Animate glow - Pro users get epic glow on high rolls
-        let maxGlowValue = (subscriptionManager.isPro && finalRoll == selectedDiceType.sides) ? 1.5 : 1.0
+        // Stronger glow on the highest face
+        let maxGlowValue = finalRoll == selectedDiceType.sides ? 1.5 : 1.0
         withAnimation(.easeInOut(duration: 0.3)) {
             glowIntensity = maxGlowValue
         }
+        
+        rollFallback?.cancel()
+        rollFallback = Task { [weak self, rollTimeout] in
+            try? await Task.sleep(for: rollTimeout)
+            guard !Task.isCancelled else { return }
+            self?.finishRoll()
+        }
+    }
+    
+    /// Ends the roll in progress, once. Safe to call from the scene and from the fallback.
+    func finishRoll() {
+        guard rolling else { return }
+        rollFallback?.cancel()
+        handleRollComplete(currentRoll)
     }
     
     func handleRollComplete(_ finalResult: Int) {
@@ -163,11 +224,7 @@ class DiceRollerViewModel: ObservableObject {
         )
         historyManager.addRoll(entry)
         
-        if let sharedDefaults = UserDefaults(suiteName: ViewModelConstants.appGroup) {
-            sharedDefaults.set(finalResult + proficiencyBonus, forKey: ViewModelConstants.UserDefaultsKeys.lastDiceResult)
-            sharedDefaults.set(selectedDiceType.name, forKey: ViewModelConstants.UserDefaultsKeys.lastDiceType)
-            sharedDefaults.set(Date(), forKey: ViewModelConstants.UserDefaultsKeys.lastRollDate)
-        }
+        AppGroup.recordRoll(total: totalResult, natural: finalResult, sides: selectedDiceType.sides, defaults: sharedDefaults)
         
         withAnimation(.easeInOut(duration: 0.5)) {
             glowIntensity = 0.3
@@ -188,10 +245,10 @@ class DiceRollerViewModel: ObservableObject {
     }
     
     func continueAfterResult() {
+        restoreBonus()
         result = nil
         secondResult = nil
         multipleDiceResult = nil
-        currentRoll = Int.random(in: 1...selectedDiceType.sides)
     }
     
     func rollMultipleDice() {
@@ -219,6 +276,7 @@ class DiceRollerViewModel: ObservableObject {
         
         multipleDiceResult = roll
         rolling = false
+        results.forEach { historyManager.addRoll(DiceRollEntry(diceType: multipleDiceType, result: $0)) }
         
         audioManager.playDiceRoll()
         

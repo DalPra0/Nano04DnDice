@@ -12,6 +12,8 @@ struct DiceDisplayView: View {
     let theme: DiceCustomization // Adicionado
     let onRollComplete: (Int) -> Void
     
+    @State private var isSceneLoaded = false
+    
     var body: some View {
         ZStack {
             RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusXLarge)
@@ -49,11 +51,16 @@ struct DiceDisplayView: View {
                 isRolling: isRolling,
                 diceSides: diceSides,
                 theme: theme, // Passando o tema
-                onRollComplete: onRollComplete
+                onRollComplete: onRollComplete,
+                onSceneLoaded: { isSceneLoaded = true }
             )
             .frame(width: diceSize - 8, height: diceSize - 8)
             .clipShape(RoundedRectangle(cornerRadius: DesignSystem.Spacing.radiusLarge))
             .shadow(color: accentColor.opacity(glowIntensity), radius: 18)
+            
+            if !isSceneLoaded {
+                ProgressView().tint(accentColor)
+            }
         }
         .enableInjection()
     }

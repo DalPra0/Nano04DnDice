@@ -13,9 +13,11 @@ class ThemeManager: ObservableObject {
     
     private let userDefaultsKey = "savedThemes"
     private let currentThemeKey = "currentTheme"
+    private let defaults: UserDefaults
     
-    init() {
-        if let data = UserDefaults.standard.data(forKey: currentThemeKey),
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if let data = defaults.data(forKey: currentThemeKey),
            let theme = try? JSONDecoder().decode(DiceCustomization.self, from: data) {
             self.currentTheme = theme
         } else {
@@ -23,6 +25,20 @@ class ThemeManager: ObservableObject {
         }
         
         loadSavedThemes()
+        renameClassicTheme()
+    }
+    
+    /// 1.0 named the default preset after the trademark; rename the saved copies.
+    private func renameClassicTheme() {
+        let old = "Classic D&D"
+        if currentTheme.name == old {
+            currentTheme.name = PresetThemes.classic.name
+            saveCurrentTheme()
+        }
+        if let index = savedThemes.firstIndex(where: { $0.name == old }) {
+            savedThemes[index].name = PresetThemes.classic.name
+            saveToDisk()
+        }
     }
     
     
@@ -48,25 +64,25 @@ class ThemeManager: ObservableObject {
     func duplicateTheme(_ theme: DiceCustomization) -> DiceCustomization {
         var newTheme = theme
         newTheme.id = UUID()
-        newTheme.name = "\(theme.name) (Cópia)"
+        newTheme.name = "\(theme.name) (Copy)"
         return newTheme
     }
     
     
     private func saveCurrentTheme() {
         if let encoded = try? JSONEncoder().encode(currentTheme) {
-            UserDefaults.standard.set(encoded, forKey: currentThemeKey)
+            defaults.set(encoded, forKey: currentThemeKey)
         }
     }
     
     private func saveToDisk() {
         if let encoded = try? JSONEncoder().encode(savedThemes) {
-            UserDefaults.standard.set(encoded, forKey: userDefaultsKey)
+            defaults.set(encoded, forKey: userDefaultsKey)
         }
     }
     
     private func loadSavedThemes() {
-        if let data = UserDefaults.standard.data(forKey: userDefaultsKey),
+        if let data = defaults.data(forKey: userDefaultsKey),
            let themes = try? JSONDecoder().decode([DiceCustomization].self, from: data) {
             self.savedThemes = themes
         } else {

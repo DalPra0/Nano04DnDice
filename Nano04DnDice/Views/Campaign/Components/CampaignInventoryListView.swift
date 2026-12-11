@@ -6,6 +6,7 @@ struct CampaignInventoryListView: View {
     let campaign: Campaign
     @State private var selectedCategory: ItemCategory?
     @State private var showingEditItem: InventoryItem?
+    @State private var itemToDelete: InventoryItem?
     
     var filteredItems: [InventoryItem] {
         if let category = selectedCategory {
@@ -40,17 +41,13 @@ struct CampaignInventoryListView: View {
             if !filteredItems.isEmpty {
                 List {
                     ForEach(filteredItems) { item in
-                        InventoryItemRowView(item: item)
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                showingEditItem = item
-                            }
+                        Button { showingEditItem = item } label: {
+                            InventoryItemRowView(item: item).contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
                     }
                     .onDelete { indexSet in
-                        indexSet.forEach { index in
-                            let item = filteredItems[index]
-                            modelContext.delete(item)
-                        }
+                        itemToDelete = indexSet.first.map { filteredItems[$0] }
                     }
                 }
                 .listStyle(.plain)
@@ -58,17 +55,18 @@ struct CampaignInventoryListView: View {
                 VStack(spacing: 16) {
                     Image(systemName: "bag")
                         .font(.system(size: 50))
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("No Items Yet")
                         .font(.title3)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                     Text("Add items using the + button")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .confirmDeletion(of: $itemToDelete, title: "Delete item?") { modelContext.delete($0) }
         .sheet(item: $showingEditItem) { item in
             EditInventoryItemView(item: item)
         }
@@ -88,8 +86,8 @@ struct CategoryFilterButton: View {
                 .fontWeight(isSelected ? .semibold : .regular)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(isSelected ? Color.accentColor : Color(.systemGray5))
-                .foregroundColor(isSelected ? .white : .primary)
+                .background(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(Color(.systemGray5)))
+                .foregroundStyle(isSelected ? .white : .primary)
                 .cornerRadius(8)
         }
     }

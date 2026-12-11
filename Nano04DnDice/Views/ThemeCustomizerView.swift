@@ -2,7 +2,6 @@
 import SwiftUI
 
 struct ThemeCustomizerView: View {
-    @EnvironmentObject private var subManager: SubscriptionManager
     @Environment(\.dismiss) private var dismiss
     @StateObject private var themeManager = ThemeManager.shared
     
@@ -29,7 +28,7 @@ struct ThemeCustomizerView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -51,7 +50,7 @@ struct ThemeCustomizerView: View {
                             sectionLabel("THEME NAME")
                             TextField("Enter theme name...", text: $themeName)
                                 .font(.custom("PlayfairDisplay-Bold", size: 18))
-                                .foregroundColor(.white)
+                                .foregroundStyle(.white)
                                 .padding(20)
                                 .background(Color.white.opacity(0.05))
                                 .cornerRadius(16)
@@ -138,7 +137,7 @@ struct ThemeCustomizerView: View {
                                 Toggle(isOn: $customTheme.shadowEnabled) {
                                     Text("Dimensional Shadows")
                                         .font(.custom("PlayfairDisplay-Bold", size: 16))
-                                        .foregroundColor(.white)
+                                        .foregroundStyle(.white)
                                 }
                                 .tint(accentColor)
                             }
@@ -183,15 +182,16 @@ struct ThemeCustomizerView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                 }
+                .accessibilityLabel("Back")
                 
                 Spacer()
                 
                 Text("THE FORGE")
                     .font(.custom("PlayfairDisplay-Black", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .tracking(4)
                 
                 Spacer()
@@ -215,16 +215,16 @@ struct ThemeCustomizerView: View {
         VStack(spacing: 12) {
             Image(systemName: "hammer.circle.fill")
                 .font(.system(size: 50))
-                .foregroundColor(accentColor)
+                .foregroundStyle(accentColor)
                 .shadow(color: accentColor.opacity(0.5), radius: 10)
             
             VStack(spacing: 4) {
                 Text("Forge your Destiny")
                     .font(.custom("PlayfairDisplay-Bold", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Text("Customize every detail of your arcane tool")
                     .font(.custom("PlayfairDisplay-Regular", size: 14))
-                    .foregroundColor(DesignSystem.Colors.textTertiary)
+                    .foregroundStyle(DesignSystem.Colors.textTertiary)
             }
         }
         .padding(.top, 24)
@@ -233,7 +233,7 @@ struct ThemeCustomizerView: View {
     private func sectionLabel(_ text: String) -> some View {
         Text(text)
             .font(.custom("PlayfairDisplay-Bold", size: 12))
-            .foregroundColor(accentColor.opacity(0.8))
+            .foregroundStyle(accentColor.opacity(0.8))
             .tracking(3)
             .padding(.leading, 4)
     }
@@ -285,7 +285,7 @@ struct ColorOrb: View {
                 
                 Text(label.uppercased())
                     .font(.custom("PlayfairDisplay-Bold", size: 10))
-                    .foregroundColor(.white.opacity(0.6))
+                    .foregroundStyle(.white.opacity(0.6))
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 20)
@@ -306,11 +306,11 @@ struct TextureSelectionButton: View {
             VStack(spacing: 8) {
                 textureIcon
                     .font(.system(size: 24))
-                    .foregroundColor(isSelected ? accentColor : .white.opacity(0.6))
+                    .foregroundStyle(isSelected ? accentColor : .white.opacity(0.6))
                 
                 Text(texture.rawValue.capitalized)
                     .font(.custom("PlayfairDisplay-Bold", size: 10))
-                    .foregroundColor(isSelected ? .white : .white.opacity(0.4))
+                    .foregroundStyle(isSelected ? .white : .white.opacity(0.4))
             }
             .frame(width: 80, height: 80)
             .background(isSelected ? accentColor.opacity(0.15) : Color.white.opacity(0.05))
@@ -342,11 +342,11 @@ struct FontSelectionButton: View {
             VStack(spacing: 8) {
                 Text("20")
                     .font(font == "SF Pro" ? .system(size: 24, weight: .bold) : .custom(font, size: 24))
-                    .foregroundColor(isSelected ? accentColor : .white)
+                    .foregroundStyle(isSelected ? accentColor : .white)
                 
                 Text(font.prefix(6))
                     .font(.system(size: 8))
-                    .foregroundColor(.white.opacity(0.4))
+                    .foregroundStyle(.white.opacity(0.4))
             }
             .frame(width: 70, height: 70)
             .background(isSelected ? accentColor.opacity(0.15) : Color.white.opacity(0.05))
@@ -366,11 +366,11 @@ struct EffectSlider: View {
             HStack {
                 Text(label)
                     .font(.custom("PlayfairDisplay-Bold", size: 16))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Spacer()
                 Text(String(format: "%.0f%%", value * 100))
                     .font(.custom("PlayfairDisplay-Black", size: 14))
-                    .foregroundColor(accentColor)
+                    .foregroundStyle(accentColor)
             }
             Slider(value: $value, in: 0...1).tint(accentColor)
         }
@@ -387,7 +387,7 @@ struct ForgeButton: View {
         Button(action: action) {
             Text(title)
                 .font(.custom("PlayfairDisplay-Black", size: 14))
-                .foregroundColor(isSecondary ? color : .black)
+                .foregroundStyle(isSecondary ? color : .black)
                 .padding(.vertical, 16)
                 .frame(maxWidth: .infinity)
                 .background(isSecondary ? color.opacity(0.1) : color)
@@ -405,16 +405,16 @@ struct ColorPickerSheet: View {
     
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             VStack(spacing: 32) {
                 Text(title.uppercased())
                     .font(.custom("PlayfairDisplay-Black", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .padding(.top, 40)
                 
                 ColorPicker("Pick your aura color", selection: $selectedColor, supportsOpacity: true)
                     .font(.custom("PlayfairDisplay-Bold", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .padding(32)
                     .background(Color.white.opacity(0.05))
                     .cornerRadius(24)
@@ -424,7 +424,7 @@ struct ColorPickerSheet: View {
                 Button(action: { dismiss() }) {
                     Text("CONFIRM COLOR")
                         .font(.custom("PlayfairDisplay-Black", size: 16))
-                        .foregroundColor(.black)
+                        .foregroundStyle(.black)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 20)
                         .background(accentColor)

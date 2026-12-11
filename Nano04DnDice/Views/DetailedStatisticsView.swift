@@ -23,10 +23,10 @@ struct DetailedStatisticsView: View {
             let today = Calendar.current.startOfDay(for: Date())
             rolls = rolls.filter { $0.timestamp >= today }
         case .week:
-            let weekAgo = Calendar.current.date(byAdding: .day, value: -7, to: Date())!
+            let weekAgo = Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? .distantPast
             rolls = rolls.filter { $0.timestamp >= weekAgo }
         case .month:
-            let monthAgo = Calendar.current.date(byAdding: .month, value: -1, to: Date())!
+            let monthAgo = Calendar.current.date(byAdding: .month, value: -1, to: Date()) ?? .distantPast
             rolls = rolls.filter { $0.timestamp >= monthAgo }
         case .all:
             break
@@ -47,7 +47,7 @@ struct DetailedStatisticsView: View {
     var body: some View {
         ZStack {
             // Background
-            Color.black.ignoresSafeArea()
+            Color.black.ignoresSafeArea().preferredColorScheme(.dark)
             
             RadialGradient(
                 colors: [Color.black.opacity(0.8), Color.black],
@@ -107,15 +107,16 @@ struct DetailedStatisticsView: View {
                 Button(action: { dismiss() }) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(accentColor)
+                        .foregroundStyle(accentColor)
                         .frame(width: 44, height: 44)
                 }
+                .accessibilityLabel("Back")
                 
                 Spacer()
                 
                 Text("DETAILED INSIGHTS")
                     .font(.custom("PlayfairDisplay-Black", size: 18))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                     .tracking(2)
                 
                 Spacer()
@@ -139,8 +140,11 @@ struct DetailedStatisticsView: View {
         HStack {
             Text(text)
                 .font(.custom("PlayfairDisplay-Bold", size: 12))
-                .foregroundColor(accentColor.opacity(0.8))
+                .foregroundStyle(accentColor.opacity(0.8))
                 .tracking(3)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .layoutPriority(1) // the divider takes only what the title leaves
             Spacer()
             Rectangle()
                 .fill(accentColor.opacity(0.2))
@@ -155,7 +159,7 @@ struct DetailedStatisticsView: View {
                 Button(action: { selectedPeriod = period }) {
                     Text(period.rawValue.uppercased())
                         .font(.custom("PlayfairDisplay-Bold", size: 10))
-                        .foregroundColor(selectedPeriod == period ? .black : .white.opacity(0.7))
+                        .foregroundStyle(selectedPeriod == period ? .black : .white.opacity(0.7))
                         .padding(.horizontal, 12)
                         .padding(.vertical, 8)
                         .background(
@@ -213,46 +217,29 @@ struct DetailedStatisticsView: View {
         VStack(alignment: .leading, spacing: 20) {
             sectionHeader("ROLL DISTRIBUTION")
             
-            if #available(iOS 16.0, *) {
-                Chart(detailedStats.distribution) { item in
-                    BarMark(
-                        x: .value("Result", item.result),
-                        y: .value("Count", item.count)
+            Chart(detailedStats.distribution) { item in
+                BarMark(
+                    x: .value("Result", item.result),
+                    y: .value("Count", item.count)
+                )
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [accentColor, accentColor.opacity(0.4)],
+                        startPoint: .top,
+                        endPoint: .bottom
                     )
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [accentColor, accentColor.opacity(0.4)],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
+                )
+            }
+            .frame(height: 180)
+            .chartXAxis {
+                AxisMarks { _ in
+                    AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
                 }
-                .frame(height: 180)
-                .chartXAxis {
-                    AxisMarks { _ in
-                        AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
-                    }
+            }
+            .chartYAxis {
+                AxisMarks { _ in
+                    AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
                 }
-                .chartYAxis {
-                    AxisMarks { _ in
-                        AxisValueLabel().font(.custom("PlayfairDisplay-Regular", size: 10)).foregroundStyle(.white.opacity(0.5))
-                    }
-                }
-            } else {
-                HStack(alignment: .bottom, spacing: 4) {
-                    ForEach(detailedStats.distribution) { item in
-                        VStack {
-                            Rectangle()
-                                .fill(accentColor)
-                                .frame(width: 14, height: max(4, CGFloat(item.count) * 10))
-                                .cornerRadius(2)
-                            Text("\(item.result)")
-                                .font(.system(size: 8))
-                                .foregroundColor(.white.opacity(0.4))
-                        }
-                    }
-                }
-                .frame(height: 180)
             }
         }
         .padding(24)
@@ -268,11 +255,11 @@ struct DetailedStatisticsView: View {
                     HStack {
                         Text(perf.diceName)
                             .font(.custom("PlayfairDisplay-Black", size: 16))
-                            .foregroundColor(.white)
+                            .foregroundStyle(.white)
                         Spacer()
                         Text("AVG \(perf.average, specifier: "%.1f") • \(perf.count) ROLLS")
                             .font(.custom("PlayfairDisplay-Bold", size: 10))
-                            .foregroundColor(accentColor.opacity(0.8))
+                            .foregroundStyle(accentColor.opacity(0.8))
                     }
                     
                     GeometryReader { geometry in
@@ -340,15 +327,15 @@ struct DetailedStatisticsView: View {
         VStack(spacing: 24) {
             Image(systemName: "sparkles.square.filled.on.square")
                 .font(.system(size: 60))
-                .foregroundColor(accentColor.opacity(0.3))
+                .foregroundStyle(accentColor.opacity(0.3))
             
             VStack(spacing: 8) {
                 Text("No Omens Found")
                     .font(.custom("PlayfairDisplay-Bold", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 Text("Change your filters to reveal the truth.")
                     .font(.custom("PlayfairDisplay-Regular", size: 16))
-                    .foregroundColor(DesignSystem.Colors.textTertiary)
+                    .foregroundStyle(DesignSystem.Colors.textTertiary)
             }
         }
         .padding(.top, 100)
@@ -367,7 +354,7 @@ struct FilterChip: View {
         Button(action: action) {
             Text(text)
                 .font(.custom("PlayfairDisplay-Bold", size: 10))
-                .foregroundColor(isSelected ? .black : .white.opacity(0.7))
+                .foregroundStyle(isSelected ? .black : .white.opacity(0.7))
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .background(isSelected ? accentColor : Color.white.opacity(0.05))
@@ -387,12 +374,12 @@ struct StatPanel: View {
         VStack(spacing: 8) {
             Text(label)
                 .font(.custom("PlayfairDisplay-Bold", size: 10))
-                .foregroundColor(accentColor.opacity(0.7))
+                .foregroundStyle(accentColor.opacity(0.7))
                 .tracking(2)
             
             Text(value)
                 .font(.custom("PlayfairDisplay-Black", size: 32))
-                .foregroundColor(color)
+                .foregroundStyle(color)
                 .shadow(color: color.opacity(0.3), radius: 10)
         }
         .frame(maxWidth: .infinity)
@@ -412,11 +399,11 @@ struct StatPanelMini: View {
         VStack(spacing: 4) {
             Text(label)
                 .font(.custom("PlayfairDisplay-Bold", size: 9))
-                .foregroundColor(.white.opacity(0.5))
+                .foregroundStyle(.white.opacity(0.5))
             
             Text(value)
                 .font(.custom("PlayfairDisplay-Black", size: 18))
-                .foregroundColor(color)
+                .foregroundStyle(color)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
@@ -436,16 +423,16 @@ struct AnalysisCard: View {
         VStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 20))
-                .foregroundColor(accentColor.opacity(0.8))
+                .foregroundStyle(accentColor.opacity(0.8))
             
             VStack(spacing: 4) {
                 Text(value)
                     .font(.custom("PlayfairDisplay-Black", size: 24))
-                    .foregroundColor(.white)
+                    .foregroundStyle(.white)
                 
                 Text(label)
                     .font(.custom("PlayfairDisplay-Bold", size: 9))
-                    .foregroundColor(.white.opacity(0.5))
+                    .foregroundStyle(.white.opacity(0.5))
                     .tracking(1)
             }
         }

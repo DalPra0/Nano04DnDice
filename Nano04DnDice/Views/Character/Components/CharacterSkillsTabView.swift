@@ -9,14 +9,14 @@ struct CharacterSkillsTabView: View {
             ForEach(Skill.allCases, id: \.self) { skill in
                 HStack {
                     Image(systemName: isProficient(skill) ? "checkmark.circle.fill" : "circle")
-                        .foregroundColor(isProficient(skill) ? .blue : .secondary)
+                        .foregroundStyle(isProficient(skill) ? .blue : .secondary)
                     
                     VStack(alignment: .leading) {
                         Text(skill.rawValue)
                             .font(.body)
                         Text(skill.abilityScore.fullName)
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundStyle(.secondary)
                     }
                     
                     Spacer()
@@ -46,7 +46,7 @@ struct CharacterSkillsTabView: View {
         case .charisma: baseScore = character.charisma
         }
         
-        let baseMod = (baseScore - 10) / 2
+        let baseMod = PlayerCharacter.modifier(for: baseScore)
         let bonus = isProficient(skill) ? character.proficiencyBonus : 0
         return baseMod + bonus
     }

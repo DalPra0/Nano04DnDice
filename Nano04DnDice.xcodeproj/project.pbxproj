@@ -10,7 +10,6 @@
 		1531CBDE2E995784002E0D8B /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1531CBDD2E995784002E0D8B /* WidgetKit.framework */; };
 		1531CBE02E995784002E0D8B /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1531CBDF2E995784002E0D8B /* SwiftUI.framework */; };
 		1531CBEF2E995785002E0D8B /* DnDiceWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1531CBDB2E995784002E0D8B /* DnDiceWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		155F48EC2EE213620076A7A7 /* DnDiceWatchApp Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 155F48E22EE213600076A7A7 /* DnDiceWatchApp Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		158F75142EEB2FD30034EDED /* RollDiceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158F75122EEB2FD30034EDED /* RollDiceIntent.swift */; };
 		158F75162EEB2FD30034EDED /* RollDiceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158F75122EEB2FD30034EDED /* RollDiceIntent.swift */; };
 		158F75182EEB2FD30034EDED /* RollDiceIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 158F75122EEB2FD30034EDED /* RollDiceIntent.swift */; };
@@ -24,13 +23,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 1531CBDA2E995784002E0D8B;
 			remoteInfo = DnDiceWidgetExtension;
-		};
-		155F48EA2EE213620076A7A7 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 15DDEF0C2E96E2D600360F5E /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 155F48E12EE213600076A7A7;
-			remoteInfo = "DnDiceWatchApp Watch App";
 		};
 		7E5700000000000000000006 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -51,17 +43,6 @@
 				1531CBEF2E995785002E0D8B /* DnDiceWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		155F48F02EE213620076A7A7 /* Embed Watch Content */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
-			dstSubfolderSpec = 16;
-			files = (
-				155F48EC2EE213620076A7A7 /* DnDiceWatchApp Watch App.app in Embed Watch Content */,
-			);
-			name = "Embed Watch Content";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -247,13 +228,11 @@
 				15DDEF112E96E2D600360F5E /* Frameworks */,
 				15DDEF122E96E2D600360F5E /* Resources */,
 				1531CBF42E995785002E0D8B /* Embed Foundation Extensions */,
-				155F48F02EE213620076A7A7 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				1531CBEE2E995785002E0D8B /* PBXTargetDependency */,
-				155F48EB2EE213620076A7A7 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				15DDEF162E96E2D600360F5E /* Nano04DnDice */,
@@ -409,11 +388,6 @@
 			target = 1531CBDA2E995784002E0D8B /* DnDiceWidgetExtension */;
 			targetProxy = 1531CBED2E995785002E0D8B /* PBXContainerItemProxy */;
 		};
-		155F48EB2EE213620076A7A7 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 155F48E12EE213600076A7A7 /* DnDiceWatchApp Watch App */;
-			targetProxy = 155F48EA2EE213620076A7A7 /* PBXContainerItemProxy */;
-		};
 		7E5700000000000000000007 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 15DDEF132E96E2D600360F5E /* Nano04DnDice */;
@@ -429,7 +403,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = DnDiceWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 982D3NRR89;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DnDiceWidget/Info.plist;
@@ -440,7 +414,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dalpra.Nano04DnDice.DnDiceWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -463,7 +437,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = DnDiceWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 982D3NRR89;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = DnDiceWidget/Info.plist;
@@ -474,7 +448,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dalpra.Nano04DnDice.DnDiceWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -565,7 +539,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Nano04DnDice/Nano04DnDice.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 982D3NRR89;
 				EMIT_FRONTEND_COMMAND_LINES = YES;
 				ENABLE_BITCODE = NO;
@@ -585,7 +559,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
 					"-Xlinker",
 					"-interposable",
@@ -612,7 +586,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Nano04DnDice/Nano04DnDice.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 982D3NRR89;
 				EMIT_FRONTEND_COMMAND_LINES = YES;
 				ENABLE_PREVIEWS = YES;
@@ -631,7 +605,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dalpra.Nano04DnDice;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -701,7 +675,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -764,7 +738,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;

@@ -123,6 +123,23 @@ class DiceRollerViewModel: ObservableObject {
         startRoll()
     }
     
+    /// Rolls an attack's damage and shows it in the multiple dice sheet, which works in both orientations.
+    func rollDamage(_ notation: DiceNotation, bonus: Int) {
+        guard !rolling else { return }
+        restoreBonus()
+        result = nil
+        secondResult = nil
+        
+        let type = DiceType(sides: notation.sides)
+        let results = (0..<notation.quantity).map { _ in Int.random(in: 1...notation.sides) }
+        multipleDiceResult = MultipleDiceRoll(diceType: type, quantity: notation.quantity, results: results, bonus: bonus)
+        navigation.showMultipleDice = true
+        results.forEach { historyManager.addRoll(DiceRollEntry(diceType: type, result: $0)) }
+        
+        audioManager.playDiceRoll()
+        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
+    }
+    
     private func restoreBonus() {
         guard let own = bonusBeforeAttack else { return }
         proficiencyBonus = own

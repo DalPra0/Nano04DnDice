@@ -48,6 +48,10 @@ struct DiceRollerView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                     viewModel.rollAttack(bonus: bonus)
                 }
+            }, onRollDamage: { notation, bonus in
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    viewModel.rollDamage(notation, bonus: bonus)
+                }
             })
         }
         .sheet(isPresented: $viewModel.navigation.showThemesList) {

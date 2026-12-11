@@ -4,6 +4,7 @@ import SwiftData
 
 struct CharacterSheetView: View {
     let onRollAttack: (Int) -> Void
+    let onRollDamage: (DiceNotation, Int) -> Void
     
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -62,7 +63,7 @@ struct CharacterSheetView: View {
                             CharacterSkillsTabView(character: character)
                                 .tag(1)
                             
-                            CharacterCombatTabView(character: character, onRollAttack: onRollAttack)
+                            CharacterCombatTabView(character: character, onRollAttack: onRollAttack, onRollDamage: onRollDamage)
                                 .tag(2)
                             
                             CharacterSpellsTabView(character: character)

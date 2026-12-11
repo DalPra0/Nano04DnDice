@@ -3,6 +3,7 @@ import SwiftData
 
 struct CharacterSpellsTabView: View {
     @Bindable var character: PlayerCharacter
+    @State private var editingSpell: CharacterSpell?
     
     var body: some View {
         ScrollView {
@@ -78,13 +79,11 @@ struct CharacterSpellsTabView: View {
                         Text("Spells")
                             .font(.headline)
                         Spacer()
-                        Button(action: {
-                            if character.spells == nil { character.spells = [] }
-                            let newSpell = CharacterSpell(name: "New Spell", level: 1)
-                            character.spells?.append(newSpell)
-                        }) {
+                        Button(action: { editingSpell = CharacterSpell(name: "New Spell", level: 1) }) {
                             Image(systemName: "plus.circle.fill")
+                                .frame(minWidth: 44, minHeight: 44)
                         }
+                        .accessibilityLabel("Add spell")
                     }
                     
                     if (character.spells ?? []).isEmpty {
@@ -102,20 +101,31 @@ struct CharacterSpellsTabView: View {
                                 
                                 ForEach(levelSpells) { spell in
                                     HStack {
-                                        VStack(alignment: .leading) {
-                                            Text(spell.name).font(.body)
-                                            Text("\(spell.castingTime) • \(spell.range)")
-                                                .font(.caption)
-                                                .foregroundColor(.secondary)
-                                        }
-                                        Spacer()
-                                        Image(systemName: spell.isPrepared ? "star.fill" : "star")
-                                            .foregroundColor(.accentColor)
-                                            .onTapGesture {
-                                                if let index = character.spells?.firstIndex(where: { $0.id == spell.id }) {
-                                                    character.spells?[index].isPrepared.toggle()
-                                                }
+                                        Button {
+                                            editingSpell = spell
+                                        } label: {
+                                            VStack(alignment: .leading) {
+                                                Text(spell.name).font(.body)
+                                                Text("\(spell.castingTime) • \(spell.range)")
+                                                    .font(.caption)
+                                                    .foregroundColor(.secondary)
                                             }
+                                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                            .contentShape(Rectangle())
+                                        }
+                                        .buttonStyle(.plain)
+                                        .accessibilityHint("Edits this spell")
+                                        
+                                        Button {
+                                            var toggled = spell
+                                            toggled.isPrepared.toggle()
+                                            character.upsert(toggled)
+                                        } label: {
+                                            Image(systemName: spell.isPrepared ? "star.fill" : "star")
+                                                .foregroundColor(.accentColor)
+                                                .frame(width: 44, height: 44)
+                                        }
+                                        .accessibilityLabel(spell.isPrepared ? "Prepared" : "Not prepared")
                                     }
                                     .padding(.vertical, 4)
                                     Divider()
@@ -128,6 +138,15 @@ struct CharacterSpellsTabView: View {
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color(.systemGray6)))
             }
             .padding()
+        }
+        .sheet(item: $editingSpell) { spell in
+            SpellEditorView(
+                spell: spell,
+                onSave: { character.upsert($0) },
+                onDelete: (character.spells ?? []).contains { $0.id == spell.id }
+                    ? { character.removeSpell(id: spell.id) }
+                    : nil
+            )
         }
     }
     

@@ -190,6 +190,24 @@ final class PlayerCharacter {
         spellSlots?[level - 1].used += index < slot.used ? -1 : 1
     }
     
+    // Attacks, spells and traits
+    func upsert(_ attack: CharacterAttack) { attacks = Self.upserting(attack, into: attacks) }
+    func upsert(_ spell: CharacterSpell) { spells = Self.upserting(spell, into: spells) }
+    func upsert(_ trait: CharacterTrait) { traits = Self.upserting(trait, into: traits) }
+    func removeAttack(id: UUID) { attacks?.removeAll { $0.id == id } }
+    func removeSpell(id: UUID) { spells?.removeAll { $0.id == id } }
+    func removeTrait(id: UUID) { traits?.removeAll { $0.id == id } }
+    
+    private static func upserting<Item: Identifiable>(_ item: Item, into list: [Item]?) -> [Item] {
+        var items = list ?? []
+        if let index = items.firstIndex(where: { $0.id == item.id }) {
+            items[index] = item
+        } else {
+            items.append(item)
+        }
+        return items
+    }
+    
     // Resting
     func shortRest(healing: Int) {
         hitPoints = min(maxHitPoints, hitPoints + max(0, healing))

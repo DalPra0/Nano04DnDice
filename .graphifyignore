@@ -1,0 +1,16 @@
+# Corpus do grafo: só o código Swift que está no projeto Xcode.
+Shared/
+/AppConstants.swift
+Nano04DnDiceTests/
+docs/
+scripts/
+graphify-out/
+*.min.js
+*.html
+*.json
+*.md
+*.pdf
+*.png
+*.jpg
+*.wav
+*.mp3

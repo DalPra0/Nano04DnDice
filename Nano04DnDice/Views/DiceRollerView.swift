@@ -43,7 +43,12 @@ struct DiceRollerView: View {
             CampaignManagerView()
         }
         .sheet(isPresented: $viewModel.navigation.showCharacterSheet) {
-            CharacterSheetView()
+            CharacterSheetView(onRollAttack: { bonus in
+                // Let the sheet close before the die moves
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    viewModel.rollAttack(bonus: bonus)
+                }
+            })
         }
         .sheet(isPresented: $viewModel.navigation.showThemesList) {
             ThemesListView()
@@ -82,19 +87,6 @@ struct DiceRollerView: View {
                 let generator = UIImpactFeedbackGenerator(style: .heavy)
                 generator.impactOccurred()
                 viewModel.rollDice()
-            }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: NSNotification.Name("RollAttack"))) { notification in
-            if let userInfo = notification.userInfo,
-               let attackBonus = userInfo["attackBonus"] as? Int {
-                // Set the d20 as the selected dice
-                viewModel.selectDiceType(.d20)
-                // Temporarily use the proficiency bonus variable as the attack bonus
-                viewModel.proficiencyBonus = attackBonus
-                // Roll the dice
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    viewModel.rollDice()
-                }
             }
         }
     }

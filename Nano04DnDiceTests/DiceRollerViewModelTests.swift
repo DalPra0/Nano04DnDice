@@ -146,6 +146,31 @@ final class DiceRollerViewModelTests: XCTestCase {
         XCTAssertEqual(history.history.first?.id, recorded)
     }
     
+    // MARK: - Attack Tests
+    
+    func testAttackBonusDoesNotStick() {
+        viewModel.proficiencyBonus = 2
+        viewModel.rollAttack(bonus: 7)
+        viewModel.finishRoll()
+        XCTAssertTrue((8...27).contains(viewModel.result ?? 0))
+        viewModel.continueAfterResult()
+        XCTAssertEqual(viewModel.proficiencyBonus, 2)
+    }
+    
+    func testPlainRollAfterAnAttackUsesTheOwnBonus() {
+        viewModel.proficiencyBonus = 2
+        viewModel.rollAttack(bonus: 7)
+        viewModel.finishRoll()
+        viewModel.rollDice() // landscape rolls again without CONTINUE
+        XCTAssertEqual(viewModel.proficiencyBonus, 2)
+    }
+    
+    func testAttackDuringARollIsIgnored() {
+        viewModel.rollDice()
+        viewModel.rollAttack(bonus: 7)
+        XCTAssertEqual(viewModel.proficiencyBonus, 0)
+    }
+    
     // MARK: - Result Tests
     
     func testHandleRollCompleteWithProficiencyBonus() {

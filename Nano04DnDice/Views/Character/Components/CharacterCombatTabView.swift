@@ -3,6 +3,7 @@ import SwiftData
 
 struct CharacterCombatTabView: View {
     @Bindable var character: PlayerCharacter
+    let onRollAttack: (Int) -> Void
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
@@ -82,8 +83,7 @@ struct CharacterCombatTabView: View {
                                 }
                                 Spacer()
                                 Button(action: {
-                                    // Trigger roll in main view
-                                    NotificationCenter.default.post(name: NSNotification.Name("RollAttack"), object: nil, userInfo: ["attackBonus": attack.attackBonus, "damageDice": attack.damageDice])
+                                    onRollAttack(attack.attackBonus)
                                     dismiss()
                                 }) {
                                     Text("+\(attack.attackBonus) TO HIT")

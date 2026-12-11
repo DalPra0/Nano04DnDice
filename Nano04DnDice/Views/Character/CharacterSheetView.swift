@@ -3,6 +3,8 @@ import SwiftUI
 import SwiftData
 
 struct CharacterSheetView: View {
+    let onRollAttack: (Int) -> Void
+    
     @EnvironmentObject private var subManager: SubscriptionManager
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -61,7 +63,7 @@ struct CharacterSheetView: View {
                             CharacterSkillsTabView(character: character)
                                 .tag(1)
                             
-                            CharacterCombatTabView(character: character)
+                            CharacterCombatTabView(character: character, onRollAttack: onRollAttack)
                                 .tag(2)
                             
                             CharacterSpellsTabView(character: character)

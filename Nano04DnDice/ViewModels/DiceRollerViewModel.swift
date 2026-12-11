@@ -45,6 +45,7 @@ class DiceRollerViewModel: ObservableObject {
     // MARK: - Dependencies
     private let audioManager = AudioManager.shared
     private let historyManager: DiceRollHistoryManager
+    private var bonusBeforeAttack: Int?
     private let subscriptionManager = SubscriptionManager.shared
     
     /// The 3D scene reports the end of a roll; past this we finish without it (animation is 1.5s)
@@ -82,6 +83,7 @@ class DiceRollerViewModel: ObservableObject {
     }
     
     func selectDiceType(_ type: DiceType) {
+        restoreBonus()
         selectedDiceType = type
         result = nil
         secondResult = nil
@@ -95,6 +97,7 @@ class DiceRollerViewModel: ObservableObject {
     
     func confirmCustomDice() {
         if let sides = Int(customDiceSides), sides >= 2, sides <= 100 {
+            restoreBonus()
             selectedDiceType = .custom(sides: sides)
             navigation.showCustomDice = false
         }
@@ -113,7 +116,26 @@ class DiceRollerViewModel: ObservableObject {
             print("[Dice] Already rolling, ignoring tap")
             return
         }
-        
+        restoreBonus()
+        startRoll()
+    }
+    
+    /// Rolls a d20 with an attack's bonus; the player's own bonus comes back afterwards.
+    func rollAttack(bonus: Int) {
+        guard !rolling else { return }
+        selectDiceType(.d20)
+        bonusBeforeAttack = proficiencyBonus
+        proficiencyBonus = bonus
+        startRoll()
+    }
+    
+    private func restoreBonus() {
+        guard let own = bonusBeforeAttack else { return }
+        proficiencyBonus = own
+        bonusBeforeAttack = nil
+    }
+    
+    private func startRoll() {
         // Lock state immediately to prevent race conditions
         rolling = true
         result = nil
@@ -210,6 +232,7 @@ class DiceRollerViewModel: ObservableObject {
     }
     
     func continueAfterResult() {
+        restoreBonus()
         result = nil
         secondResult = nil
         multipleDiceResult = nil

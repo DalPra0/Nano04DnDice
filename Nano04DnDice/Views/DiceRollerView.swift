@@ -165,7 +165,7 @@ struct DiceRollerView: View {
             
             DiceDisplayView(
                 diceSize: diceSize,
-                currentNumber: viewModel.result ?? viewModel.currentRoll,
+                currentNumber: viewModel.currentRoll,
                 isRolling: viewModel.rolling,
                 glowIntensity: viewModel.glowIntensity * currentTheme.glowIntensity,
                 diceBorderColor: currentTheme.diceBorderColor.color,

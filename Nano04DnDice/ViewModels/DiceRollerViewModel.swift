@@ -77,6 +77,7 @@ class DiceRollerViewModel: ObservableObject {
     func selectDiceType(_ type: DiceType) {
         restoreBonus()
         selectedDiceType = type
+        currentRoll = min(currentRoll, type.sides)
         result = nil
         secondResult = nil
     }
@@ -91,6 +92,7 @@ class DiceRollerViewModel: ObservableObject {
         if let sides = Int(customDiceSides), sides >= 2, sides <= 100 {
             restoreBonus()
             selectedDiceType = .custom(sides: sides)
+            currentRoll = min(currentRoll, sides)
             navigation.showCustomDice = false
         }
     }
@@ -224,7 +226,6 @@ class DiceRollerViewModel: ObservableObject {
         result = nil
         secondResult = nil
         multipleDiceResult = nil
-        currentRoll = Int.random(in: 1...selectedDiceType.sides)
     }
     
     func rollMultipleDice() {

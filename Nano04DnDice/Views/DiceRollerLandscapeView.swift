@@ -45,7 +45,7 @@ struct DiceRollerLandscapeView: View {
                                 }
                                 
                                 ThreeJSWebView(
-                                    currentNumber: viewModel.result ?? viewModel.currentRoll,
+                                    currentNumber: viewModel.currentRoll,
                                     isRolling: viewModel.rolling,
                                     diceSides: viewModel.selectedDiceType.sides,
                                     theme: currentTheme,

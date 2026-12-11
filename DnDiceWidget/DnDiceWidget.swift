@@ -219,7 +219,7 @@ struct DnDiceWidget: Widget {
             DnDiceWidgetEntryView(entry: entry)
                 .containerBackground(Color.black, for: .widget)
         }
-        .configurationDisplayName("D&D Master Tray")
+        .configurationDisplayName("Dice & Dragons")
         .description("Quickly roll any die directly from your home screen.")
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
     }

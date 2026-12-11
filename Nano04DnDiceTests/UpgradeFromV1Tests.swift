@@ -37,6 +37,19 @@ final class UpgradeFromV1Tests: XCTestCase {
         XCTAssertEqual(manager.savedThemes.map(\.name), ["Meu Tema"])
     }
 
+    func testV1ClassicThemeIsRenamedWithoutDuplicating() {
+        let defaults = makeDefaults()
+        let classic = v1ThemeJSON.replacingOccurrences(of: "Meu Tema", with: "Classic D&D")
+        defaults.set(Data(classic.utf8), forKey: "currentTheme")
+        defaults.set(Data("[\(classic)]".utf8), forKey: "savedThemes")
+
+        let manager = ThemeManager(defaults: defaults)
+        manager.loadPresetThemes()
+
+        XCTAssertEqual(manager.currentTheme.name, "Classic")
+        XCTAssertEqual(manager.savedThemes.filter { $0.name.hasPrefix("Classic") }.map(\.name), ["Classic"])
+    }
+
     func testHistoryUsesInjectedDefaults() {
         let defaults = makeDefaults()
 

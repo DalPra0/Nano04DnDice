@@ -25,6 +25,20 @@ class ThemeManager: ObservableObject {
         }
         
         loadSavedThemes()
+        renameClassicTheme()
+    }
+    
+    /// 1.0 named the default preset after the trademark; rename the saved copies.
+    private func renameClassicTheme() {
+        let old = "Classic D&D"
+        if currentTheme.name == old {
+            currentTheme.name = PresetThemes.classic.name
+            saveCurrentTheme()
+        }
+        if let index = savedThemes.firstIndex(where: { $0.name == old }) {
+            savedThemes[index].name = PresetThemes.classic.name
+            saveToDisk()
+        }
     }
     
     

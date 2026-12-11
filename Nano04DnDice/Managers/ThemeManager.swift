@@ -13,9 +13,11 @@ class ThemeManager: ObservableObject {
     
     private let userDefaultsKey = "savedThemes"
     private let currentThemeKey = "currentTheme"
+    private let defaults: UserDefaults
     
-    init() {
-        if let data = UserDefaults.standard.data(forKey: currentThemeKey),
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if let data = defaults.data(forKey: currentThemeKey),
            let theme = try? JSONDecoder().decode(DiceCustomization.self, from: data) {
             self.currentTheme = theme
         } else {
@@ -55,18 +57,18 @@ class ThemeManager: ObservableObject {
     
     private func saveCurrentTheme() {
         if let encoded = try? JSONEncoder().encode(currentTheme) {
-            UserDefaults.standard.set(encoded, forKey: currentThemeKey)
+            defaults.set(encoded, forKey: currentThemeKey)
         }
     }
     
     private func saveToDisk() {
         if let encoded = try? JSONEncoder().encode(savedThemes) {
-            UserDefaults.standard.set(encoded, forKey: userDefaultsKey)
+            defaults.set(encoded, forKey: userDefaultsKey)
         }
     }
     
     private func loadSavedThemes() {
-        if let data = UserDefaults.standard.data(forKey: userDefaultsKey),
+        if let data = defaults.data(forKey: userDefaultsKey),
            let themes = try? JSONDecoder().decode([DiceCustomization].self, from: data) {
             self.savedThemes = themes
         } else {

@@ -97,7 +97,10 @@ class DiceRollHistoryManager: ObservableObject {
     private let maxHistoryCount = 50
     private let userDefaultsKey = "diceRollHistory"
     
-    init() {
+    private let defaults: UserDefaults
+    
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         loadHistory()
     }
     
@@ -122,12 +125,12 @@ class DiceRollHistoryManager: ObservableObject {
     
     private func saveHistory() {
         if let encoded = try? JSONEncoder().encode(history) {
-            UserDefaults.standard.set(encoded, forKey: userDefaultsKey)
+            defaults.set(encoded, forKey: userDefaultsKey)
         }
     }
     
     private func loadHistory() {
-        if let data = UserDefaults.standard.data(forKey: userDefaultsKey),
+        if let data = defaults.data(forKey: userDefaultsKey),
            let decoded = try? JSONDecoder().decode([DiceRollEntry].self, from: data) {
             history = decoded
         }

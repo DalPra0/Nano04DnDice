@@ -7,12 +7,10 @@ final class DiceRollHistoryTests: XCTestCase {
     var historyManager: DiceRollHistoryManager!
     
     override func setUpWithError() throws {
-        historyManager = DiceRollHistoryManager()
-        historyManager.clearHistory()
+        historyManager = DiceRollHistoryManager(defaults: makeDefaults())
     }
     
     override func tearDownWithError() throws {
-        historyManager.clearHistory()
         historyManager = nil
     }
     

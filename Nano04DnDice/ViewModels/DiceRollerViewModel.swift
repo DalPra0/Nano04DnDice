@@ -44,12 +44,16 @@ class DiceRollerViewModel: ObservableObject {
     
     // MARK: - Dependencies
     private let audioManager = AudioManager.shared
-    private let historyManager = DiceRollHistoryManager.shared
+    private let historyManager: DiceRollHistoryManager
     private let subscriptionManager = SubscriptionManager.shared
     
     /// The 3D scene reports the end of a roll; past this we finish without it (animation is 1.5s)
     var rollTimeout: Duration = .seconds(3)
     private var rollFallback: Task<Void, Never>?
+    
+    init(history: DiceRollHistoryManager = .shared) {
+        historyManager = history
+    }
     
     var hasResult: Bool {
         result != nil

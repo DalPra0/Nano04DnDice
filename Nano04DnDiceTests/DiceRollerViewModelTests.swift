@@ -5,13 +5,16 @@ import XCTest
 final class DiceRollerViewModelTests: XCTestCase {
     
     var viewModel: DiceRollerViewModel!
+    var history: DiceRollHistoryManager!
     
     override func setUpWithError() throws {
-        viewModel = DiceRollerViewModel()
+        history = DiceRollHistoryManager(defaults: makeDefaults())
+        viewModel = DiceRollerViewModel(history: history)
     }
     
     override func tearDownWithError() throws {
         viewModel = nil
+        history = nil
     }
     
     // MARK: - Dice Selection Tests
@@ -134,13 +137,13 @@ final class DiceRollerViewModelTests: XCTestCase {
     func testFinishRollRecordsTheRollOnlyOnce() {
         viewModel.rollDice()
         viewModel.finishRoll()
-        let recorded = DiceRollHistoryManager.shared.history.first?.id
+        let recorded = history.history.first?.id
         
         viewModel.finishRoll() // late message from the 3D scene
         
         XCTAssertEqual(viewModel.result, viewModel.currentRoll)
         XCTAssertFalse(viewModel.rolling)
-        XCTAssertEqual(DiceRollHistoryManager.shared.history.first?.id, recorded)
+        XCTAssertEqual(history.history.first?.id, recorded)
     }
     
     // MARK: - Result Tests
